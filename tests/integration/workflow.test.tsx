@@ -16,7 +16,7 @@ describe('BriefReady connected UI workflow (React Testing Library)', () => {
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: /^get started$/i }));
-    const textbox = screen.getByLabelText(/client project request/i);
+    const textbox = await screen.findByLabelText(/client project request/i);
     const analyzeBtn = screen.getByRole('button', { name: /analyze request/i });
 
     // Empty
@@ -133,7 +133,7 @@ describe('BriefReady connected UI workflow (React Testing Library)', () => {
     render(<App />);
     await user.click(screen.getByRole('button', { name: /^get started$/i }));
 
-    const textbox = screen.getByLabelText(/client project request/i);
+    const textbox = await screen.findByLabelText(/client project request/i);
     await user.click(textbox);
     await user.paste(
       '<script>window.__xss=true</script><img src=x onerror="window.__xss=true"> Build a 2-page website.',

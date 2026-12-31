@@ -30,7 +30,7 @@ const PRIMARY_NAV = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme();
-  const { analysis, stats, clearSession, toastMessage } = useReviewSession();
+  const { analysis, stats, clearSession, toastMessage, dismissToast } = useReviewSession();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
   const location = useLocation();
@@ -312,14 +312,22 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border px-4 py-2 text-xs font-semibold shadow-lg"
+          className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 flex items-center gap-2 rounded-full border pl-4 pr-2.5 py-2 text-xs font-semibold shadow-lg max-w-[92vw]"
           style={{
             backgroundColor: 'var(--text-primary)',
             color: 'var(--bg-page)',
             borderColor: 'var(--border-strong)',
           }}
         >
-          {toastMessage}
+          <span className="truncate">{toastMessage}</span>
+          <button
+            type="button"
+            onClick={dismissToast}
+            aria-label="Dismiss notification"
+            className="rounded-full p-0.5 opacity-80 hover:opacity-100 transition shrink-0"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
         </div>
       )}
 

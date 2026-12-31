@@ -4,23 +4,26 @@ BriefReady is a client-side, deterministic React + TypeScript application organi
 
 ## End-to-End Data Flow
 
-```text
-Client request (immutable string, max 10,000 chars)
-  → Input validation (empty / whitespace / oversized, zero truncation)
-  → Verbatim preservation + UTF-16 offset segmentation
-  → Candidate requirement extraction (types, pages, features, constraints, ownership, dates, approval, acceptance)
-  → Context checking (local negation, uncertainty, conditionals, future phase, quoted examples)
-  → Conflict & missing-decision detection (same-phase contradictions vs cross-phase safety)
-  → Evidence verification (exact slice check: originalText.slice(start, end) === originalQuote)
-  → Single shared in-memory ReviewSession state (React Context)
-  → Synchronized views: Review Dashboard, Brief Editor, Deliverables Checklist, Client Questions
-  → Continuous edit verification (unsupported drift pauses tasks & preserves original)
-  → Pre-export verification → Exact preview & clipboard copy (with manual fallback)
+```mermaid
+flowchart TD
+  A["Raw Client Request (immutable string, <= 10,000 UTF-16 units)"] --> B["Input Validator (empty / whitespace / oversized, no truncation)"]
+  B --> C["UTF-16 Offset Segmenter (emoji, CRLF, lists, abbreviations)"]
+  C --> D["Candidate Extractor (type, pages, features, NFRs, constraints, dates, approval)"]
+  D --> E["Context Analyzer (local negation, uncertainty, conditionals, phase, ownership)"]
+  E --> F["Conflict & Missing-Decision Detector (same-phase holds + null quotes for gaps)"]
+  F --> G["Evidence Verifier (originalText.slice(start, end) === originalQuote)"]
+  G --> H["In-Memory ReviewSession (React Context — single source of truth)"]
+  H --> I["Review Dashboard & SourceViewer"]
+  H --> J["Editable Project Brief"]
+  H --> K["Confirmed-Only Deliverables Checklist"]
+  H --> L["Prioritized Client Questions (Chat / Email)"]
+  I & J & K & L --> M["Continuous Edit Verification (PendingEditAnnotation)"]
+  M --> N["Pre-Export Re-Verification -> Exact Preview & Clipboard Copy"]
 ```
 
 ## Module Layout
 
-| Directory | Responsibility |
+| Directory / File | Responsibility |
 |---|---|
 | `src/engine/validator.ts` | Input bounds (1–10,000 chars), quality classification (`valid`, `short`, `irrelevant`, `malformed`), and untrusted-instruction warning detection |
 | `src/engine/segmenter.ts` | Sentence & clause segmentation storing exact UTF-16 `[start, end)` offsets safe for emojis/surrogate pairs, CRLF newlines, curly quotes, lists, and abbreviations |
@@ -34,11 +37,12 @@ Client request (immutable string, max 10,000 chars)
 | `src/engine/analyze.ts` | 10-stage pipeline orchestrator, `computeReviewStats`, and `createManualFinding` |
 | `src/hooks/useReviewSession.tsx` | Single in-memory source of truth synchronizing all screens; increments `sourceRevision` on every new request |
 | `src/hooks/useTheme.ts` | Light/dark theme state (only theme preference uses `localStorage`; never client request data) |
+| `src/App.tsx` | Route-level `React.lazy` code splitting + `<Suspense>` fallback + `<MotionConfig reducedMotion="user">` + `HashRouter` |
 | `src/components/` | Reusable accessible UI (`Logo`, `AppShell`, `SourceViewer`, `FindingCard`, `StatusBadge`, `EmptyAnalysisState`) |
 | `src/pages/` | Connected screens (`LandingPage`, `WorkspacePage`, `ReviewPage`, `BriefPage`, `ChecklistPage`, `QuestionsPage`, `ExportPage`, `PrivacyPage`) |
-| `tests/unit/` | 36 synthetic cases (26 dev + 10 holdout) + core innovation & security tests |
+| `tests/unit/` | 36 baseline synthetic cases (26 dev + 10 holdout) + 15 independent unseen evaluation cases + innovation & security tests |
 | `tests/integration/` | React Testing Library end-to-end component workflows |
-| `tests/e2e/` | Playwright browser tests, Axe-core WCAG 2.1 AA audits, privacy/network checks, responsive checks (320–1440px), screenshot capture |
+| `tests/e2e/` | Playwright 4-browser suite (Chromium, Edge, Firefox, WebKit), Axe-core WCAG 2.1 AA audits, privacy/network checks, slow loading, responsive checks (320–1440px), screenshot capture |
 
 ## Core Evidence Model (`src/types/brief.ts`)
 
@@ -66,8 +70,9 @@ A finding is eligible for **Confirmed Export** (`isEligibleForConfirmedExport`) 
 
 A finding is eligible for the **Deliverables Checklist** (`isEligibleChecklistTask`) only when it passes Confirmed Export AND `isDeliverable === true`, `inclusion === 'included'`, `owner` is `'builder'` or `'shared'`, and `phase !== 'future'`.
 
-## Routing & Deployment
+## Performance, Routing & Deployment
 
-- Uses `HashRouter` so routes (`#/`, `#/workspace`, `#/review`, `#/brief`, `#/checklist`, `#/questions`, `#/export`, `#/privacy`) work cleanly on static GitHub Pages subpath hosting without server rewrites or placing request text in URLs.
-- Vite builds with `base: './'` for portable relative asset paths.
-- Inter and Manrope variable fonts are self-hosted via `@fontsource-variable/*` inside `dist/assets/`.
+- **Code splitting:** All secondary routes (`Workspace`, `Review`, `Brief`, `Checklist`, `Questions`, `Export`, `Privacy`) load via `React.lazy`, keeping the entry bundle at `458.05 kB` minified (`149.90 kB` gzipped) with zero Vite chunk-size warnings.
+- **Self-hosted assets:** Inter and Manrope variable fonts are bundled locally into `dist/assets/` via `@fontsource-variable/*`, guaranteeing zero third-party network calls.
+- **Static hosting portability:** Uses `HashRouter` and Vite `base: './'` so direct navigation, refreshes, and GitHub Pages subpath hosting work cleanly with zero server rewrites and zero request text in URLs.
+- **SEO & crawlability:** Ships `public/robots.txt`, descriptive `<title>`, and `<meta name="description">`.

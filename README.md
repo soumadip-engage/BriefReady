@@ -2,10 +2,19 @@
 
 **From unclear requests to actionable project briefs.**
 
+![React](https://img.shields.io/badge/React-19-2563EB?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-49%2F49_Passed-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-E2E_%26_Axe-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-4338CA?style=flat-square)
+![Privacy](https://img.shields.io/badge/Processing-100%25_Local_Browser-059669?style=flat-square)
+
 A privacy-first, zero-cost, browser-based web application built by **Team QuantumMinds** for the **BuildX MeetAndHack Final Round** (submission deadline: **2 January 2027, 10:00 AM IST**).
 
-**Repository:** https://github.com/soumadip-engage/BriefReady  
-**Live URL:** Pending GitHub Pages push/deployment (see deployment status note below; `dist/` builds cleanly and `.github/workflows/deploy.yml` is ready).
+- **GitHub Repository:** https://github.com/soumadip-engage/BriefReady
+- **Expected Live Demo (GitHub Pages):** https://soumadip-engage.github.io/BriefReady/ *(activated once Pages is enabled under Settings → Pages → Source: GitHub Actions; see deployment note below)*
 
 > **Central Principle:** BriefReady must never silently turn an assumption into an agreed requirement.
 
@@ -13,29 +22,47 @@ A privacy-first, zero-cost, browser-based web application built by **Team Quantu
 
 ## Why BriefReady?
 
-Freelancers, designers, and small agencies regularly receive incomplete requests like:
+Freelancers, designers, and small agencies regularly receive incomplete project requests like:
 
 > *"Build a modern website quickly."*
 
-Without explicit page counts, features, content responsibilities, budget, deadlines, or acceptance criteria, guessing leads to scope creep and disputes. BriefReady takes **one raw pasted client message**, preserves it verbatim, and produces a structured, editable brief where **Confirmed**, **Unclear**, **Missing**, **Excluded**, and **Client-owned** items stay transparently separated with exact source evidence.
+Without explicit page counts, features, content responsibilities, budget, deadlines, or acceptance criteria, guessing creates scope creep and delivery disputes. BriefReady accepts **one raw pasted client message**, preserves it verbatim, and produces a structured, editable brief where **Confirmed**, **Unclear**, **Missing**, **Excluded**, and **Client-owned** items stay transparently separated with exact UTF-16 source evidence.
 
 No registration, no login, no database, no paid services, and **zero external AI API keys**.
 
 ## Key Features
 
-- **Request Input Workspace:** Multiline editor (10,000-char non-truncating limit), clipboard paste with permission-failure fallback, Load Example, 4 quick samples, validation, and privacy notice.
-- **Split-Screen Review Dashboard:** Immutable original client request panel on desktop (and accessible **Show Source** modal on mobile), exact UTF-16 offset highlighting, filterable summary counters, conflict banners showing both quotes, and manual passage selection.
-- **Editable Project Brief:** 10 structured sections with `"To be confirmed."` placeholders, inline editing, live side-by-side copy preview, and Restore Original.
-- **Deliverables Checklist:** Built strictly from confirmed, in-scope, unblocked builder tasks. Checking a task marks completion only — never promotes an unclear item to confirmed.
-- **Client Follow-up Builder:** Prioritized questions (top 5 shown/selected by default), expandable lower-priority tier, edit/add/remove/reorder controls, Chat and Email formats, never auto-sends.
-- **Export & Preview:** Four separate outputs (Complete Brief, Deliverables Checklist, Clarification Questions, Annotated Working Draft) with live pre-export verification counts and manual copy fallback.
-- **Light & Dark Theme:** Accessible WCAG 2.1 AA contrast in both themes, self-hosted Inter and Manrope variable fonts, smooth Motion animations with `prefers-reduced-motion` support.
+- **Request Input Workspace (`#/workspace`):** Multiline editor (10,000-character non-truncating limit), clipboard paste with permission-failure fallback, Load Example, 4 quick sample scenarios, validation, privacy notice, and HTML/script plain-text alert.
+- **Split-Screen Review Dashboard (`#/review`):** Immutable original client request panel on desktop (and accessible **Show Source** modal on mobile), exact UTF-16 offset highlighting, filterable summary counters, conflict banners showing both quotes, and manual passage selection.
+- **Editable Project Brief (`#/brief`):** 10 structured sections with `"To be confirmed."` placeholders, inline editing, live side-by-side copy preview, and Restore Original.
+- **Deliverables Checklist (`#/checklist`):** Generated strictly from confirmed, in-scope, unblocked builder tasks. Checking a task marks completion only — never turns an unclear item into confirmed scope.
+- **Client Follow-up Builder (`#/questions`):** Prioritized questions (top 5 shown and selected by default), expandable lower-priority tier, edit/add/remove/reorder controls, Chat and Email formats, never auto-sends.
+- **Export & Preview (`#/export`):** Four separate copy outputs (Complete Brief, Deliverables Checklist, Clarification Questions, Annotated Working Draft) with live pre-export verification metrics and clipboard-denied manual fallback.
+- **Light & Dark Theme:** WCAG 2.1 AA contrast across both themes, self-hosted Inter and Manrope variable fonts, lazy-loaded routes, and `<MotionConfig reducedMotion="user">` support.
 
 ### Three Core Innovations
 
-1. **Multiple Interpretation Detection:** Shows realistic meanings (e.g., request form vs. staff approval vs. instant booking) without silently selecting one.
-2. **Continuous Evidence Verification:** Editing `"2 pages"` to `"Build a five-page website"` flags `+3 additional pages`, pauses the task, withholds it from Confirmed Scope, and offers **Restore Original** and **Ask Client**.
-3. **Acceptance & Completion Planning:** Offers practical completion prompts (clearly marked as unagreed suggestions) and suppresses duplicate questions when the client states an acceptance test.
+1. **Multiple Interpretation Detection:** Exposes realistic meanings (e.g., request form vs. staff approval vs. instant booking) without silently selecting one; suppressed when explicitly excluded.
+2. **Continuous Evidence Verification:** Editing `"2 pages"` to `"Build a five-page website"` flags `+3 additional pages`, pauses the task, withholds it from Confirmed Scope, and provides **Restore Original** and **Ask Client**.
+3. **Acceptance & Completion Planning:** Suggests practical completion prompts (clearly marked as unagreed suggestions) and suppresses duplicate questions when the client states an explicit test.
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+  Input["Client Request (immutable, <= 10,000 chars)"] --> Validate["Input Validator"]
+  Validate --> Seg["UTF-16 Offset Segmenter"]
+  Seg --> Extract["Candidate Extractor"]
+  Extract --> Context["Context Analyzer (Negation / Phase / Owner)"]
+  Context --> Gaps["Conflict & Missing-Decision Detector"]
+  Gaps --> Verify["Evidence Verifier (exact slice check)"]
+  Verify --> State["In-Memory ReviewSession (React Context)"]
+  State --> Views["Review · Brief · Checklist · Questions"]
+  Views --> EditCheck["Continuous Edit Verification"]
+  EditCheck --> Export["Pre-Export Check -> Preview & Copy"]
+```
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module map and strongly typed evidence model.
 
 ## Screenshots
 
@@ -47,31 +74,31 @@ No registration, no login, no database, no paid services, and **zero external AI
 |---|---|
 | ![Evidence drift alert on review dashboard](docs/screenshots/03-evidence-drift.png) | ![Paused task inside deliverables checklist](docs/screenshots/05-checklist-paused.png) |
 
-| Client Follow-up Builder | Mobile Review (375px) |
+| Client Follow-up Builder | Export & Preview (Annotated Draft) |
 |---|---|
-| ![Client questions builder](docs/screenshots/06-questions.png) | ![Mobile review screen with Show Source dialog](docs/screenshots/09-mobile-review-375.png) |
+| ![Client questions builder](docs/screenshots/06-questions.png) | ![Export preview showing live verification metrics](docs/screenshots/07-export-preview.png) |
+
+| Conflict Detection & XSS Safety | Mobile Review (375px) |
+|---|---|
+| ![Same-phase booking conflict banner and escaped script tag](docs/screenshots/10-conflict-detection.png) | ![Mobile review screen with Show Source dialog](docs/screenshots/09-mobile-review-375.png) |
+
+## Verified Quality Snapshot (31 December 2026)
+
+- **Vitest unit, holdout & integration suite:** `49 / 49` passed (26 dev + 10 reserved holdout + 15 independent unseen evaluation cases + 7 innovation/security + 5 RTL workflows)
+- **Independent 15-case unseen evaluation:** `46 / 46` (`100.0%`) builder-task recall · `102 / 102` (`100.0%`) exact evidence match · `0` invented quotes · `0` unsupported confirmed tasks
+- **Lighthouse production audit (desktop/default preset):** Performance **99** · Accessibility **100** · Best Practices **100** · SEO **100** (`FCP 1.7s`, `LCP 1.7s`, `TBT 10ms`, `CLS 0.016`)
+- **Axe-core WCAG 2.1 AA:** `0` violations across all 8 screens (light & dark)
+- **Privacy checks:** `0` external network requests · `0` client data in `localStorage`, `sessionStorage`, or URLs
+
+Full breakdown (including baseline vs. post-fix metrics and pending human pilot testing) is recorded in [TESTING_REPORT.md](TESTING_REPORT.md).
 
 ## Technology Stack
 
 - **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Motion, Lucide React, React Router (`HashRouter`)
 - **Typography:** Self-hosted `@fontsource-variable/inter` and `@fontsource-variable/manrope`
-- **Analysis Engine:** Pure deterministic browser TypeScript (`src/engine/*`) — zero backend or external APIs
-- **Quality & Testing:** Vitest, React Testing Library, Playwright, Axe-core, ESLint, Prettier
-- **CI / Deployment:** GitHub Actions (`.github/workflows/ci.yml` and `.github/workflows/deploy.yml`) + GitHub Pages
-
-## Architecture Overview
-
-```text
-Raw Client Request (immutable, ≤ 10,000 chars)
-  → Validation → UTF-16 Segmentation → Extraction
-  → Negation / Uncertainty / Phase / Ownership Context
-  → Conflict & Missing-Decision Detection → Evidence Verification
-  → Single In-Memory Review State (React Context)
-  → Review Dashboard · Brief Editor · Checklist · Questions
-  → Final Pre-Export Verification → Exact Preview & Copy
-```
-
-See [ARCHITECTURE.md](ARCHITECTURE.md) for module responsibilities and evidence-model details.
+- **Analysis Engine:** Pure deterministic browser TypeScript (`src/engine/*`)
+- **Quality & Testing:** Vitest, React Testing Library, Playwright, Axe-core, Lighthouse, ESLint, Prettier
+- **CI / Hosting:** GitHub Actions (`.github/workflows/ci.yml`, `.github/workflows/deploy.yml`) + GitHub Pages
 
 ## Getting Started
 
@@ -79,7 +106,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for module responsibilities and evidence-
 
 - Node.js `20+` (verified on `v24.22.1`)
 - npm `10+` (verified on `11.19.1`)
-- Google Chrome (for local Playwright E2E runs using `channel: 'chrome'`, or install Playwright Chromium via `npx playwright install chromium`)
+- Google Chrome / Edge (or Playwright-managed Chromium, Firefox, WebKit)
 
 ### Installation & Commands
 
@@ -100,24 +127,23 @@ npm run preview
 # Code quality & testing
 npm run lint
 npm run typecheck
-npm run format:check
-npm run test          # Vitest unit (36 synthetic cases + innovation tests) + RTL integration tests
-npm run test:e2e      # Playwright E2E + Axe-core WCAG 2.1 AA + privacy & responsive checks
+npm run test          # Vitest unit, unseen evaluation & RTL integration tests
+npm run test:e2e      # Playwright E2E + Axe-core + privacy & responsive checks
 ```
 
 *(On Windows PowerShell where script execution policy blocks `npm.ps1`, use `npm.cmd`.)*
 
 ## Documentation Index
 
-- [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) — Phase-by-phase development progress log
-- [FEATURES.md](FEATURES.md) — Complete implemented feature inventory
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Technical architecture & data model
-- [TESTING_REPORT.md](TESTING_REPORT.md) — Actual verification commands, outcomes, bugs fixed & limits
+- [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) — Development progress log
+- [FEATURES.md](FEATURES.md) — Complete implemented feature list
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Technical architecture & evidence data model
+- [TESTING_REPORT.md](TESTING_REPORT.md) — Actual verification commands, unseen evaluation metrics, Lighthouse & browser results
 - [PRIVACY_AND_SECURITY.md](PRIVACY_AND_SECURITY.md) — Local-first protections, CSP notes & honest limits
-- [CHANGES_FROM_ROUND_1.md](CHANGES_FROM_ROUND_1.md) — Honest comparison against Round 1 commitments
-- [ROADMAP.md](ROADMAP.md) — Future post-hackathon roadmap
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution workflow & quality rules
-- `docs/BriefReady_Final_Submission.pdf` — Final hackathon submission PDF with screenshots, architecture & test results
+- [CHANGES_FROM_ROUND_1.md](CHANGES_FROM_ROUND_1.md) — Honest comparison against Round 1 Project Plan
+- [ROADMAP.md](ROADMAP.md) — Post-hackathon roadmap
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guidelines
+- [BriefReady_Final_Submission.pdf](docs/BriefReady_Final_Submission.pdf) — Final hackathon submission PDF
 
 ## Team QuantumMinds
 
@@ -129,11 +155,9 @@ npm run test:e2e      # Playwright E2E + Axe-core WCAG 2.1 AA + privacy & respon
 
 ## Known Limitations
 
-- Extraction rules target English website development requests; non-English requests are preserved for manual review.
-- Human pilot testing (4/5 users & 25% reply-time target) is documented as pending until conducted with real participants.
-- Automated Playwright tests ran on Chromium (Chrome); Firefox and WebKit automated runs are pending.
+- Extraction rules target English website development requests; non-English requests are preserved safely for manual review.
+- Human pilot testing (4/5 independent completions & 25% shorter reply time targets) is honestly marked **Pending** until performed with real participants.
 - Clearing app memory cannot erase text left on the OS clipboard, browser extensions, or external chat/email threads.
-- See [TESTING_REPORT.md](TESTING_REPORT.md) and [PRIVACY_AND_SECURITY.md](PRIVACY_AND_SECURITY.md) for full details.
 
 ## License
 

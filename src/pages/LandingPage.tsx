@@ -52,9 +52,9 @@ export function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0.92, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
+              transition={{ duration: 0.35 }}
               className="lg:col-span-6 space-y-6"
             >
               <div
@@ -119,9 +119,9 @@ export function LandingPage() {
 
             {/* Live Transformation Visual */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0.92, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08 }}
+              transition={{ duration: 0.4, delay: 0.04 }}
               className="lg:col-span-6"
             >
               <div className="surface-elevated overflow-hidden">

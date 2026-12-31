@@ -37,6 +37,7 @@ interface ReviewSessionContextValue {
   setLastError: (msg: string | null) => void;
   toastMessage: string | null;
   notify: (msg: string) => void;
+  dismissToast: () => void;
   selectedFindingId: string | null;
   setSelectedFindingId: (id: string | null) => void;
   highlightedSpans: EvidenceSpan[];
@@ -74,6 +75,14 @@ export function ReviewSessionProvider({ children }: { children: ReactNode }) {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const revisionRef = useRef<number>(0);
   const toastTimerRef = useRef<number | null>(null);
+
+  const dismissToast = useCallback(() => {
+    setToastMessage(null);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+  }, []);
 
   const notify = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -419,6 +428,7 @@ export function ReviewSessionProvider({ children }: { children: ReactNode }) {
     setLastError,
     toastMessage,
     notify,
+    dismissToast,
     selectedFindingId,
     setSelectedFindingId,
     highlightedSpans,

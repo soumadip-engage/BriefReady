@@ -1,34 +1,68 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
 import { ReviewSessionProvider } from './hooks/useReviewSession';
 import { AppShell } from './components/AppShell';
 import { LandingPage } from './pages/LandingPage';
-import { WorkspacePage } from './pages/WorkspacePage';
-import { ReviewPage } from './pages/ReviewPage';
-import { BriefPage } from './pages/BriefPage';
-import { ChecklistPage } from './pages/ChecklistPage';
-import { QuestionsPage } from './pages/QuestionsPage';
-import { ExportPage } from './pages/ExportPage';
-import { PrivacyPage } from './pages/PrivacyPage';
+
+const WorkspacePage = lazy(() =>
+  import('./pages/WorkspacePage').then((m) => ({ default: m.WorkspacePage })),
+);
+const ReviewPage = lazy(() =>
+  import('./pages/ReviewPage').then((m) => ({ default: m.ReviewPage })),
+);
+const BriefPage = lazy(() =>
+  import('./pages/BriefPage').then((m) => ({ default: m.BriefPage })),
+);
+const ChecklistPage = lazy(() =>
+  import('./pages/ChecklistPage').then((m) => ({ default: m.ChecklistPage })),
+);
+const QuestionsPage = lazy(() =>
+  import('./pages/QuestionsPage').then((m) => ({ default: m.QuestionsPage })),
+);
+const ExportPage = lazy(() =>
+  import('./pages/ExportPage').then((m) => ({ default: m.ExportPage })),
+);
+const PrivacyPage = lazy(() =>
+  import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
+);
+
+function RouteLoader() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="mx-auto max-w-4xl px-4 py-16 text-center text-sm"
+      style={{ color: 'var(--text-muted)' }}
+    >
+      Loading workspace…
+    </div>
+  );
+}
 
 export function App() {
   return (
-    <ReviewSessionProvider>
-      <HashRouter>
-        <AppShell>
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/workspace" element={<WorkspacePage />} />
-            <Route path="/review" element={<ReviewPage />} />
-            <Route path="/brief" element={<BriefPage />} />
-            <Route path="/checklist" element={<ChecklistPage />} />
-            <Route path="/questions" element={<QuestionsPage />} />
-            <Route path="/export" element={<ExportPage />} />
-            <Route path="/privacy" element={<PrivacyPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </AppShell>
-      </HashRouter>
-    </ReviewSessionProvider>
+    <MotionConfig reducedMotion="user">
+      <ReviewSessionProvider>
+        <HashRouter>
+          <AppShell>
+            <Suspense fallback={<RouteLoader />}>
+              <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/workspace" element={<WorkspacePage />} />
+                <Route path="/review" element={<ReviewPage />} />
+                <Route path="/brief" element={<BriefPage />} />
+                <Route path="/checklist" element={<ChecklistPage />} />
+                <Route path="/questions" element={<QuestionsPage />} />
+                <Route path="/export" element={<ExportPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </AppShell>
+        </HashRouter>
+      </ReviewSessionProvider>
+    </MotionConfig>
   );
 }
 

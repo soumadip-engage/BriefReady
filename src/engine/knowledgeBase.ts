@@ -348,7 +348,8 @@ export const FEATURE_CATALOG: FeatureDefinition[] = [
     key: 'social_links',
     label: 'Social media links / integration',
     category: 'feature',
-    pattern: /\b(?:social\s+(?:media\s+)?(?:links?|icons?|integration|feed)|instagram\s+feed)\b/i,
+    pattern:
+      /\b(?:social\s+(?:media\s+)?(?:links?|icons?|integration|feed)|(?:instagram|facebook|linkedin|youtube|twitter|x)\s+(?:links?|icons?|feed|integration))\b/i,
     defaultDeliverable: true,
     acceptanceSuggestions: [
       'Each social link points to the client’s verified profile URL.',

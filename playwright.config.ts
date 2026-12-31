@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const enableExtraBrowsers = process.env.PW_ALL_BROWSERS === '1';
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
@@ -20,6 +22,29 @@ export default defineConfig({
         channel: process.env.CI ? undefined : 'chrome',
       },
     },
+    ...(process.env.CI
+      ? []
+      : [
+          {
+            name: 'msedge',
+            use: {
+              ...devices['Desktop Edge'],
+              channel: 'msedge',
+            },
+          },
+        ]),
+    ...(enableExtraBrowsers
+      ? [
+          {
+            name: 'firefox',
+            use: { ...devices['Desktop Firefox'] },
+          },
+          {
+            name: 'webkit',
+            use: { ...devices['Desktop Safari'] },
+          },
+        ]
+      : []),
   ],
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 4173',

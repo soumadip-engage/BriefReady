@@ -12,10 +12,7 @@
 - [x] Phase 3 — Modular 10-stage deterministic analysis engine (`src/engine/*`) + 36 synthetic fixtures (26 dev + 10 holdout)
 - [x] Phase 4 — Three core innovations (multiple interpretations, continuous evidence verification, acceptance & completion planning)
 - [x] Phase 5 — Connected workflow (Workspace, Split Review + Mobile Show Source, Brief Editor, Deliverables Checklist, Client Questions, Export & Preview, Privacy, Manual Review, Session Clear)
-- [x] Phase 6 — Automated QA (48/48 Vitest, 3/3 Playwright E2E, Axe-core 0 violations across all 8 screens in light & dark, privacy/network check, 320–1440px responsive verification, bugs fixed & retested)
-- [x] Phase 7 — Final documentation set, screenshots, and 5-page submission PDF (`docs/BriefReady_Final_Submission.pdf`), GitHub Actions CI & Pages workflows
-- [ ] Phase 8 — Push feature branch to GitHub & verify live GitHub Pages URL (requires connecting GitHub auth / credentials in this environment)
-
-## Workspace Note
-
-Mid-session, the workspace directory moved from `C:\Users\souma\OneDrive\Desktop\BriefReady-main` to `C:\Users\souma\OneDrive\Desktop\MeetAndHack\BriefReady-main`, alongside `BriefReady-Round-1-Plan.pdf`. All active files, docs, tests, screenshots, and the final PDF were synced into `MeetAndHack\BriefReady-main` and aligned directly against the actual 6-page Round 1 Plan.
+- [x] Phase 6 — Safe GitHub history reconciliation onto `origin/main` (`39a5561`) via `feat/briefready-reconciled` (backup branch `backup/pre-reconcile-94babd0` preserved; zero force-push)
+- [x] Phase 7 — Independent 15-case unseen evaluation (`45/46` → `46/46` recall, `103/103` exact evidence, `0` false positives), Lighthouse audit (`99/100/100/100`), route code-splitting + `<MotionConfig reducedMotion="user">`, dismissible toast, and **4-browser Playwright E2E matrix (`20/20` passed across Chromium, Edge, Firefox, WebKit)**
+- [x] Phase 8 — Updated README (badges, Mermaid diagram, clean screenshots), docs, and regenerated 5-page final submission PDF
+- [ ] Phase 9 — Push branch, enable GitHub Pages (Settings → Pages → Source: GitHub Actions), and verify live public URL in incognito desktop & mobile browsers

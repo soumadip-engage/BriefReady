@@ -60,7 +60,7 @@ const PROJECT_TYPE_PATTERNS: ReadonlyArray<{ label: string; isWeb: boolean; patt
   {
     label: 'Portfolio website',
     isWeb: true,
-    pattern: /\bportfolio\s+(?:website|site)\b/i,
+    pattern: /\bportfolio(?:\s+(?:website|site))?\b/i,
   },
   {
     label: 'Marketing website',
