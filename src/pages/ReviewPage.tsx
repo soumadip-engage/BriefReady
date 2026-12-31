@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -40,6 +41,7 @@ export function ReviewPage() {
   const [filter, setFilter] = useState<FilterTab>('all');
   const [mobileSourceOpen, setMobileSourceOpen] = useState(false);
   const [resolutionDrafts, setResolutionDrafts] = useState<Record<string, string>>({});
+  const prefersReducedMotion = useReducedMotion();
 
   const activeFinding = useMemo(
     () => analysis?.findings.find((f) => f.id === selectedFindingId) ?? null,
@@ -124,7 +126,12 @@ export function ReviewPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0.96, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
+      className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6"
+    >
       {/* Header & Summary */}
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="space-y-1.5">
@@ -429,6 +436,6 @@ export function ReviewPage() {
           </div>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }

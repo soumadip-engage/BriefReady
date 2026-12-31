@@ -86,8 +86,8 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module map and strongly 
 
 - **Vitest unit, unseen eval, targeted fixes & integration suite:** `65 / 65` passed (26 dev + 10 reserved holdout + 15 independent unseen + 15 targeted list-negation/duration/non-web/PII tests + 7 innovation/security + 6 RTL workflows)
 - **Independent 15-case unseen evaluation:** `46 / 46` (`100.0%`) builder-task recall · `103 / 103` (`100.0%`) exact evidence match · `0` invented quotes · `0` unsupported confirmed tasks
-- **Playwright 4-browser E2E matrix:** `20 / 20` passed across Chromium (Chrome), Microsoft Edge, Firefox `162.0.1`, and WebKit `27.2` (`29.7 s`)
-- **Lighthouse production audit (measured on prior commit `b831851`):** Performance **99** · Accessibility **100** · Best Practices **100** · SEO **100** (`FCP 1.7s`, `LCP 1.7s`, `TBT 10ms`, `CLS 0.016`; *not re-run after latest targeted patch*)
+- **Playwright 4-browser E2E matrix (`feat/premium-ui`):** `20 / 20` passed across Chromium (Chrome), Microsoft Edge, Firefox `162.0.1`, and WebKit `27.2` (`45.4 s`)
+- **Lighthouse production audit (`feat/premium-ui`):** Performance **94** · Accessibility **100** · Best Practices **100** · SEO **100** (`FCP 0.8s`, `LCP 2.2s`, `TBT 80ms`, `CLS 0.128`, `SI 1.2s`)
 - **Axe-core WCAG 2.1 AA:** `0` violations across all 8 screens (light & dark)
 - **Privacy checks:** `0` external network requests · `0` client data in `localStorage`, `sessionStorage`, or URLs
 
@@ -95,11 +95,42 @@ Full breakdown (including baseline vs. post-fix metrics and pending human pilot 
 
 ## Technology Stack
 
-- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Motion, Lucide React, React Router (`HashRouter`)
+- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Motion, `@formkit/auto-animate`, Lenis (landing page smooth scroll only), Lucide React, React Router (`HashRouter`)
 - **Typography:** Self-hosted `@fontsource-variable/inter` and `@fontsource-variable/manrope`
 - **Analysis Engine:** Pure deterministic browser TypeScript (`src/engine/*`)
 - **Quality & Testing:** Vitest, React Testing Library, Playwright, Axe-core, Lighthouse, ESLint, Prettier
 - **CI / Hosting:** GitHub Actions (`.github/workflows/ci.yml`, `.github/workflows/deploy.yml`) + GitHub Pages
+
+## Open-Source Libraries, Components & Asset Licences
+
+All runtime code, fonts, UI components, and visual assets are free, open-source, and stored locally so the app satisfies its strict Content Security Policy with zero external asset requests.
+
+| Asset / Library | Version / Source | Purpose | Licence |
+|---|---|---|---|
+| `react` & `react-dom` | `19.3.1` | UI rendering | MIT |
+| `react-router-dom` | `7.18.8` | HashRouter navigation | MIT |
+| `motion` | `15.1.0` | Page, hero step, and card transitions (`reducedMotion="user"`) | MIT |
+| `@formkit/auto-animate` | `0.11.0` | Checklist & question list add/remove/reorder animations | MIT |
+| `lenis` | `1.3.32` | Smooth scrolling on the landing page only (skipped under reduced motion) | MIT |
+| `lucide-react` | `1.98.0` | Consistent vector icons | ISC |
+| `@fontsource-variable/inter` | `6.0.2` | Self-hosted variable body font | OFL-1.1 |
+| `@fontsource-variable/manrope` | `6.0.0` | Self-hosted variable display font | OFL-1.1 |
+| `tailwindcss` & `@tailwindcss/vite` | `4.3.5` | Styling & design tokens | MIT |
+| `vite` / `@vitejs/plugin-react` | `8.4.6` / `6.4.0` | Bundler & dev server | MIT |
+| `typescript` | `6.0.3` | Type safety | Apache-2.0 |
+| `vitest` / `@vitest/coverage-v8` / `jsdom` | `5.1.2` / `31.3.0` | Unit & integration test runner | MIT |
+| `@testing-library/*` | `16.3.3` / `8.0.0` / `14.6.15` | Component & workflow tests | MIT |
+| `@playwright/test` | `1.66.1` | 4-browser E2E test suite | Apache-2.0 |
+| `axe-core` / `@axe-core/playwright` | `4.14.1` | Automated WCAG 2.1 AA audits | MPL-2.0 |
+| `eslint` / `typescript-eslint` / `prettier` | `10.17.0` / `8.79.0` / `3.10.3` | Linting & formatting | MIT |
+| `src/components/ui/DotGridPattern.tsx` | Adapted concept from Magic UI `DotPattern` | Radial-faded hero dot background SVG | MIT |
+| `src/components/ui/BorderBeam.tsx` | Adapted concept from Magic UI `BorderBeam` | Indigo→violet→mint rotating hero showcase border | MIT |
+| `src/components/ui/BlurFade.tsx` | Adapted concept from Magic UI `BlurFade` | Subtle below-the-fold reveal (resting blur removed for crisp off-screen rendering) | MIT |
+| `public/favicon.svg` | Original BriefReady SVG by Team QuantumMinds | Chat + document + checkmark brand mark | MIT (project licence) |
+| `public/art/hero-workflow-bg.svg` (`4.37 kB`) | Original SVG by Team QuantumMinds | Landing hero chat-bubble, document & checklist background art | MIT (project licence) |
+| `public/art/workflow-accent.svg` (`0.81 kB`) | Original SVG by Team QuantumMinds | Subtle workflow accent motifs for innovations & CTA bands | MIT (project licence) |
+
+*(GSAP, Anime.js, React Spring, Rive, and Motion Primitives are intentionally **not** installed.)*
 
 ## Getting Started
 

@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
   Check,
@@ -56,6 +57,7 @@ export function ExportPage() {
   const [copiedKind, setCopiedKind] = useState<string | null>(null);
   const [manualFallbackMsg, setManualFallbackMsg] = useState<string | null>(null);
   const previewRef = useRef<HTMLTextAreaElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const payload = useMemo(
     () => (analysis ? buildExportPayload(analysis, activeKind, questionFormat) : null),
@@ -89,7 +91,12 @@ export function ExportPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-6">
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0.96, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
+      className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-6"
+    >
       <div className="space-y-1">
         <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--brand-text)' }}>
           Export &amp; Preview
@@ -261,6 +268,6 @@ export function ExportPage() {
           }}
         />
       </div>
-    </div>
+    </motion.div>
   );
 }

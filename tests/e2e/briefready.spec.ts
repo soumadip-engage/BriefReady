@@ -49,7 +49,15 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     await expect(
       page.getByRole('heading', { name: /from unclear requests to actionable project briefs/i }),
     ).toBeVisible();
-    await page.waitForTimeout(600);
+    // Let the step-by-step hero transformation finish & verify interactive Replay + step tabs
+    await expect(page.getByText(/clean brief output \(live engine\)/i)).toBeVisible({
+      timeout: 5000,
+    });
+    await page.getByRole('button', { name: /^replay$/i }).click();
+    await expect(page.getByText(/raw message received/i)).toBeVisible();
+    await page.getByRole('tab', { name: /4\. brief/i }).click();
+    await expect(page.getByText(/clean brief output \(live engine\)/i)).toBeVisible();
+    await page.waitForTimeout(350);
 
     // Axe accessibility check on landing page
     const landingA11y = await new AxeBuilder({ page })
@@ -161,7 +169,10 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     // Toggle dark mode & verify Accessibility on landing dark mode
     await page.getByRole('button', { name: /switch to dark mode/i }).click();
     await page.goto('/#/');
-    await page.waitForTimeout(600);
+    await expect(page.getByText(/clean brief output \(live engine\)/i)).toBeVisible({
+      timeout: 5000,
+    });
+    await page.waitForTimeout(350);
     await captureCleanScreenshot(page, saveShots, 'docs/screenshots/08-landing-dark.png');
     const darkA11y = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(darkA11y.violations).toEqual([]);
@@ -195,6 +206,11 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
       expect(overflowLanding, `Horizontal overflow on Landing at ${vp.name}`).toBe(false);
 
       await page.goto('/#/workspace');
+      await expect(page.getByRole('heading', { name: /request input workspace/i })).toBeVisible();
+      const overflowWorkspace = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1,
+      );
+      expect(overflowWorkspace, `Horizontal overflow on Workspace at ${vp.name}`).toBe(false);
       await page.getByRole('button', { name: /load example/i }).click();
       await page.getByRole('button', { name: /analyze request/i }).click();
       await expect(page.getByRole('heading', { name: /café website/i })).toBeVisible();
