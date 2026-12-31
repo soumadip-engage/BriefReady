@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   AlertCircle,
   ArrowRight,
@@ -26,6 +27,7 @@ export function WorkspacePage() {
   const { draftInput, setDraftInput, lastError, setLastError, runAnalysis, notify } =
     useReviewSession();
   const navigate = useNavigate();
+  const prefersReducedMotion = useReducedMotion();
   const [clipboardNotice, setClipboardNotice] = useState<string | null>(null);
 
   const charCount = draftInput.length;
@@ -67,7 +69,12 @@ export function WorkspacePage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8">
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0.96, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
+      className="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8"
+    >
       <div className="space-y-2">
         <h1 className="text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
           Request Input Workspace
@@ -306,6 +313,6 @@ export function WorkspacePage() {
           ))}
         </div>
       </section>
-    </div>
+    </motion.div>
   );
 }

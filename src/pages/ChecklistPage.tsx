@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAutoAnimate } from '@formkit/auto-animate/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
   Check,
@@ -31,6 +33,15 @@ export function ChecklistPage() {
     notify,
   } = useReviewSession();
   const navigate = useNavigate();
+  const prefersReducedMotion = useReducedMotion();
+  const [activeListRef] = useAutoAnimate<HTMLElement>({
+    duration: prefersReducedMotion ? 0 : 240,
+    easing: 'ease-out',
+  });
+  const [pausedListRef] = useAutoAnimate<HTMLElement>({
+    duration: prefersReducedMotion ? 0 : 240,
+    easing: 'ease-out',
+  });
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState('');
@@ -83,7 +94,12 @@ export function ChecklistPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 space-y-6">
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0.96, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
+      className="mx-auto max-w-4xl px-4 py-8 sm:px-6 space-y-6"
+    >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
           <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--brand-text)' }}>
@@ -159,7 +175,7 @@ export function ChecklistPage() {
       </div>
 
       {/* Active Confirmed Tasks */}
-      <section className="space-y-3" aria-label="Active deliverables">
+      <section ref={activeListRef} className="space-y-3" aria-label="Active deliverables">
         {activeTasks.length === 0 ? (
           <div className="surface-card p-8 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
             No confirmed, unblocked builder tasks are currently active. Check Review for paused
@@ -291,7 +307,7 @@ export function ChecklistPage() {
 
       {/* Paused / Held Tasks (Innovation 2 + Conflicts) */}
       {pausedOrHeld.length > 0 && (
-        <section className="space-y-3" aria-label="Paused tasks awaiting confirmation">
+        <section ref={pausedListRef} className="space-y-3" aria-label="Paused tasks awaiting confirmation">
           <h2 className="text-sm font-bold flex items-center gap-2" style={{ color: 'var(--danger-text)' }}>
             <AlertTriangle className="h-4 w-4" aria-hidden="true" />
             Paused / withheld tasks ({pausedOrHeld.length}) — not included in active checklist
@@ -345,6 +361,6 @@ export function ChecklistPage() {
           ))}
         </section>
       )}
-    </div>
+    </motion.div>
   );
 }

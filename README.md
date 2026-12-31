@@ -6,8 +6,6 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-65%2F65_Passed-6E9F18?style=flat-square&logo=vitest&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-20%2F20_(4_Browsers)-2EAD33?style=flat-square&logo=playwright&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-4338CA?style=flat-square)
 ![Privacy](https://img.shields.io/badge/Processing-100%25_Local_Browser-059669?style=flat-square)
 
@@ -82,24 +80,58 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module map and strongly 
 |---|---|
 | ![Same-phase booking conflict banner and escaped script tag](docs/screenshots/10-conflict-detection.png) | ![Mobile review screen with Show Source dialog](docs/screenshots/09-mobile-review-375.png) |
 
-## Verified Quality Snapshot (31 December 2026)
+## Release candidate · 1 January 2027
 
-- **Vitest unit, unseen eval, targeted fixes & integration suite:** `65 / 65` passed (26 dev + 10 reserved holdout + 15 independent unseen + 15 targeted list-negation/duration/non-web/PII tests + 7 innovation/security + 6 RTL workflows)
-- **Independent 15-case unseen evaluation:** `46 / 46` (`100.0%`) builder-task recall · `103 / 103` (`100.0%`) exact evidence match · `0` invented quotes · `0` unsupported confirmed tasks
-- **Playwright 4-browser E2E matrix:** `20 / 20` passed across Chromium (Chrome), Microsoft Edge, Firefox `162.0.1`, and WebKit `27.2` (`29.7 s`)
-- **Lighthouse production audit (measured on prior commit `b831851`):** Performance **99** · Accessibility **100** · Best Practices **100** · SEO **100** (`FCP 1.7s`, `LCP 1.7s`, `TBT 10ms`, `CLS 0.016`; *not re-run after latest targeted patch*)
-- **Axe-core WCAG 2.1 AA:** `0` violations across all 8 screens (light & dark)
-- **Privacy checks:** `0` external network requests · `0` client data in `localStorage`, `sessionStorage`, or URLs
+- [Application commit 06f3c58](https://github.com/soumadip-engage/BriefReady/actions/runs/53029696687) passed 68 Vitest tests and 32 browser tests across Chromium, Edge, Firefox and WebKit. [Testing details](TESTING_REPORT.md)
+- Lighthouse mobile performance varied across environments. The PR runner scored 69, push runner 71 and local production preview 98. Accessibility and best practices scored 100, SEO 91 and CLS 0. The 90 performance target remains open.
+- The 15 independent fixtures yielded 46/46 expected tasks and 103/103 exact source matches. No listed forbidden tasks appeared. Results describe those examples only.
+- Production uses `connect-src 'none'`. The development server allows same-origin hot reload. An undone proposal is removed from the reply. Dismissed findings hide their questions until restored.
+- [Round 1 delivery review](CHANGES_FROM_ROUND_1.md) · [Pilot and demo guide](docs/PILOT.md). The human pilot and public deployment are pending.
+- Antigravity and ChatGPT/Codex assisted with code, tests and documentation. Runtime analysis uses local rules.
 
-Full breakdown (including baseline vs. post-fix metrics and pending human pilot testing) is recorded in [TESTING_REPORT.md](TESTING_REPORT.md).
+| Before | After |
+|---|---|
+| ![Previous landing](docs/screenshots/before/01-landing-light.png) | ![New landing](docs/screenshots/01-landing-light.png) |
+| ![Previous review](docs/screenshots/before/02-review-dashboard.png) | ![New review](docs/screenshots/02-review-dashboard.png) |
 
 ## Technology Stack
 
-- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Motion, Lucide React, React Router (`HashRouter`)
+- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Motion, `@formkit/auto-animate`, Lenis (landing page smooth scroll only), Lucide React, React Router (`HashRouter`)
 - **Typography:** Self-hosted `@fontsource-variable/inter` and `@fontsource-variable/manrope`
 - **Analysis Engine:** Pure deterministic browser TypeScript (`src/engine/*`)
 - **Quality & Testing:** Vitest, React Testing Library, Playwright, Axe-core, Lighthouse, ESLint, Prettier
 - **CI / Hosting:** GitHub Actions (`.github/workflows/ci.yml`, `.github/workflows/deploy.yml`) + GitHub Pages
+
+## Open-Source Libraries, Components & Asset Licences
+
+All runtime code, fonts, UI components, and visual assets are free, open-source, and stored locally so the app satisfies its strict Content Security Policy with zero external asset requests.
+
+| Asset / Library | Version / Source | Purpose | Licence |
+|---|---|---|---|
+| `react` & `react-dom` | `19.3.1` | UI rendering | MIT |
+| `react-router-dom` | `7.18.8` | HashRouter navigation | MIT |
+| `motion` | `15.1.0` | Workspace page and review card transitions (`reducedMotion="user"`) | MIT |
+| `@formkit/auto-animate` | `0.11.0` | Checklist & question list add/remove/reorder animations | MIT |
+| `lenis` | `1.3.32` | Smooth scrolling on the landing page only (fine pointers only, skipped under reduced motion) | MIT |
+| `lucide-react` | `1.98.0` | Consistent vector icons | ISC |
+| `@fontsource-variable/inter` | `6.0.2` | Self-hosted variable body font | OFL-1.1 |
+| `@fontsource-variable/manrope` | `6.0.0` | Self-hosted variable display font | OFL-1.1 |
+| `tailwindcss` & `@tailwindcss/vite` | `4.3.5` | Styling & design tokens | MIT |
+| `vite` / `@vitejs/plugin-react` | `8.4.6` / `6.4.0` | Bundler & dev server | MIT |
+| `typescript` | `6.0.3` | Type safety | Apache-2.0 |
+| `vitest` / `@vitest/coverage-v8` / `jsdom` | `5.1.2` / `31.3.0` | Unit & integration test runner | MIT |
+| `@testing-library/*` | `16.3.3` / `8.0.0` / `14.6.15` | Component & workflow tests | MIT |
+| `@playwright/test` | `1.66.1` | 4-browser E2E test suite | Apache-2.0 |
+| `axe-core` / `@axe-core/playwright` | `4.14.1` | Automated WCAG 2.1 AA audits | MPL-2.0 |
+| `eslint` / `typescript-eslint` / `prettier` | `10.17.0` / `8.79.0` / `3.10.3` | Linting & formatting | MIT |
+| `src/components/ui/DotGridPattern.tsx` | Adapted concept from Magic UI `DotPattern` | Radial-faded hero dot background SVG | MIT |
+| `src/components/ui/BorderBeam.tsx` | Adapted concept from Magic UI `BorderBeam` | Indigo→violet→mint rotating hero showcase border | MIT |
+| `src/components/ui/BlurFade.tsx` | Adapted concept from Magic UI `BlurFade` | Subtle below-the-fold reveal (resting blur removed for crisp off-screen rendering) | MIT |
+| `public/favicon.svg` | Original BriefReady SVG by Team QuantumMinds | Chat + document + checkmark brand mark | MIT (project licence) |
+| `public/art/hero-workflow-bg.svg` (`4.37 kB`) | Original SVG by Team QuantumMinds | Landing hero chat-bubble, document & checklist background art | MIT (project licence) |
+| `public/art/workflow-accent.svg` (`0.81 kB`) | Original SVG by Team QuantumMinds | Subtle workflow accent motifs for innovations & CTA bands | MIT (project licence) |
+
+*(GSAP, Anime.js, React Spring, Rive, and Motion Primitives are intentionally **not** installed.)*
 
 ## Getting Started
 
@@ -114,7 +146,8 @@ Full breakdown (including baseline vs. post-fix metrics and pending human pilot 
 ```bash
 git clone https://github.com/soumadip-engage/BriefReady.git
 cd BriefReady
-npm install
+npm ci
+npx playwright install chromium firefox webkit
 
 # Run local development server
 npm run dev
@@ -129,7 +162,10 @@ npm run preview
 npm run lint
 npm run typecheck
 npm run test          # Vitest unit, unseen evaluation & RTL integration tests
-npm run test:e2e      # Playwright E2E + Axe-core + privacy & responsive checks
+npm run test:e2e      # Chromium with Axe and privacy assertions
+# With Edge installed, set PW_ALL_BROWSERS=1 for all four browsers.
+# In PowerShell use $env:PW_ALL_BROWSERS="1" before npm run test:e2e
+node scripts/generate-pdf.mjs  # after Chromium screenshots
 ```
 
 *(On Windows PowerShell where script execution policy blocks `npm.ps1`, use `npm.cmd`.)*

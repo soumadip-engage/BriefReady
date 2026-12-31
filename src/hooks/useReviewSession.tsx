@@ -129,33 +129,31 @@ export function ReviewSessionProvider({ children }: { children: ReactNode }) {
     setSelectedFindingId(findingId);
   }, []);
 
-  const editFinding = useCallback((findingId: string, newValue: string) => {
+  // A proposal belongs to one particular edit. Never send it after undo or replacement.
+  const reviseFinding = useCallback((findingId: string, newValue?: string) => {
     setAnalysis((prev) => {
       if (!prev) return prev;
+      const current = prev.findings.find(f => f.id === findingId);
+      if (!current || (newValue !== undefined && newValue === current.currentValue)) return prev;
+      const next = newValue === undefined
+        ? restoreFindingOriginal(current, prev.originalText)
+        : applyFindingEdit(current, newValue, prev.originalText);
+      const questions = prev.questions.filter(q =>
+        q.category !== 'change_request' || !q.relatedFindingIds.includes(findingId)
+      );
+      const relatedQuestionId = questions.find(q => q.relatedFindingIds.includes(findingId))?.id ?? null;
       return {
         ...prev,
-        findings: prev.findings.map((f) =>
-          f.id === findingId ? applyFindingEdit(f, newValue, prev.originalText) : f,
-        ),
+        findings: prev.findings.map(f => f.id === findingId ? {...next, relatedQuestionId} : f),
+        questions: questions.map((q,order) => ({...q, order})),
       };
     });
   }, []);
-
-  const restoreFinding = useCallback(
-    (findingId: string) => {
-      setAnalysis((prev) => {
-        if (!prev) return prev;
-        return {
-          ...prev,
-          findings: prev.findings.map((f) =>
-            f.id === findingId ? restoreFindingOriginal(f, prev.originalText) : f,
-          ),
-        };
-      });
-      notify('Restored original source-supported requirement.');
-    },
-    [notify],
-  );
+  const editFinding = reviseFinding;
+  const restoreFinding = useCallback((findingId: string) => {
+    reviseFinding(findingId);
+    notify('Restored original source-supported requirement.');
+  }, [notify, reviseFinding]);
 
   const askClientAboutFinding = useCallback(
     (findingId: string): string | null => {
@@ -231,37 +229,24 @@ export function ReviewSessionProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const dismissFinding = useCallback(
-    (findingId: string, reason = 'Dismissed during manual review.') => {
-      setAnalysis((prev) => {
-        if (!prev) return prev;
-        return {
-          ...prev,
-          findings: prev.findings.map((f) =>
-            f.id === findingId ? { ...f, dismissed: true, dismissReason: reason } : f,
-          ),
-        };
-      });
-      notify('Finding dismissed (source evidence preserved).');
-    },
-    [notify],
-  );
-
-  const undismissFinding = useCallback(
-    (findingId: string) => {
-      setAnalysis((prev) => {
-        if (!prev) return prev;
-        return {
-          ...prev,
-          findings: prev.findings.map((f) =>
-            f.id === findingId ? { ...f, dismissed: false, dismissReason: undefined } : f,
-          ),
-        };
-      });
-      notify('Finding restored to active review.');
-    },
-    [notify],
-  );
+  const setDismissal = useCallback((findingId: string, reason?: string) => {
+    setAnalysis(prev => {
+      if (!prev) return prev;
+      const findings = prev.findings.map(f => f.id === findingId
+        ? {...f, dismissed: reason !== undefined, dismissReason: reason} : f);
+      const hidden = new Set(findings.filter(f => f.dismissed).map(f => f.id));
+      return {
+        ...prev, findings,
+        questions: prev.questions.map(q => ({
+          ...q, suppressed: q.relatedFindingIds.some(id => hidden.has(id)),
+        })),
+      };
+    });
+    notify(reason === undefined ? 'Finding restored to active review.' : 'Finding dismissed (source evidence preserved).');
+  }, [notify]);
+  const dismissFinding = useCallback((id: string, reason = 'Dismissed during manual review.') =>
+    setDismissal(id, reason), [setDismissal]);
+  const undismissFinding = useCallback((id: string) => setDismissal(id), [setDismissal]);
 
   const addManualFinding = useCallback(
     (input: Omit<ManualFindingInput, 'originalText' | 'sourceRevision'>): Finding | null => {

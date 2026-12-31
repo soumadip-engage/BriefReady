@@ -1,36 +1,32 @@
-# Changes From Round 1
+# Round 1 delivery review · 1 January 2027
 
-> **Input-file status (31 December 2026):** No Round 1 submission file has been placed inside `docs/` yet (currently `docs/` contains only `screenshots/` and `BriefReady_Final_Submission.pdf`). This checklist therefore maps every promised item found in the existing 6-page Round 1 Plan in the parent directory (`../BriefReady-Round-1-Plan.pdf`, 29 Dec 2026) honestly as **Done**, **Partial**, or **Not done**. Once you place the exact submitted Round 1 file into `docs/`, re-run the comparison against that file and update any rows that differ.
+Source: BriefReady_Complete_Submission.pdf, 13 pages, supplied in the project workspace. Page numbers count the two continuation slides. The source is kept outside this public repository. “Done” means the behavior exists in the candidate. Evaluation, publication and human evidence are tracked separately.
 
-## Promised Round 1 Feature Checklist
-
-| # | Promised Round 1 Item | Status | Evidence / Honest Notes |
+| Pages | Commitment | Status | Implementation or remaining evidence |
 |---|---|---|---|
-| 1 | Single pasted client message, 10,000 UTF-16 limit without silent truncation | **Done** | `src/engine/validator.ts` + `src/pages/WorkspacePage.tsx`; tested on empty, whitespace, and 10,200-char oversized inputs |
-| 2 | Core 3-label taxonomy: `Confirmed`, `Unclear`, `Missing` (proposals never a 4th label) | **Done** | `src/types/brief.ts`, `src/components/StatusBadge.tsx`; `PendingEditAnnotation` is kept separate |
-| 3 | Separate attributes for owner, phase, and inclusion/exclusion | **Done** | `Finding.owner`, `Finding.phase`, `Finding.inclusion` |
-| 4 | Immutable source visible beside review (desktop) + **Show Source** control (mobile) | **Done** | Sticky `SourceViewer` + accessible mobile modal dialog; tested at 375px |
-| 5 | Exact UTF-16 evidence range check (`originalText.slice(start, end) === originalQuote`) | **Done** | `src/engine/evidenceVerifier.ts`; `103/103` unseen + all baseline & 15 regression cases verified |
-| 6 | **Innovation 1:** Keep exclusions, future ideas, and conflicts out of launch scope | **Done** | Fixed full list negation (`No blog, gallery or login`, `We do not need a blog, gallery or login`, `without X, Y and Z`, contractions, `but` reset), future-phase separation, same-phase conflicts showing both quotes |
-| 7 | **Innovation 2:** Recheck commitments after every edit (`2 → 5` pages, Restore / Ask Client) | **Done** | Pauses task, flags `+3 additional pages`, blocks confirmed export, offers **Restore Original** and **Ask Client** |
-| 8 | **Innovation 3:** Ask what proves work is done; suppress duplicate if already stated | **Done** | Acceptance prompt lists + suppression when client specifies an explicit acceptance test |
-| 9 | Missing decisions with `null` quote and `"To be confirmed."` (including non-website fallback) | **Done** | General missing decisions & questions added for non-website projects (e.g., Android/desktop apps) + scope notice recommending manual review |
-| 10 | Ambiguous dates & durations preserved verbatim without inventing calendar dates | **Done** | Preferred/weekday dates and durations (`in 10 days`, `within 2 weeks`, `in one month`) preserved verbatim and prompt for start date |
-| 11 | Editable brief, confirmed-only checklist, prioritized questions (top 5 default, edit/reorder), and 4 copy outputs incl. Annotated Draft | **Done** | Synchronized in-memory `useReviewSession`; manual copy only; clipboard-denied fallback tested |
-| 12 | Manual passage highlighting to add missed findings & non-destructive dismiss/restore | **Done** | `SourceViewer` selection/offset form + `FindingCard` dismiss/restore |
-| 13 | Privacy: local-only, no backend/API keys, in-memory only, self-hosted fonts, strict meta CSP, sensitive-data warning | **Done** | `src/utils/privacyCheck.ts` warns locally before & after analysis on password/API key/card/email/phone without echoing values; zero external requests |
-| 14 | Hosting-layer HTTP security header (`frame-ancestors 'none'`) | **Partial** | Meta CSP protects scripts/connections/objects/forms; `frame-ancestors 'none'` requires hosting-layer HTTP headers (not configurable inside static `<meta>` tags on GitHub Pages) |
-| 15 | 30+ synthetic evaluation requests (including 10 reserved unseen) | **Done** | 36 baseline (`DEV-01..26`, `HOLD-01..10`) + 15 independent unseen (`IND-01..15`) + 15 targeted fix cases (`FIX1..FIX4`) |
-| 16 | Automated WCAG 2.2 AA & 200% zoom + screen-reader verification | **Partial** | Axe-core WCAG 2.1 AA returned 0 violations across all 8 views (light & dark) and Lighthouse Accessibility scored 100; manual NVDA/VoiceOver screen-reader and physical-device 200% zoom checks are not yet executed |
-| 17 | Cross-browser E2E testing | **Done** | Chromium (Chrome), Microsoft Edge, Firefox 162.0.1, and WebKit 27.2 all verified (`20/20` passed prior to latest fixes; re-run recorded in `TESTING_REPORT.md`) |
-| 18 | Human pilot study (4/5 independent completions & 25% faster reply prep) | **Not done** | Honestly pending genuine external human participants; no results fabricated |
-| 19 | Public live URL verification in incognito desktop & mobile browser | **Not done** | Feature branch `feat/briefready-reconciled` is pushed with passing CI; GitHub Pages (`has_pages=False`) requires merging to `main` and enabling **Settings → Pages → Source: GitHub Actions** |
-
-## Additions Beyond the 6-Page Round 1 Plan
-
-- Multiple-interpretation option cards for ambiguous catalog features (booking, menu, payments, contact form, blog, newsletter, user accounts, search, live chat).
-- Dark mode theme with WCAG 2.1 AA contrast (`--brand-primary: #4f46e5` / `--brand-text: #a5b4fc`).
-- Chat vs. Email question preview switcher and 4 quick sample scenarios in Workspace.
-- `React.lazy` route code splitting, `<MotionConfig reducedMotion="user">`, dismissible toast notifications, and `public/robots.txt`.
-- GitHub Actions CI (`.github/workflows/ci.yml`) and Pages deployment (`.github/workflows/deploy.yml`).
-- Out-of-scope items (login accounts, cloud database, chatbot, payments/Razorpay, auto-sending emails, automatic estimates, contracts, file imports) remain intentionally excluded from the MVP.
+| 1–2 | Pre-quote support for freelancers, small agencies and students | Done | English website requests are the primary use case. No automated estimates or commitments. |
+| 3–4 | One client message, editable brief, deliverables and follow-up | Done | Workspace, Review, Brief, Checklist, Questions and Export share a session. |
+| 3–4 | Confirmed, Unclear and Missing with exact source spans where available | Done | segmenter.ts and evidenceVerifier.ts preserve UTF-16 ranges, reject mismatches and keep missing evidence null. |
+| 3–5 | Scope Guard for exclusions, later ideas, uncertainties and conflicts | Done | contextAnalyzer.ts, conflictAndGapDetector.ts and checklist eligibility. Conflicts hold tasks for review. |
+| 3, 8 | Live Edit Re-check, proposal, pause, Restore Original and Ask Client | Done | Editing two pages to five pauses the task. Undo or replacing the proposal now removes its outdated question. |
+| 3, 6 | Done Prompts and suppression of settled topics | Done | Feature catalog suggests checks. Explicit acceptance evidence suppresses duplicate prompts for recognized features. |
+| 4–5 | Café walkthrough including menu, contact form, client photos, excluded payments and possible booking | Done | Real engine in the landing demo and the default fixture in engine.test.ts. Friday remains a target to clarify. |
+| 4–6 | Highlight, mobile Show Source, manual selection, dismiss and restore | Done | SourceViewer and FindingCard. Undo preserves edited follow-ups. |
+| 4–6 | Manual copy of brief, checklist and questions, plain-text fallback | Done | exporter.ts and clipboard.ts. Annotated draft is an additional output. No automatic sending. |
+| 6 | Up to five ranked prompts with duplicate filtering and remaining gaps visible | Done | Five preselected at most. Scope and conflicts precede dates within tiers, style comes last. Reviewers can explicitly add or select more. |
+| 6 | Text labels, plain text rendering and small screens | Done | StatusBadge, escaped React text, responsive Playwright checks from 320 to 1440 px. |
+| 7–8 | Local React, TypeScript, CSS, Vite and deterministic rules | Done | No server, database or remote model. Tailwind generates local CSS. |
+| 7–8 | Single state, precise clause positions, reset and replacement | Done | React context and state replace the proposed useReducer. A custom splitter replaces Intl.Segmenter. Only the theme preference persists. |
+| 7–8 | No request content in logs, analytics, URLs or persistent storage | Done | Production CSP blocks connections, privacy.spec.ts checks a synthetic marker and a blocked same-origin fetch. Browser extensions and user copies are outside app control. |
+| 7–9 | Static HTTPS and deployed privacy verification | Partial | GitHub Pages workflow replaces the proposed hosting options. Production preview tested locally. Live verification remains open. |
+| 8–10 | GitHub, CI, architecture diagrams, rule and journey tests | Done | Workflow matrix, Mermaid in ARCHITECTURE.md, Vitest, Playwright and Axe. |
+| 8–10 | Keyboard, accessibility and WCAG 2.2 AA | Partial | Automated checks cover selected routes. Manual keyboard and assistive technology review remains open. |
+| 9, 13 | Team ownership, cross-review, disclosures and official build-window evidence | Partial | Three roles in README and PDF. Git history records changes. Team review, event eligibility and private registration details require separate evidence. |
+| 10–11 | Original benchmark of 20 development and 10 frozen unseen messages with six category quotas | Partial | 26 development and 10 holdout fixtures exist, plus 15 independent and 15 regression cases. Original quotas and pre-build freeze cannot be established. Previously inspected fixtures are regression data. |
+| 10–11 | One logged failure, repair and retest | Done | See TESTING_REPORT.md for stale proposals, dismissed prompts, ranking and CSP. |
+| 11 | Exact quote match 100% and explicit task recall at least 85% | Done | Independent fixtures produced 103/103 exact quoted findings and 46/46 expected task matches. These are fixture results only. |
+| 11 | Zero unsupported confirmed exports | Partial | No listed forbidden task matched. The benchmark does not enumerate every possible unexpected export. |
+| 10–11 | Five matched pairs, four independent completions and 25% median time saving | Not done | See docs/PILOT.md. No real participant outcomes supplied. |
+| 10 | Live presentation | Not done | Demo path prepared in docs/PILOT.md. No claim that a presentation occurred. |
+| 12 | Roadmap for paraphrases, dates, other domains, reply comparison, Markdown/PDF, languages, teams and opt-in AI safeguards | Done | Documented as future work in ROADMAP.md. Relative durations and general non-web fallback are available now. |
+| 12 | Full implementation of those future extensions | Not done | Deliberately deferred. The submission report PDF is separate from in-app export. |

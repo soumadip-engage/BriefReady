@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { useAutoAnimate } from '@formkit/auto-animate/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowDown,
   ArrowUp,
@@ -39,6 +41,11 @@ export function QuestionsPage() {
   const [newPriority, setNewPriority] = useState<QuestionPriority>('high');
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [questionsListRef] = useAutoAnimate<HTMLDivElement>({
+    duration: prefersReducedMotion ? 0 : 250,
+    easing: 'ease-out',
+  });
 
   const orderedQuestions = useMemo(
     () =>
@@ -99,7 +106,12 @@ export function QuestionsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0.96, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
+      className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6"
+    >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
           <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--brand-text)' }}>
@@ -147,7 +159,7 @@ export function QuestionsPage() {
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div ref={questionsListRef} className="space-y-3">
             {visibleQuestions.map((q, idx) => {
               const ps = priorityStyle(q.priority);
               const isEditing = editingId === q.id;
@@ -438,6 +450,6 @@ export function QuestionsPage() {
           </div>
         </aside>
       </div>
-    </div>
+    </motion.div>
   );
 }
