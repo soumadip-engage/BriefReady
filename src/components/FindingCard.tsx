@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -69,9 +70,12 @@ export function FindingCard({ finding, onShowSource, compact = false }: FindingC
   };
 
   return (
-    <article
+    <motion.article
+      initial={false}
+      animate={{ y: isSelected ? -2 : 0 }}
+      transition={{ duration: 0.16 }}
       aria-label={finding.title}
-      className={`rounded-xl border transition-all ${compact ? 'p-3.5' : 'p-4'}`}
+      className={`rounded-xl border transition-colors ${compact ? 'p-3.5' : 'p-4'}`}
       style={{
         backgroundColor: 'var(--bg-surface)',
         borderColor: isSelected
@@ -391,6 +395,6 @@ export function FindingCard({ finding, onShowSource, compact = false }: FindingC
           </ul>
         </div>
       )}
-    </article>
+    </motion.article>
   );
 }

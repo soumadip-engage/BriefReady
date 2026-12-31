@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -129,7 +129,11 @@ export function HeroTransformation({ analysis, onTryExample }: HeroTransformatio
             borderColor: 'var(--border-subtle)',
           }}
         >
-          <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Transformation steps">
+          <div
+            className="flex flex-wrap items-center gap-1"
+            role="tablist"
+            aria-label="Transformation steps"
+          >
             {STEPS.map((s) => {
               const active = step === s.id;
               return (
@@ -173,10 +177,17 @@ export function HeroTransformation({ analysis, onTryExample }: HeroTransformatio
             borderColor: 'var(--border-subtle)',
           }}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wide"
+            style={{ color: 'var(--text-muted)' }}
+          >
             <span className="inline-flex items-center gap-1.5">
               {step === 1 ? (
-                <ScanSearch className="h-3.5 w-3.5" style={{ color: 'var(--brand-text)' }} aria-hidden="true" />
+                <ScanSearch
+                  className="h-3.5 w-3.5"
+                  style={{ color: 'var(--brand-text)' }}
+                  aria-hidden="true"
+                />
               ) : (
                 <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
               )}
@@ -224,170 +235,243 @@ export function HeroTransformation({ analysis, onTryExample }: HeroTransformatio
           style={{ backgroundColor: 'var(--bg-surface)' }}
         >
           {/* Replace the panel immediately. An interrupted exit must never strand the previous step. */}
-            {step === 0 && (
-              <motion.div
-                key="stage-raw"
-                initial={{ opacity: 0.7, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25 }}
-                className="flex-1 flex flex-col items-center justify-center text-center py-6 space-y-2.5"
+          {step === 0 && (
+            <div
+              key="stage-raw"
+              className="br-panel-enter flex-1 flex flex-col items-center justify-center text-center py-6 space-y-2.5"
+            >
+              <div
+                className="flex h-11 w-11 items-center justify-center rounded-2xl border"
+                style={{
+                  backgroundColor: 'var(--brand-soft)',
+                  borderColor: 'color-mix(in srgb, var(--brand-primary) 25%, transparent)',
+                  color: 'var(--brand-text)',
+                }}
               >
+                <MessageSquareText className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+                Mixed requirements, exclusions, vague terms &amp; missing details
+              </p>
+              <p className="text-xs max-w-sm" style={{ color: 'var(--text-muted)' }}>
+                One unstructured chat message arrives. Watch BriefReady extract exact source
+                evidence before anything enters your brief.
+              </p>
+            </div>
+          )}
+
+          {step === 1 && (
+            <div
+              key="stage-scan"
+              className="br-panel-enter flex-1 flex flex-col justify-center space-y-3 py-3"
+            >
+              <p
+                className="text-xs font-bold uppercase tracking-wide flex items-center gap-1.5"
+                style={{ color: 'var(--brand-text)' }}
+              >
+                <ScanSearch className="h-3.5 w-3.5" aria-hidden="true" />
+                Scanning exact UTF-16 source spans
+              </p>
+              <div className="space-y-2 text-xs">
                 <div
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl border"
+                  className="flex items-center justify-between rounded-lg border px-3 py-2"
                   style={{
-                    backgroundColor: 'var(--brand-soft)',
-                    borderColor: 'color-mix(in srgb, var(--brand-primary) 25%, transparent)',
-                    color: 'var(--brand-text)',
+                    borderColor: 'var(--confirmed-border)',
+                    backgroundColor: 'var(--confirmed-bg)',
+                    color: 'var(--confirmed-text)',
                   }}
                 >
-                  <MessageSquareText className="h-5 w-5" aria-hidden="true" />
+                  <span>“two-page”, “menu”, “contact form”</span>
+                  <strong>Explicit tasks</strong>
                 </div>
-                <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-                  Mixed requirements, exclusions, vague terms &amp; missing details
-                </p>
-                <p className="text-xs max-w-sm" style={{ color: 'var(--text-muted)' }}>
-                  One unstructured chat message arrives. Watch BriefReady extract exact source
-                  evidence before anything enters your brief.
-                </p>
-              </motion.div>
-            )}
+                <div
+                  className="flex items-center justify-between rounded-lg border px-3 py-2"
+                  style={{
+                    borderColor: 'var(--unclear-border)',
+                    backgroundColor: 'var(--unclear-bg)',
+                    color: 'var(--unclear-text)',
+                  }}
+                >
+                  <span>“modern”, “Maybe add booking later.”, “Ideally live by Friday.”</span>
+                  <strong>Ambiguous</strong>
+                </div>
+                <div
+                  className="flex items-center justify-between rounded-lg border px-3 py-2"
+                  style={{
+                    borderColor: 'var(--border-strong)',
+                    backgroundColor: 'var(--bg-subtle)',
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  <span>“No online payments.” · “We’ll send photos.”</span>
+                  <strong>Excluded / Client</strong>
+                </div>
+              </div>
+            </div>
+          )}
 
-            {step === 1 && (
-              <motion.div
-                key="stage-scan"
-                initial={{ opacity: 0.7, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25 }}
-                className="flex-1 flex flex-col justify-center space-y-3 py-3"
+          {step === 2 && (
+            <div
+              key="stage-labels"
+              className="br-panel-enter flex-1 flex flex-col justify-center gap-3 py-2"
+            >
+              <p
+                className="text-xs font-bold uppercase tracking-wide"
+                style={{ color: 'var(--text-muted)' }}
               >
-                <p className="text-xs font-bold uppercase tracking-wide flex items-center gap-1.5" style={{ color: 'var(--brand-text)' }}>
-                  <ScanSearch className="h-3.5 w-3.5" aria-hidden="true" />
-                  Scanning exact UTF-16 source spans
-                </p>
-                <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between rounded-lg border px-3 py-2" style={{ borderColor: 'var(--confirmed-border)', backgroundColor: 'var(--confirmed-bg)', color: 'var(--confirmed-text)' }}>
-                    <span>“two-page”, “menu”, “contact form”</span>
-                    <strong>Explicit tasks</strong>
-                  </div>
-                  <div className="flex items-center justify-between rounded-lg border px-3 py-2" style={{ borderColor: 'var(--unclear-border)', backgroundColor: 'var(--unclear-bg)', color: 'var(--unclear-text)' }}>
-                    <span>“modern”, “Maybe add booking later.”, “Ideally live by Friday.”</span>
-                    <strong>Ambiguous</strong>
-                  </div>
-                  <div className="flex items-center justify-between rounded-lg border px-3 py-2" style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}>
-                    <span>“No online payments.” · “We’ll send photos.”</span>
-                    <strong>Excluded / Client</strong>
-                  </div>
+                Three core evidence statuses — zero silent assumptions
+              </p>
+              <div className="grid grid-cols-3 gap-2.5 text-center">
+                <div
+                  className="rounded-xl border p-3 space-y-1"
+                  style={{
+                    backgroundColor: 'var(--confirmed-bg)',
+                    borderColor: 'var(--confirmed-border)',
+                    color: 'var(--confirmed-text)',
+                  }}
+                >
+                  <CheckCircle2 className="h-5 w-5 mx-auto" aria-hidden="true" />
+                  <p className="text-xl font-extrabold">{confirmedTasks.length}</p>
+                  <p className="text-[11px] font-bold">Confirmed</p>
                 </div>
-              </motion.div>
-            )}
+                <div
+                  className="rounded-xl border p-3 space-y-1"
+                  style={{
+                    backgroundColor: 'var(--unclear-bg)',
+                    borderColor: 'var(--unclear-border)',
+                    color: 'var(--unclear-text)',
+                  }}
+                >
+                  <AlertTriangle className="h-5 w-5 mx-auto" aria-hidden="true" />
+                  <p className="text-xl font-extrabold">{unclearItems.length}</p>
+                  <p className="text-[11px] font-bold">Unclear</p>
+                </div>
+                <div
+                  className="rounded-xl border p-3 space-y-1"
+                  style={{
+                    backgroundColor: 'var(--missing-bg)',
+                    borderColor: 'var(--missing-border)',
+                    color: 'var(--missing-text)',
+                  }}
+                >
+                  <HelpCircle className="h-5 w-5 mx-auto" aria-hidden="true" />
+                  <p className="text-xl font-extrabold">{missingItems.length}</p>
+                  <p className="text-[11px] font-bold">Missing</p>
+                </div>
+              </div>
+              <p className="text-[11px] text-center" style={{ color: 'var(--text-muted)' }}>
+                Plus {excludedItems.length} confirmed exclusion &amp; {clientItems.length}{' '}
+                client-owned asset separated from developer tasks.
+              </p>
+            </div>
+          )}
 
-            {step === 2 && (
-              <motion.div
-                key="stage-labels"
-                initial={{ opacity: 0.7, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25 }}
-                className="flex-1 flex flex-col justify-center gap-3 py-2"
+          {step === 3 && (
+            <div key="stage-brief" className="br-panel-enter space-y-2.5">
+              <div
+                className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide"
+                style={{ color: 'var(--brand-text)' }}
               >
-                <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
-                  Three core evidence statuses — zero silent assumptions
-                </p>
-                <div className="grid grid-cols-3 gap-2.5 text-center">
-                  <div className="rounded-xl border p-3 space-y-1" style={{ backgroundColor: 'var(--confirmed-bg)', borderColor: 'var(--confirmed-border)', color: 'var(--confirmed-text)' }}>
-                    <CheckCircle2 className="h-5 w-5 mx-auto" aria-hidden="true" />
-                    <p className="text-xl font-extrabold">{confirmedTasks.length}</p>
-                    <p className="text-[11px] font-bold">Confirmed</p>
-                  </div>
-                  <div className="rounded-xl border p-3 space-y-1" style={{ backgroundColor: 'var(--unclear-bg)', borderColor: 'var(--unclear-border)', color: 'var(--unclear-text)' }}>
-                    <AlertTriangle className="h-5 w-5 mx-auto" aria-hidden="true" />
-                    <p className="text-xl font-extrabold">{unclearItems.length}</p>
-                    <p className="text-[11px] font-bold">Unclear</p>
-                  </div>
-                  <div className="rounded-xl border p-3 space-y-1" style={{ backgroundColor: 'var(--missing-bg)', borderColor: 'var(--missing-border)', color: 'var(--missing-text)' }}>
-                    <HelpCircle className="h-5 w-5 mx-auto" aria-hidden="true" />
-                    <p className="text-xl font-extrabold">{missingItems.length}</p>
-                    <p className="text-[11px] font-bold">Missing</p>
-                  </div>
-                </div>
-                <p className="text-[11px] text-center" style={{ color: 'var(--text-muted)' }}>
-                  Plus {excludedItems.length} confirmed exclusion &amp; {clientItems.length} client-owned asset separated from developer tasks.
-                </p>
-              </motion.div>
-            )}
+                <span className="inline-flex items-center gap-1.5">
+                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                  Clean brief output (live engine)
+                </span>
+                <span>Exact quotes verified</span>
+              </div>
 
-            {step === 3 && (
-              <motion.div
-                key="stage-brief"
-                initial={{ opacity: 0.75, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.28 }}
-                className="space-y-2.5"
-              >
-                <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--brand-text)' }}>
-                  <span className="inline-flex items-center gap-1.5">
-                    <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                    Clean brief output (live engine)
-                  </span>
-                  <span>Exact quotes verified</span>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div
+                  className="rounded-xl border p-2.5 space-y-1"
+                  style={{
+                    backgroundColor: 'var(--confirmed-bg)',
+                    borderColor: 'var(--confirmed-border)',
+                  }}
+                >
+                  <p
+                    className="text-xs font-bold flex items-center gap-1"
+                    style={{ color: 'var(--confirmed-text)' }}
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    Confirmed ({confirmedTasks.length})
+                  </p>
+                  <ul className="text-xs space-y-0.5" style={{ color: 'var(--confirmed-text)' }}>
+                    {confirmedTasks.slice(0, 3).map((f) => (
+                      <li key={f.id}>• {f.currentValue}</li>
+                    ))}
+                  </ul>
                 </div>
 
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <div className="rounded-xl border p-2.5 space-y-1" style={{ backgroundColor: 'var(--confirmed-bg)', borderColor: 'var(--confirmed-border)' }}>
-                    <p className="text-xs font-bold flex items-center gap-1" style={{ color: 'var(--confirmed-text)' }}>
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      Confirmed ({confirmedTasks.length})
-                    </p>
-                    <ul className="text-xs space-y-0.5" style={{ color: 'var(--confirmed-text)' }}>
-                      {confirmedTasks.slice(0, 3).map((f) => (
-                        <li key={f.id}>• {f.currentValue}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="rounded-xl border p-2.5 space-y-1" style={{ backgroundColor: 'var(--unclear-bg)', borderColor: 'var(--unclear-border)' }}>
-                    <p className="text-xs font-bold flex items-center gap-1" style={{ color: 'var(--unclear-text)' }}>
-                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      Unclear ({unclearItems.length})
-                    </p>
-                    <ul className="text-xs space-y-0.5" style={{ color: 'var(--unclear-text)' }}>
-                      {unclearItems.slice(0, 3).map((f) => (
-                        <li key={f.id}>• {f.title}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="rounded-xl border p-2.5 space-y-1" style={{ backgroundColor: 'var(--missing-bg)', borderColor: 'var(--missing-border)' }}>
-                    <p className="text-xs font-bold flex items-center gap-1" style={{ color: 'var(--missing-text)' }}>
-                      <HelpCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      Missing ({missingItems.length})
-                    </p>
-                    <ul className="text-xs space-y-0.5" style={{ color: 'var(--missing-text)' }}>
-                      {missingItems.slice(0, 2).map((f) => (
-                        <li key={f.id}>• {f.title}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="rounded-xl border p-2.5 space-y-1" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-strong)' }}>
-                    <p className="text-xs font-bold flex items-center gap-1" style={{ color: 'var(--text-primary)' }}>
-                      <Ban className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      Excluded &amp; Client
-                    </p>
-                    <ul className="text-xs space-y-0.5" style={{ color: 'var(--text-secondary)' }}>
-                      {excludedItems.slice(0, 1).map((f) => (
-                        <li key={f.id}>• {f.currentValue}</li>
-                      ))}
-                      {clientItems.slice(0, 1).map((f) => (
-                        <li key={f.id} className="flex items-center gap-1">
-                          <User className="h-3 w-3 shrink-0" aria-hidden="true" />
-                          <span>{f.currentValue}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <div
+                  className="rounded-xl border p-2.5 space-y-1"
+                  style={{
+                    backgroundColor: 'var(--unclear-bg)',
+                    borderColor: 'var(--unclear-border)',
+                  }}
+                >
+                  <p
+                    className="text-xs font-bold flex items-center gap-1"
+                    style={{ color: 'var(--unclear-text)' }}
+                  >
+                    <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    Unclear ({unclearItems.length})
+                  </p>
+                  <ul className="text-xs space-y-0.5" style={{ color: 'var(--unclear-text)' }}>
+                    {unclearItems.slice(0, 3).map((f) => (
+                      <li key={f.id}>• {f.title}</li>
+                    ))}
+                  </ul>
                 </div>
-              </motion.div>
-            )}
+
+                <div
+                  className="rounded-xl border p-2.5 space-y-1"
+                  style={{
+                    backgroundColor: 'var(--missing-bg)',
+                    borderColor: 'var(--missing-border)',
+                  }}
+                >
+                  <p
+                    className="text-xs font-bold flex items-center gap-1"
+                    style={{ color: 'var(--missing-text)' }}
+                  >
+                    <HelpCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    Missing ({missingItems.length})
+                  </p>
+                  <ul className="text-xs space-y-0.5" style={{ color: 'var(--missing-text)' }}>
+                    {missingItems.slice(0, 2).map((f) => (
+                      <li key={f.id}>• {f.title}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div
+                  className="rounded-xl border p-2.5 space-y-1"
+                  style={{
+                    backgroundColor: 'var(--bg-subtle)',
+                    borderColor: 'var(--border-strong)',
+                  }}
+                >
+                  <p
+                    className="text-xs font-bold flex items-center gap-1"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    <Ban className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    Excluded &amp; Client
+                  </p>
+                  <ul className="text-xs space-y-0.5" style={{ color: 'var(--text-secondary)' }}>
+                    {excludedItems.slice(0, 1).map((f) => (
+                      <li key={f.id}>• {f.currentValue}</li>
+                    ))}
+                    {clientItems.slice(0, 1).map((f) => (
+                      <li key={f.id} className="flex items-center gap-1">
+                        <User className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        <span>{f.currentValue}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Footer Action Row */}
           <div

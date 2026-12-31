@@ -298,3 +298,19 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep text at full contrast throughout every step, including interrupted replay. */
+@keyframes br-panel-enter {
+  from { transform: translateY(6px); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .br-panel-enter { animation: br-panel-enter 250ms ease-out; }
+}
+
+@media (pointer: coarse) {
+  .br-border-beam-ring {
+    inset: 0;
+    animation: none;
+  }
+}

@@ -127,8 +127,8 @@ export function ReviewPage() {
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0.96, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={prefersReducedMotion ? false : { y: 8 }}
+      animate={{ y: 0 }}
       transition={{ duration: 0.28, ease: 'easeOut' }}
       className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6"
     >

@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 
 import {
   AlertTriangle,
@@ -31,11 +31,23 @@ export function LandingPage() {
     if (typeof ResizeObserver === 'undefined') return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
+    // Touch scrolling is native. Load wheel smoothing only on precise pointing devices.
+    if (!window.matchMedia('(pointer: fine)').matches) return;
     let disposed = false;
     let instance: import('lenis').default | undefined;
-    void import('lenis').then(({default: Lenis}) => {
-      if (!disposed) instance = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.95, autoRaf: true });
-    }).catch(() => { /* Native scrolling remains available if the optional chunk fails. */ });
+    void import('lenis')
+      .then(({ default: Lenis }) => {
+        if (!disposed)
+          instance = new Lenis({
+            duration: 1.05,
+            smoothWheel: true,
+            wheelMultiplier: 0.95,
+            autoRaf: true,
+          });
+      })
+      .catch(() => {
+        /* Native scrolling remains available if the optional chunk fails. */
+      });
     return () => {
       disposed = true;
       instance?.destroy();
@@ -70,12 +82,7 @@ export function LandingPage() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0.92, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="lg:col-span-6 space-y-6"
-            >
+            <div className="br-panel-enter lg:col-span-6 space-y-6">
               <div
                 className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold shadow-sm"
                 style={{
@@ -148,7 +155,8 @@ export function LandingPage() {
                   onClick={() => navigate('/workspace')}
                   className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
                   style={{
-                    background: 'linear-gradient(120deg, var(--brand-primary), var(--brand-violet))',
+                    background:
+                      'linear-gradient(120deg, var(--brand-primary), var(--brand-violet))',
                   }}
                 >
                   Get Started
@@ -164,28 +172,30 @@ export function LandingPage() {
                     color: 'var(--text-primary)',
                   }}
                 >
-                  <Sparkles className="h-4 w-4" style={{ color: 'var(--brand-text)' }} aria-hidden="true" />
+                  <Sparkles
+                    className="h-4 w-4"
+                    style={{ color: 'var(--brand-text)' }}
+                    aria-hidden="true"
+                  />
                   Try Example
                 </button>
               </div>
 
-              <p className="text-xs flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
+              <p
+                className="text-xs flex items-center gap-1.5"
+                style={{ color: 'var(--text-muted)' }}
+              >
                 <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 Messages stay in browser memory only — nothing is logged, stored, or transmitted.
               </p>
-            </motion.div>
+            </div>
 
             {/* Step-by-step Hero Transformation */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0.94, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.05 }}
-              className="lg:col-span-6"
-            >
+            <div className="br-panel-enter lg:col-span-6">
               {livePreview && (
                 <HeroTransformation analysis={livePreview} onTryExample={handleTryExample} />
               )}
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -281,8 +291,8 @@ export function LandingPage() {
               Built to stop silent assumptions
             </h2>
             <p className="text-sm sm:text-base" style={{ color: 'var(--text-muted)' }}>
-              Three dedicated safeguards protect your scope from the moment a message arrives to
-              the moment you copy your reply.
+              Three dedicated safeguards protect your scope from the moment a message arrives to the
+              moment you copy your reply.
             </p>
           </BlurFade>
 
@@ -323,7 +333,10 @@ export function LandingPage() {
                     <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
                       {card.title}
                     </h3>
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    <p
+                      className="text-sm leading-relaxed"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
                       {card.desc}
                     </p>
                   </div>
@@ -356,7 +369,10 @@ export function LandingPage() {
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                 Privacy by architecture
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
+              <h2
+                className="text-2xl sm:text-3xl font-bold"
+                style={{ color: 'var(--text-primary)' }}
+              >
                 Ready to clarify your next client request?
               </h2>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
