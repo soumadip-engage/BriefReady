@@ -42,7 +42,7 @@ flowchart TD
 | `src/pages/` | Connected screens (`LandingPage`, `WorkspacePage`, `ReviewPage`, `BriefPage`, `ChecklistPage`, `QuestionsPage`, `ExportPage`, `PrivacyPage`) |
 | `tests/unit/` | 36 baseline synthetic cases (26 dev + 10 holdout) + 15 independent unseen evaluation cases + innovation & security tests |
 | `tests/integration/` | React Testing Library end-to-end component workflows |
-| `tests/e2e/` | Playwright 4-browser suite (Chromium, Edge, Firefox, WebKit), Axe-core WCAG 2.1 AA audits, privacy/network checks, slow loading, responsive checks (320–1440px), screenshot capture |
+| `tests/e2e/` | Playwright 4-browser suite (Chromium, Edge, Firefox, WebKit), Axe-core selected WCAG 2.2 AA audits, privacy/network checks, slow loading, responsive checks (320–1440px), screenshot capture |
 
 ## Core Evidence Model (`src/types/brief.ts`)
 
@@ -72,7 +72,7 @@ A finding is eligible for the **Deliverables Checklist** (`isEligibleChecklistTa
 
 ## Performance, Routing & Deployment
 
-- **Code splitting:** All secondary routes (`Workspace`, `Review`, `Brief`, `Checklist`, `Questions`, `Export`, `Privacy`) load via `React.lazy`, keeping the entry bundle at `458.05 kB` minified (`149.90 kB` gzipped) with zero Vite chunk-size warnings.
+- **Code splitting:** All secondary routes (`Workspace`, `Review`, `Brief`, `Checklist`, `Questions`, `Export`, `Privacy`) load via `React.lazy`, keeping the entry bundle at `383.62 kB` minified (`120.16 kB` gzipped) with zero Vite chunk-size warnings.
 - **Self-hosted assets:** Inter and Manrope variable fonts are bundled locally into `dist/assets/` via `@fontsource-variable/*`, guaranteeing zero third-party network calls.
 - **Static hosting portability:** Uses `HashRouter` and Vite `base: './'` so direct navigation, refreshes, and GitHub Pages subpath hosting work cleanly with zero server rewrites and zero request text in URLs.
 - **SEO & crawlability:** Ships `public/robots.txt`, descriptive `<title>`, and `<meta name="description">`.

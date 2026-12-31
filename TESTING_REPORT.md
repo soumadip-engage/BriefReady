@@ -1,8 +1,30 @@
-# Testing Report — BriefReady
+# BriefReady release verification · 1 January 2027
 
-All results below were recorded from actual command executions in `C:\Users\souma\OneDrive\Desktop\MeetAndHack\BriefReady-main` on **31 December 2026** (Node.js `v24.22.1`, npm `11.19.1`, Windows). Nothing is fabricated or claimed without running it.
+Candidate `14fb5d8` combines the merged fixes with `4ac7d35`. [CI evidence](https://github.com/soumadip-engage/BriefReady/actions/runs/53029039081). Linux, Node 24.24.0 and npm 11.21.3 locally. CI verifies the app on Node 22.
 
-## Actual Latest Command Outcomes (Post-Fixes)
+| Check | Result |
+|---|---|
+| npm ci and npm run check | 68 passed, 0 failed, 0 skipped across five files. Lint, types and Vite passed. Main JS fell from 505.36 to 383.62 kB (120.16 kB gzip) by splitting Motion into workspace chunks, using transform-only landing effects and loading Lenis separately on fine pointers. |
+| Independent evaluation | 46/46 expected task matches, 103/103 exact quotes, no invented missing evidence and no forbidden task matches. Frozen expectations unchanged. This checks named exclusions, not every possible false positive. |
+| Browser projects | Local 18/18 passed on Chromium, Firefox and WebKit. GitHub Actions passed 24/24 across Chromium, Edge, Firefox and WebKit with no failures or skips. Six tests per project, including production privacy and selected Axe WCAG 2.2 AA rules. See linked jobs for browser-level results. |
+| Lighthouse 13.9.1 | GitHub performance 97, accessibility 100, CLS 0. Local final performance 99. An earlier concurrent run scored 58 and an earlier isolated run 75. Environment and load affect timings. Keep the connection policy even when the SEO audit cannot fetch robots.txt. |
+
+## Failure and retest log
+
+1. Two new integration checks failed on stale five-page proposals and dismissed questions. The session now removes invalid change requests, suppresses dismissed questions and restores edited text on undo. Both passed.
+2. A third failing check found the style question at position six before approval at position eight. Style now sorts last. The test passed.
+3. A same-origin fetch succeeded in the production preview. A new test now verifies rejection and checks a synthetic marker in network, console, storage, cookies and URL. The browser test passed.
+4. Initial local runs hit blocked Chromium downloads, GTK dependency checks and Firefox timeouts. The local suite used Chromium 158 via CHROMIUM_PATH and headless WPE WebKit. Firefox passed after waiting for the rendered page before measuring overflow. WebKit showed a stale hero panel. The final implementation replaces outgoing panels immediately and retains the original five-second hero assertion. A separate WebKit run reported contrast as low as 3.93 during a fade. The hero now moves without reducing opacity.
+5. The [main deployment](https://github.com/soumadip-engage/BriefReady/actions/runs/53027305951) failed at Configure Pages with a site lookup error. Enable GitHub Actions in repository Pages settings before deployment. Verify the public URL and privacy behavior independently.
+
+## Evidence limits
+
+The five-person pilot, manual assistive technology pass and live demo remain pending. The local suite uses synthetic data. No measured time-saving claim is made.
+
+## Historical Antigravity report · 31 December 2026 · Windows
+
+The following original results describe the earlier branch only.
+ (Post-Fixes)
 
 | Check | Command | Actual Result |
 |---|---|---|

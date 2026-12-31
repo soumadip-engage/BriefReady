@@ -170,10 +170,10 @@ const html = `<!doctype html>
     <div class="principle">Central Principle: BriefReady must never silently turn an assumption into an agreed requirement.</div>
 
     <div class="grid-4">
-      <div class="kpi"><div class="num">65 / 65</div><div class="lbl">Vitest Unit, Eval &amp; Integration</div></div>
-      <div class="kpi"><div class="num">20 / 20</div><div class="lbl">4-Browser Playwright E2E</div></div>
-      <div class="kpi"><div class="num">94 / 100</div><div class="lbl">Lighthouse Performance</div></div>
-      <div class="kpi"><div class="num">100 / 100</div><div class="lbl">LH A11y · Best Prac · SEO</div></div>
+      <div class="kpi"><div class="num">68 / 68</div><div class="lbl">Vitest Unit, Eval &amp; Integration</div></div>
+      <div class="kpi"><div class="num">24 / 24</div><div class="lbl">4-Browser Playwright E2E</div></div>
+      <div class="kpi"><div class="num">97 / 100</div><div class="lbl">Lighthouse Performance</div></div>
+      <div class="kpi"><div class="num">100 / 100</div><div class="lbl">Lighthouse Accessibility</div></div>
     </div>
 
     <figure style="margin-top: 10px;">
@@ -266,7 +266,7 @@ const html = `<!doctype html>
       <figcaption>Figure 6 — Same-phase booking contradiction showing both quotes + escaped XSS payload rendered as plain text.</figcaption>
     </figure>
     <figure>
-      <img src="${imgDataUri('09-mobile-review-375.png')}" alt="Mobile review screen with Show Source drawer" />
+      <img src="${imgDataUri('09-mobile-review-375.png')}" style="object-position: center 11.7%" alt="Mobile review screen with Show Source drawer" />
       <figcaption>Figure 7 — Responsive 375px mobile layout with accessible Show Source dialog and zero horizontal overflow.</figcaption>
     </figure>
   </div>
@@ -303,16 +303,16 @@ const html = `<!doctype html>
       <tr><td><code>src/engine/evidenceVerifier.ts</code></td><td>Immutable offset verifier, edit drift calculator (2 → 5 pages), export/checklist eligibility guards.</td></tr>
       <tr><td><code>src/engine/questionGenerator.ts</code></td><td>Prioritized, deduplicated questions; suppresses excluded features &amp; answered acceptance tests.</td></tr>
       <tr><td><code>src/engine/exporter.ts</code></td><td>Re-verifies every quote before building Brief, Checklist, Questions (Chat/Email), and Annotated Draft.</td></tr>
-      <tr><td><code>src/App.tsx</code> &amp; <code>src/utils/privacyCheck.ts</code></td><td><code>React.lazy</code> routes (<code>505.36 kB</code> entry / <code>163.39 kB</code> gzipped); local non-echoing sensitive-data detector; AutoAnimate + landing Lenis.</td></tr>
+      <tr><td><code>src/App.tsx</code> &amp; <code>src/utils/privacyCheck.ts</code></td><td><code>React.lazy</code> routes (<code>383.62 kB</code> entry / <code>120.16 kB</code> gzipped); local non-echoing sensitive-data detector; AutoAnimate + landing Lenis.</td></tr>
     </tbody>
   </table>
 
-  <h3>Privacy &amp; Security Controls (Verified Honestly)</h3>
+  <h3>Privacy &amp; Security Controls (Production build)</h3>
   <ul>
     <li><strong>In-memory session only:</strong> Client requests, findings, edits, and questions are never written to <code>localStorage</code>, <code>sessionStorage</code>, cookies, IndexedDB, or URLs. (Only UI theme preference uses <code>localStorage</code>.)</li>
     <li><strong>Zero external network calls:</strong> Self-hosted fonts and local rules produced 0 external requests across Playwright checks.</li>
     <li><strong>XSS &amp; injection safety:</strong> Rendered strictly as React text nodes (no <code>dangerouslySetInnerHTML</code>). Embedded URLs never auto-open; prompt-injection text triggers an informational warning and is treated strictly as data.</li>
-    <li><strong>Content Security Policy:</strong> Ships strict meta CSP (<code>default-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; form-action 'none';</code>) and <code>no-referrer</code>. Hosting HTTP headers are required for <code>frame-ancestors 'none'</code>.</li>
+    <li><strong>Content Security Policy:</strong> Ships strict meta CSP (<code>default-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none';</code>) and <code>no-referrer</code>. Hosting HTTP headers are required for <code>frame-ancestors 'none'</code>.</li>
     <li><strong>Honest boundary:</strong> Clearing BriefReady clears app memory only — not OS clipboard history, extensions, or external emails/chats.</li>
   </ul>
 </section>
@@ -320,38 +320,32 @@ const html = `<!doctype html>
 <!-- PAGE 5: QA, UNSEEN EVAL, LIGHTHOUSE & ROADMAP -->
 <section class="page-break">
   <h2>4. Final Verification Results, Round 1 Alignment &amp; Roadmap</h2>
-  <p>Measured directly on <strong>31 December 2026</strong> (Node <code>v24.22.1</code>, npm <code>11.19.1</code>, Windows). No results are fabricated.</p>
-
+  <p>1 January 2027 · Production build · Candidate 14fb5d8 · Results from local tests and GitHub Actions run 53029039081.</p>
   <table>
-    <thead><tr><th>Verification Check</th><th>Actual Outcome</th></tr></thead>
+    <thead><tr><th>Verification</th><th>Measured result</th></tr></thead>
     <tbody>
-      <tr><td>Lint / Typecheck / Production Build (<code>npm run check</code>)</td><td class="pass">PASS — 0 errors, 0 warnings, built in 535 ms (entry 505.36 kB / 163.39 kB gzip)</td></tr>
-      <tr><td>Vitest Suite (36 baseline + 15 unseen + 15 TDD fixes + 6 RTL)</td><td class="pass">PASS — 65 / 65 passed (5.47 s); targeted TDD suite went 14 fail → 15/15 pass</td></tr>
-      <tr><td>Independent 15-Case Unseen Eval (<code>IND-01..IND-15</code>)</td><td class="pass">PASS — Recall 45/46 (97.8%) → 46/46 (100.0%) · Evidence 103/103 (100.0%) · 0 false positives · 0 invented quotes</td></tr>
-      <tr><td>Playwright 4-Browser E2E (Chrome, Edge, Firefox 162, WebKit 27.2)</td><td class="pass">PASS — 20 / 20 passed (45.4 s; 320–1440px, Hero Replay, slow load, reload, denied clipboard, reduced motion, XSS, 0 ext. reqs)</td></tr>
-      <tr><td>Axe-core WCAG 2.1 AA (8 screens, light &amp; dark)</td><td class="pass">PASS — 0 violations</td></tr>
-      <tr><td>Lighthouse Production Audit (<code>feat/premium-ui</code>)</td><td class="pass">PASS — Performance 94 · A11y 100 · Best Practices 100 · SEO 100 (FCP 0.8s, LCP 2.2s, TBT 80ms, CLS 0.128)</td></tr>
-      <tr><td>Human Pilot Study (4/5 users &amp; 25% reply-time target)</td><td class="pending">PENDING — requires genuine human pilot participants</td></tr>
+      <tr><td>Lint, TypeScript, production build</td><td>Passed. Entry bundle 383.62 kB, 120.16 kB compressed.</td></tr>
+      <tr><td>Vitest and React Testing Library</td><td>68 tests passed across five files, including 15 targeted regressions.</td></tr>
+      <tr><td>15 independent regression examples</td><td>46/46 expected tasks, 103/103 exact evidence matches. No listed forbidden task appeared. These results apply to the tested examples.</td></tr>
+      <tr><td>Playwright and Axe</td><td>Six tests per browser across Chromium, Edge, Firefox and WebKit. Includes mobile widths and selected WCAG 2.2 checks.</td></tr>
+      <tr><td>Lighthouse mobile audit (GitHub)</td><td>Performance 97, Accessibility 100. Cumulative layout shift 0. Local mobile score 99, accessibility 100, CLS 0.</td></tr>
+      <tr><td>Five-person pilot</td><td>Pending. Targets are four independent completions and 25% median time saved.</td></tr>
     </tbody>
   </table>
-
-  <h3>Key Bugs Found &amp; Fixed</h3>
+  <h3>What changed after testing</h3>
   <ul>
-    <li><strong>List negation, durations, non-web &amp; PII (TDD 14 fail → 15/15 pass):</strong> Negation now spans lists (<code>No blog, gallery or login</code>, <code>We do not need...</code>, <code>without X, Y and Z</code>, contractions) and resets at <code>but</code>/positive verbs; durations (<code>in 10 days</code>, <code>within 2 weeks</code>, <code>in one month</code>) stay verbatim and ask for the start date; non-web requests (e.g., Android/desktop apps) get general missing decisions, questions, and scope notice; local non-echoing sensitive-data warnings fire before &amp; after analysis.</li>
-    <li><strong>Independent &amp; holdout gaps:</strong> Added <code>map embed</code> (<code>HOLD-02</code>), platform social links like <code>"Instagram links"</code> (<code>IND-06</code>), and standalone <code>"portfolio"</code> project type.</li>
-    <li><strong>WCAG contrast &amp; UX polish:</strong> Split dark-mode <code>--brand-primary</code> / <code>--brand-text</code> (0 Axe violations), fixed mobile <code>"Add finding"</code> wrap, added scroll reset, dismissible toast button, and <code>public/robots.txt</code>.</li>
+    <li><strong>Stale client replies.</strong> Restoring a two-page site left a question about five pages in the reply. The session now withdraws obsolete proposals and hides follow-ups tied to dismissed findings. Undo preserves the reviewer's wording.</li>
+    <li><strong>Scope.</strong> Exclusions cover lists and reset at contrast clauses. Relative deadlines retain the original duration. Non-website requests get general questions and a manual review notice.</li>
+    <li><strong>Privacy.</strong> The production policy now blocks even same-origin fetches. A synthetic marker test checks network activity, console output, browser storage, cookies and URL.</li>
+    <li><strong>Usability.</strong> Style questions now follow launch and acceptance decisions. Hero panels update without waiting for the previous panel to animate out.</li>
   </ul>
-
-  <h3>Round 1 Alignment &amp; Post-Hackathon Roadmap</h3>
-  <p>All Round 1 commitments (10,000 UTF-16 limit, 3-label evidence model, all 3 innovations, confirmed-only checklist, prioritized questions, annotated draft, local-only privacy, 36+15 synthetic evaluation requests) are delivered without adding login walls or paid services. Deferred future phases:</p>
-  <ol>
-    <li><strong>Phase 2 — Multilingual &amp; Templates:</strong> Rule packs for Hindi/Hinglish/Bengali/European languages plus mobile, e-commerce, SaaS, and design-system templates.</li>
-    <li><strong>Phase 3 — Replies, Diffing &amp; Approvals:</strong> Side-by-side client reply comparison, revision snapshots (<code>v1/v2/v3</code>), and printable sign-off sheets.</li>
-    <li><strong>Phase 4 — Optional Collaboration &amp; Commercial Evaluation:</strong> Opt-in encrypted accounts, server-enforced client/admin roles, and Razorpay subscription billing evaluation (never forced on the free MVP).</li>
-  </ol>
-
-  <h3>Integration, Repository &amp; Deployment Notes</h3>
-  <p class="small">Git branch <code>feat/briefready-reconciled</code> is safely reconciled onto remote <code>origin/main</code> (<code>39a5561</code>) with zero force-push (backup branch <code>backup/pre-reconcile-94babd0</code> preserved). GitHub Actions CI (<code>.github/workflows/ci.yml</code>) and Pages deployment (<code>.github/workflows/deploy.yml</code>) are included. Expected Pages URL: <code>${deployNote}</code>. Repository: <code>https://github.com/soumadip-engage/BriefReady</code>.</p>
+  <h3>Round 1 commitments and limitations</h3>
+  <p>The 13-page plan called for an evidence-backed brief, a guarded checklist and a reply. The working product covers all three. Rules focus on English website requests. Review unusual phrasing and confirm uncertain dates with the client.</p>
+  <p>The benchmark includes 26 development and 10 holdout fixtures. We cannot verify the original freeze date or category quotas. Manual accessibility checks and a live public deployment still need confirmation.</p>
+  <h3>Next steps</h3>
+  <p>Run the matched-task pilot, then evaluate other domains, multilingual requests and revision comparison. Any future external model would require privacy review and explicit consent.</p>
+  <h3>Development disclosure</h3>
+  <p>Antigravity and ChatGPT/Codex assisted with implementation, testing and documentation. The application analyzes messages locally using TypeScript rules.</p>
 </section>
 
 </body>
