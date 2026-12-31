@@ -88,6 +88,11 @@ const PROJECT_TYPE_PATTERNS: ReadonlyArray<{ label: string; isWeb: boolean; patt
     pattern: /\b(?:mobile\s+app(?:lication)?|ios\s+app|android\s+app)\b/i,
   },
   {
+    label: 'Desktop application',
+    isWeb: false,
+    pattern: /\b(?:desktop\s+(?:app(?:lication)?|software|tool|program)|windows\s+app|mac\s+app)\b/i,
+  },
+  {
     label: 'Website',
     isWeb: true,
     pattern: /\b(?:website|web\s+site|site)\b/i,
@@ -105,6 +110,9 @@ const MONTH_DATE_PATTERN =
 
 const WEEKDAY_OR_RELATIVE_DATE_PATTERN =
   /\b(?:by|before|on|live\s+by|launch\s+by|ready\s+by|due)\s+(?:next\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|this\s+week|next\s+week|end\s+of\s+(?:the\s+)?(?:week|month)|eow|eom|\d+\s+(?:days?|weeks?|months?))\b/i;
+
+const DURATION_DEADLINE_PATTERN =
+  /\b(?:in|within)\s+(?:\d{1,3}|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|couple\s+of|few)\s+(?:business\s+|working\s+)?(?:days?|weeks?|months?)\b/i;
 
 const FIRM_TIMELINE_CUE =
   /\b(?:must\s+(?:launch|be\s+live|go\s+live|be\s+ready|finish|deliver)|hard\s+deadline|strict\s+deadline|deadline\s+(?:is|:)|required\s+by|needed\s+by|due\s+by|due\s+on|mandatory\s+launch|no\s+later\s+than)\b/i;
@@ -577,63 +585,93 @@ export function extractRequirements(
       );
     }
 
-    // 8. Timeline & deadlines (firm vs preferred vs ambiguous — never invent calendar dates!)
+    // 8. Timeline & deadlines (firm vs preferred vs duration vs ambiguous — never invent calendar dates!)
     const monthDateMatch = clause.match(MONTH_DATE_PATTERN);
     const weekdayMatch = clause.match(WEEKDAY_OR_RELATIVE_DATE_PATTERN);
-    if ((monthDateMatch || weekdayMatch) && !ctx.isQuotedExample) {
+    const durationMatch = !monthDateMatch && !weekdayMatch ? clause.match(DURATION_DEADLINE_PATTERN) : null;
+    if ((monthDateMatch || weekdayMatch || durationMatch) && !ctx.isQuotedExample) {
       hasAnyTimeline = true;
-      const rawMatch = monthDateMatch ?? weekdayMatch!;
-      const isFirm = FIRM_TIMELINE_CUE.test(clause) && !PREFERRED_TIMELINE_CUE.test(clause);
-      const isPreferred = PREFERRED_TIMELINE_CUE.test(clause) || (!isFirm && !monthDateMatch);
-      const precision: DatePrecision = isFirm
-        ? 'firm'
-        : monthDateMatch && !PREFERRED_TIMELINE_CUE.test(clause)
-          ? 'preferred'
-          : isPreferred
+      if (durationMatch && durationMatch.index !== undefined) {
+        const span = locateMatchSpan(originalText, seg, durationMatch.index, durationMatch[0].length);
+        const durationText = span.quote;
+        findings.push(
+          finalizeFinding(originalText, {
+            id: nextDeterministicId('timeline', sourceRevision),
+            sourceRevision,
+            category: 'timeline',
+            title: `Duration deadline: “${durationText}”`,
+            originalQuote: durationText,
+            originalValue: `Duration stated: "${durationText}" — start date and exact calendar deadline to be confirmed`,
+            currentValue: `Duration stated: "${durationText}" — start date and exact calendar deadline to be confirmed`,
+            status: 'unclear',
+            sourceStart: span.start,
+            sourceEnd: span.end,
+            reason:
+              'Client stated a relative duration without specifying the start date, calendar vs. business days, or an exact calendar deadline.',
+            owner: 'shared',
+            phase: 'initial',
+            inclusion: 'included',
+            isDeliverable: false,
+            relatedQuestionId: null,
+            completed: false,
+            pendingEdit: null,
+            datePrecision: 'ambiguous',
+          }),
+        );
+      } else {
+        const rawMatch = monthDateMatch ?? weekdayMatch!;
+        const isFirm = FIRM_TIMELINE_CUE.test(clause) && !PREFERRED_TIMELINE_CUE.test(clause);
+        const isPreferred = PREFERRED_TIMELINE_CUE.test(clause) || (!isFirm && !monthDateMatch);
+        const precision: DatePrecision = isFirm
+          ? 'firm'
+          : monthDateMatch && !PREFERRED_TIMELINE_CUE.test(clause)
             ? 'preferred'
-            : 'ambiguous';
+            : isPreferred
+              ? 'preferred'
+              : 'ambiguous';
 
-      const status = isFirm && monthDateMatch ? 'confirmed' : 'unclear';
-      const span = locateMatchSpan(originalText, seg, 0, clause.length);
-      const dateText = rawMatch[0];
+        const status = isFirm && monthDateMatch ? 'confirmed' : 'unclear';
+        const span = locateMatchSpan(originalText, seg, 0, clause.length);
+        const dateText = rawMatch[0];
 
-      findings.push(
-        finalizeFinding(originalText, {
-          id: nextDeterministicId('timeline', sourceRevision),
-          sourceRevision,
-          category: 'timeline',
-          title:
-            precision === 'firm'
-              ? `Firm deadline: ${dateText}`
-              : precision === 'preferred'
-                ? `Preferred target date: ${dateText}`
-                : `Ambiguous timing: ${dateText}`,
-          originalQuote: span.quote,
-          originalValue:
-            precision === 'firm'
-              ? `Firm launch deadline: ${dateText}`
-              : `Preferred launch target: ${dateText} (exact calendar date to be confirmed)`,
-          currentValue:
-            precision === 'firm'
-              ? `Firm launch deadline: ${dateText}`
-              : `Preferred launch target: ${dateText} (exact calendar date to be confirmed)`,
-          status,
-          sourceStart: span.start,
-          sourceEnd: span.end,
-          reason:
-            precision === 'firm'
-              ? 'Client expressed a firm launch deadline.'
-              : 'Expressed as a preferred or relative date without a confirmed calendar date, timezone, or milestone schedule.',
-          owner: 'shared',
-          phase: 'initial',
-          inclusion: 'included',
-          isDeliverable: false,
-          relatedQuestionId: null,
-          completed: false,
-          pendingEdit: null,
-          datePrecision: precision,
-        }),
-      );
+        findings.push(
+          finalizeFinding(originalText, {
+            id: nextDeterministicId('timeline', sourceRevision),
+            sourceRevision,
+            category: 'timeline',
+            title:
+              precision === 'firm'
+                ? `Firm deadline: ${dateText}`
+                : precision === 'preferred'
+                  ? `Preferred target date: ${dateText}`
+                  : `Ambiguous timing: ${dateText}`,
+            originalQuote: span.quote,
+            originalValue:
+              precision === 'firm'
+                ? `Firm launch deadline: ${dateText}`
+                : `Preferred launch target: ${dateText} (exact calendar date to be confirmed)`,
+            currentValue:
+              precision === 'firm'
+                ? `Firm launch deadline: ${dateText}`
+                : `Preferred launch target: ${dateText} (exact calendar date to be confirmed)`,
+            status,
+            sourceStart: span.start,
+            sourceEnd: span.end,
+            reason:
+              precision === 'firm'
+                ? 'Client expressed a firm launch deadline.'
+                : 'Expressed as a preferred or relative date without a confirmed calendar date, timezone, or milestone schedule.',
+            owner: 'shared',
+            phase: 'initial',
+            inclusion: 'included',
+            isDeliverable: false,
+            relatedQuestionId: null,
+            completed: false,
+            pendingEdit: null,
+            datePrecision: precision,
+          }),
+        );
+      }
     }
 
     // 9. Approval process

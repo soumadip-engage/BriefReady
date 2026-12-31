@@ -6,8 +6,8 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-49%2F49_Passed-6E9F18?style=flat-square&logo=vitest&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-E2E_%26_Axe-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-65%2F65_Passed-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-20%2F20_(4_Browsers)-2EAD33?style=flat-square&logo=playwright&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-4338CA?style=flat-square)
 ![Privacy](https://img.shields.io/badge/Processing-100%25_Local_Browser-059669?style=flat-square)
 
@@ -32,7 +32,7 @@ No registration, no login, no database, no paid services, and **zero external AI
 
 ## Key Features
 
-- **Request Input Workspace (`#/workspace`):** Multiline editor (10,000-character non-truncating limit), clipboard paste with permission-failure fallback, Load Example, 4 quick sample scenarios, validation, privacy notice, and HTML/script plain-text alert.
+- **Request Input Workspace (`#/workspace`):** Multiline editor (10,000-character non-truncating limit), clipboard paste with permission-failure fallback, Load Example, 4 quick sample scenarios, validation, privacy notice, HTML/script plain-text alert, and **live non-echoing sensitive-data warnings** (password, API key, Luhn-valid card number, email, phone) so users can redact before analyzing.
 - **Split-Screen Review Dashboard (`#/review`):** Immutable original client request panel on desktop (and accessible **Show Source** modal on mobile), exact UTF-16 offset highlighting, filterable summary counters, conflict banners showing both quotes, and manual passage selection.
 - **Editable Project Brief (`#/brief`):** 10 structured sections with `"To be confirmed."` placeholders, inline editing, live side-by-side copy preview, and Restore Original.
 - **Deliverables Checklist (`#/checklist`):** Generated strictly from confirmed, in-scope, unblocked builder tasks. Checking a task marks completion only — never turns an unclear item into confirmed scope.
@@ -84,9 +84,10 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module map and strongly 
 
 ## Verified Quality Snapshot (31 December 2026)
 
-- **Vitest unit, holdout & integration suite:** `49 / 49` passed (26 dev + 10 reserved holdout + 15 independent unseen evaluation cases + 7 innovation/security + 5 RTL workflows)
-- **Independent 15-case unseen evaluation:** `46 / 46` (`100.0%`) builder-task recall · `102 / 102` (`100.0%`) exact evidence match · `0` invented quotes · `0` unsupported confirmed tasks
-- **Lighthouse production audit (desktop/default preset):** Performance **99** · Accessibility **100** · Best Practices **100** · SEO **100** (`FCP 1.7s`, `LCP 1.7s`, `TBT 10ms`, `CLS 0.016`)
+- **Vitest unit, unseen eval, targeted fixes & integration suite:** `65 / 65` passed (26 dev + 10 reserved holdout + 15 independent unseen + 15 targeted list-negation/duration/non-web/PII tests + 7 innovation/security + 6 RTL workflows)
+- **Independent 15-case unseen evaluation:** `46 / 46` (`100.0%`) builder-task recall · `103 / 103` (`100.0%`) exact evidence match · `0` invented quotes · `0` unsupported confirmed tasks
+- **Playwright 4-browser E2E matrix:** `20 / 20` passed across Chromium (Chrome), Microsoft Edge, Firefox `162.0.1`, and WebKit `27.2` (`29.7 s`)
+- **Lighthouse production audit (measured on prior commit `b831851`):** Performance **99** · Accessibility **100** · Best Practices **100** · SEO **100** (`FCP 1.7s`, `LCP 1.7s`, `TBT 10ms`, `CLS 0.016`; *not re-run after latest targeted patch*)
 - **Axe-core WCAG 2.1 AA:** `0` violations across all 8 screens (light & dark)
 - **Privacy checks:** `0` external network requests · `0` client data in `localStorage`, `sessionStorage`, or URLs
 

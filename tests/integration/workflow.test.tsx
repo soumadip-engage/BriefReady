@@ -156,4 +156,24 @@ describe('BriefReady connected UI workflow (React Testing Library)', () => {
     expect(window.localStorage.getItem('briefready-theme') ?? '').not.toContain('script');
     expect(window.sessionStorage.length).toBe(0);
   });
+
+  it('warns locally about sensitive info BEFORE analyzing and lets user edit without echoing secrets', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: /^get started$/i }));
+
+    const textbox = await screen.findByLabelText(/client project request/i);
+    const secretPass = 'TopSecretPass!42';
+    await user.click(textbox);
+    await user.paste(`Build a 2-page website. Admin password: ${secretPass}.`);
+
+    const warning = await screen.findByRole('status', { name: /sensitive data warning/i });
+    expect(warning).toHaveTextContent(/possible password/i);
+    expect(warning).not.toHaveTextContent(secretPass);
+
+    // User edits/redacts before analyzing -> warning disappears
+    await user.clear(textbox);
+    await user.paste('Build a 2-page website.');
+    expect(screen.queryByRole('status', { name: /sensitive data warning/i })).not.toBeInTheDocument();
+  });
 });

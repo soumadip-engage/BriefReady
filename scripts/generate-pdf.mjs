@@ -170,9 +170,9 @@ const html = `<!doctype html>
     <div class="principle">Central Principle: BriefReady must never silently turn an assumption into an agreed requirement.</div>
 
     <div class="grid-4">
-      <div class="kpi"><div class="num">49 / 49</div><div class="lbl">Vitest Unit, Eval &amp; Integration</div></div>
+      <div class="kpi"><div class="num">65 / 65</div><div class="lbl">Vitest Unit, Eval &amp; Integration</div></div>
       <div class="kpi"><div class="num">20 / 20</div><div class="lbl">4-Browser Playwright E2E</div></div>
-      <div class="kpi"><div class="num">99 / 100</div><div class="lbl">Lighthouse Performance</div></div>
+      <div class="kpi"><div class="num">99 / 100</div><div class="lbl">Lighthouse Perf (b831851)</div></div>
       <div class="kpi"><div class="num">100 / 100</div><div class="lbl">LH A11y · Best Prac · SEO</div></div>
     </div>
 
@@ -303,7 +303,7 @@ const html = `<!doctype html>
       <tr><td><code>src/engine/evidenceVerifier.ts</code></td><td>Immutable offset verifier, edit drift calculator (2 → 5 pages), export/checklist eligibility guards.</td></tr>
       <tr><td><code>src/engine/questionGenerator.ts</code></td><td>Prioritized, deduplicated questions; suppresses excluded features &amp; answered acceptance tests.</td></tr>
       <tr><td><code>src/engine/exporter.ts</code></td><td>Re-verifies every quote before building Brief, Checklist, Questions (Chat/Email), and Annotated Draft.</td></tr>
-      <tr><td><code>src/App.tsx</code> (Code Splitting)</td><td><code>React.lazy</code> routes + <code>&lt;Suspense&gt;</code>; entry JS <code>458.05 kB</code> (<code>149.90 kB</code> gzipped), 0 chunk warnings.</td></tr>
+      <tr><td><code>src/App.tsx</code> &amp; <code>src/utils/privacyCheck.ts</code></td><td><code>React.lazy</code> routes (<code>464.02 kB</code> entry / <code>151.56 kB</code> gzipped); local non-echoing sensitive-data detector (password, API key, Luhn card, email, phone).</td></tr>
     </tbody>
   </table>
 
@@ -325,21 +325,21 @@ const html = `<!doctype html>
   <table>
     <thead><tr><th>Verification Check</th><th>Actual Outcome</th></tr></thead>
     <tbody>
-      <tr><td>Lint / Typecheck / Production Build</td><td class="pass">PASS — 0 errors, 0 warnings, built in 643 ms (0 chunk warnings)</td></tr>
-      <tr><td>Baseline Vitest Suite (26 dev + 10 holdout + 7 core + 5 RTL)</td><td class="pass">PASS — 48 / 48 passed</td></tr>
+      <tr><td>Lint / Typecheck / Production Build (<code>npm run check</code>)</td><td class="pass">PASS — 0 errors, 0 warnings, built in 435 ms (0 chunk warnings)</td></tr>
+      <tr><td>Vitest Suite (36 baseline + 15 unseen + 15 TDD fixes + 6 RTL)</td><td class="pass">PASS — 65 / 65 passed (4.21 s); targeted TDD suite went 14 fail → 15/15 pass</td></tr>
       <tr><td>Independent 15-Case Unseen Eval (<code>IND-01..IND-15</code>)</td><td class="pass">PASS — Recall 45/46 (97.8%) → 46/46 (100.0%) · Evidence 103/103 (100.0%) · 0 false positives · 0 invented quotes</td></tr>
-      <tr><td>Playwright 4-Browser E2E (Chrome, Edge, Firefox 162, WebKit 27.2)</td><td class="pass">PASS — 20 / 20 passed (320–1440px, slow loading, reload, denied clipboard, reduced motion, XSS, 0 ext. reqs)</td></tr>
+      <tr><td>Playwright 4-Browser E2E (Chrome, Edge, Firefox 162, WebKit 27.2)</td><td class="pass">PASS — 20 / 20 passed (29.7 s; 320–1440px, slow loading, reload, denied clipboard, reduced motion, XSS, 0 ext. reqs)</td></tr>
       <tr><td>Axe-core WCAG 2.1 AA (8 screens, light &amp; dark)</td><td class="pass">PASS — 0 violations</td></tr>
-      <tr><td>Lighthouse Production Audit (<code>vite preview</code>)</td><td class="pass">PASS — Performance 99 · A11y 100 · Best Practices 100 · SEO 100 (FCP/LCP 1.7s, TBT 10ms, CLS 0.016)</td></tr>
+      <tr><td>Lighthouse Production Audit (prior commit <code>b831851</code>)</td><td class="pass">Performance 99 · A11y 100 · Best Practices 100 · SEO 100 (FCP/LCP 1.7s, TBT 10ms, CLS 0.016) — not re-run post-patch</td></tr>
       <tr><td>Human Pilot Study (4/5 users &amp; 25% reply-time target)</td><td class="pending">PENDING — requires genuine human pilot participants</td></tr>
     </tbody>
   </table>
 
   <h3>Key Bugs Found &amp; Fixed</h3>
   <ul>
+    <li><strong>List negation, durations, non-web &amp; PII (TDD 14 fail → 15/15 pass):</strong> Negation now spans lists (<code>No blog, gallery or login</code>, <code>We do not need...</code>, <code>without X, Y and Z</code>, contractions) and resets at <code>but</code>/positive verbs; durations (<code>in 10 days</code>, <code>within 2 weeks</code>, <code>in one month</code>) stay verbatim and ask for the start date; non-web requests (e.g., Android/desktop apps) get general missing decisions, questions, and scope notice; local non-echoing sensitive-data warnings fire before &amp; after analysis.</li>
     <li><strong>Independent &amp; holdout gaps:</strong> Added <code>map embed</code> (<code>HOLD-02</code>), platform social links like <code>"Instagram links"</code> (<code>IND-06</code>), and standalone <code>"portfolio"</code> project type.</li>
-    <li><strong>WCAG contrast (dark mode):</strong> Split <code>--brand-primary: #4f46e5</code> (filled buttons) from <code>--brand-text: #a5b4fc</code> (links/wordmark) to hit 0 Axe violations and Lighthouse Accessibility 100.</li>
-    <li><strong>UX &amp; polish:</strong> Fixed mobile <code>"Add finding"</code> wrap (375px), added route scroll reset, added dismissible toast button, removed redundant future-scope wording in Brief export, and added <code>public/robots.txt</code>.</li>
+    <li><strong>WCAG contrast &amp; UX polish:</strong> Split dark-mode <code>--brand-primary</code> / <code>--brand-text</code> (0 Axe violations), fixed mobile <code>"Add finding"</code> wrap, added scroll reset, dismissible toast button, and <code>public/robots.txt</code>.</li>
   </ul>
 
   <h3>Round 1 Alignment &amp; Post-Hackathon Roadmap</h3>

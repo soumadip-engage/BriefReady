@@ -23,7 +23,7 @@ const INITIAL_PHASE_PATTERN =
   /\b(?:first\s+release|initial\s+(?:release|launch|scope|version|build)|for\s+(?:launch|v1)|version\s*1|v1|mvp|phase\s*(?:1|one|i)|right\s+now|at\s+launch|initial\s+site)\b/i;
 
 const STRONG_NEGATION_PATTERN =
-  /\b(?:no|not|without|exclude|excluding|excluded|skip|omit|omitting|don['’]t\s+(?:include|add|build|need|want|put)|do\s+not\s+(?:include|add|build|need|want|put)|never\s+(?:include|add|allow)|out\s+of\s+scope|not\s+in\s+scope|won['’]t\s+(?:need|include|have)|will\s+not\s+(?:need|include|have)|doesn['’]t\s+need|does\s+not\s+need|hold\s+off\s+on|leave\s+out|drop)\b/i;
+  /\b(?:no|not|without|exclude|excluding|excluded|skip|skipping|omit|omitting|don['’]t\s+(?:include|add|build|need|want|put|require)|do\s+not\s+(?:include|add|build|need|want|put|require)|never\s+(?:include|add|allow)|out\s+of\s+scope|not\s+in\s+scope|won['’]t\s+(?:need|include|have|want|require)|will\s+not\s+(?:need|include|have|want|require)|doesn['’]t\s+(?:need|include|have|want|require)|does\s+not\s+(?:need|include|have|want|require)|isn['’]t\s+(?:needed|required|included|wanted)|aren['’]t\s+(?:needed|required|included|wanted)|hold\s+off\s+on|leave\s+out|drop)\b/i;
 
 const FALSE_POSITIVE_NEGATION_PATTERN =
   /\b(?:not\s+only|don['’]t\s+hesitate|do\s+not\s+hesitate|no\s+problem|no\s+worries|not\s+a\s+problem|can['’]t\s+wait|without\s+(?:fail|delay|issue|errors?|overflow|scrolling|bugs?))\b/i;
@@ -78,29 +78,50 @@ export function analyzeClauseContext(clauseText: string): ClauseContext {
 }
 
 /**
- * Checks whether a specific match position inside a clause is locally negated,
- * preventing "include a menu, no online payments" from negating "menu"!
+ * Checks whether a specific match position inside a clause is locally negated.
+ * Covers full negated lists ("No blog, gallery or login", "We do not need a blog,
+ * gallery or login", "without payments, booking, and newsletter") and contractions,
+ * while resetting cleanly at contrast conjunctions ("but", "however", "although",
+ * "except", "instead", "whereas") or positive re-introduction verbs ("add", "build",
+ * "include", "create", "we need", "we want").
  */
 export function isTermLocallyNegated(clauseText: string, matchStart: number): boolean {
-  const normalizedBefore = clauseText
-    .slice(0, matchStart)
-    .replace(/[’‘]/g, "'");
-  // Examine the most recent ~55 characters before the match, resetting after "but", "and", ",", ";"
-  const splitParts = normalizedBefore.split(/(?:,|;|\bbut\b|\bhowever\b|\balthough\b|\bexcept\b)/i);
-  const localWindow = (splitParts[splitParts.length - 1] ?? '').slice(-65);
+  const normalizedBefore = clauseText.slice(0, matchStart).replace(/[’‘]/g, "'");
 
-  if (/\b(?:not\s+only|without\s+fail|no\s+problem|no\s+worries)\b/i.test(localWindow)) {
-    const cleaned = localWindow.replace(FALSE_POSITIVE_NEGATION_PATTERN, '');
-    if (!STRONG_NEGATION_PATTERN.test(cleaned)) return false;
+  // Split only at polarity-resetting conjunctions and semicolons — KEEP commas, "and", "or"
+  // so every item in a negated list inherits the active negation cue.
+  const contrastParts = normalizedBefore.split(
+    /(?:;|\bbut\b|\bhowever\b|\balthough\b|\bexcept\b|\binstead\b|\bwhereas\b)/i,
+  );
+  const activeSpan = contrastParts[contrastParts.length - 1] ?? '';
+
+  // Find the LAST negation cue in the active span
+  const negCueRegex =
+    /\b(?:no|not|without|exclude|excluding|skip|skipping|omit|omitting|don't\s+(?:include|add|need|want|build|require)|do\s+not\s+(?:include|add|need|want|build|require)|never\s+(?:include|add|allow)|won't\s+(?:need|include|have|want|require)|will\s+not\s+(?:need|include|have|want|require)|doesn't\s+(?:need|include|have|want|require)|does\s+not\s+(?:need|include|have|want|require)|isn't\s+(?:needed|required|included|wanted)|aren't\s+(?:needed|required|included|wanted)|leave\s+out|hold\s+off\s+on|out\s+of\s+scope)\b/gi;
+
+  let lastNegEnd = -1;
+  let lastNegStart = -1;
+  let m: RegExpExecArray | null;
+  while ((m = negCueRegex.exec(activeSpan)) !== null) {
+    lastNegStart = m.index;
+    lastNegEnd = m.index + m[0].length;
   }
 
-  // Handle "no X or Y" / "exclude X and Y" / "don't include X or Y"
-  if (
-    /\b(?:no|not|without|exclude|excluding|skip|omit|don't\s+(?:include|add|need|want|build)|do\s+not\s+(?:include|add|need|want|build)|never\s+(?:include|add)|won't\s+(?:need|include|have)|will\s+not\s+(?:need|include|have)|leave\s+out|hold\s+off\s+on|out\s+of\s+scope)\b/i.test(
-      localWindow,
-    )
-  ) {
-    return true;
+  if (lastNegStart !== -1) {
+    // Guard against false-positive idioms like "not only", "don't hesitate", "without fail"
+    const negPhrasePlusAfter = activeSpan.slice(lastNegStart, lastNegEnd + 24);
+    const isFalsePositive = FALSE_POSITIVE_NEGATION_PATTERN.test(negPhrasePlusAfter);
+    const tailAfterNeg = activeSpan.slice(lastNegEnd);
+
+    if (!isFalsePositive && tailAfterNeg.length <= 140) {
+      // Check whether a positive action verb re-started affirmative scope after the negated list
+      // e.g., "no blog, please add a gallery" or "no menu, and we need a contact form"
+      const positiveReset =
+        /(?:,|\band\b)\s*(?:please\s+)?(?:we\s+(?:do\s+)?(?:need|want|require)|i\s+(?:do\s+)?(?:need|want|require)|add|build|create|include|make|set\s+up|design|implement)\b/i;
+      if (!positiveReset.test(tailAfterNeg)) {
+        return true;
+      }
+    }
   }
 
   // Handle trailing negation: "online payments are not needed" / "booking is excluded" / "payments out of scope"
