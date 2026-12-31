@@ -314,3 +314,7 @@ html.lenis body {
     animation: none;
   }
 }
+
+#main-content, #how-it-works, #innovations {
+  scroll-margin-top: 4.5rem;
+}

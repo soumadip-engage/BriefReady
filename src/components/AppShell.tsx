@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   CheckSquare,
@@ -28,6 +28,15 @@ const PRIMARY_NAV = [
   { to: '/export', label: 'Export', icon: Download },
 ];
 
+// HashRouter owns the URL fragment. Keep local keyboard jumps inside this route.
+function jumpWithinPage(event: MouseEvent<HTMLAnchorElement>) {
+  event.preventDefault();
+  const target = document.getElementById(event.currentTarget.hash.slice(1));
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme();
   const { analysis, stats, clearSession, toastMessage, dismissToast } = useReviewSession();
@@ -53,7 +62,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-page)' }}>
-      <a href="#main-content" className="skip-link">
+      <a href="#main-content" onClick={jumpWithinPage} className="skip-link">
         Skip to main content
       </a>
 
@@ -74,14 +83,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             {isLanding ? (
               <>
                 <a
-                  href="#how-it-works"
+                  href="#how-it-works" onClick={jumpWithinPage}
                   className="rounded-lg px-3 py-2 text-sm font-medium transition hover:opacity-80"
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   How it works
                 </a>
                 <a
-                  href="#innovations"
+                  href="#innovations" onClick={jumpWithinPage}
                   className="rounded-lg px-3 py-2 text-sm font-medium transition hover:opacity-80"
                   style={{ color: 'var(--text-secondary)' }}
                 >
@@ -260,7 +269,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       </header>
 
-      <main id="main-content" className="flex-1 w-full">
+      <main id="main-content" tabIndex={-1} className="flex-1 w-full">
         {children}
       </main>
 

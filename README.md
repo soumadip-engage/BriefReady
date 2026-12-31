@@ -82,6 +82,8 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module map and strongly 
 
 ## Release candidate · 1 January 2027
 
+The [latest CI runs](https://github.com/soumadip-engage/BriefReady/actions/workflows/ci.yml) include two more navigation checks per browser. The PDF records the preceding benchmark at `14fb5d8`.
+
 - The [four-browser CI run](https://github.com/soumadip-engage/BriefReady/actions/runs/53029039081) passed all 24 tests across Chromium, Edge, Firefox and WebKit. The production build passed 68 Vitest tests. [Testing details](TESTING_REPORT.md)
 - Lighthouse mobile on the local production preview scored 99 performance, 100 accessibility, 100 best practices and 91 SEO, with zero measured layout shift. The hosted runner scored 97 performance.
 - The 15 independent fixtures yielded 46/46 expected tasks and 103/103 exact source matches. No listed forbidden tasks appeared. Results describe those examples only.

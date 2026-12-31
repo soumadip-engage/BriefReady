@@ -72,7 +72,7 @@ A finding is eligible for the **Deliverables Checklist** (`isEligibleChecklistTa
 
 ## Performance, Routing & Deployment
 
-- **Code splitting:** All secondary routes (`Workspace`, `Review`, `Brief`, `Checklist`, `Questions`, `Export`, `Privacy`) load via `React.lazy`, keeping the entry bundle at `383.62 kB` minified (`120.16 kB` gzipped) with zero Vite chunk-size warnings.
+- **Code splitting:** All secondary routes (`Workspace`, `Review`, `Brief`, `Checklist`, `Questions`, `Export`, `Privacy`) load via `React.lazy`, keeping the entry bundle at `383.88 kB` minified (`120.26 kB` gzipped) with zero Vite chunk-size warnings.
 - **Self-hosted assets:** Inter and Manrope variable fonts are bundled locally into `dist/assets/` via `@fontsource-variable/*`, guaranteeing zero third-party network calls.
 - **Static hosting portability:** Uses `HashRouter` and Vite `base: './'` so direct navigation, refreshes, and GitHub Pages subpath hosting work cleanly with zero server rewrites and zero request text in URLs.
 - **SEO & crawlability:** Ships `public/robots.txt`, descriptive `<title>`, and `<meta name="description">`.

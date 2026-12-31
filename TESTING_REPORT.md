@@ -1,5 +1,11 @@
 # BriefReady release verification · 1 January 2027
 
+## Keyboard navigation follow-up
+
+Both new tests failed on Chromium before the fix. HashRouter consumed local fragment links instead of focusing the workspace or landing sections. The app now keeps the URL stable, moves focus to the target and clears the sticky header. All six targeted checks passed locally across Chromium, Firefox and WebKit. The final bundle is 383.88 kB (120.26 kB gzip). The four-project matrix now includes two extra checks per browser.
+
+## Measured baseline for the submission PDF
+
 Candidate `14fb5d8` combines the merged fixes with `4ac7d35`. [CI evidence](https://github.com/soumadip-engage/BriefReady/actions/runs/53029039081). Linux, Node 24.24.0 and npm 11.21.3 locally. CI verifies the app on Node 22.
 
 | Check | Result |

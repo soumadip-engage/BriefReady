@@ -201,7 +201,7 @@ export function LandingPage() {
       </section>
 
       {/* Three-Step How It Works */}
-      <section id="how-it-works" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section id="how-it-works" tabIndex={-1} className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <BlurFade className="text-center max-w-2xl mx-auto space-y-3 mb-12">
           <h2 className="text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
             How BriefReady works
@@ -272,7 +272,7 @@ export function LandingPage() {
 
       {/* Three Essential Innovations */}
       <section
-        id="innovations"
+        id="innovations" tabIndex={-1}
         className="relative overflow-hidden border-y py-16"
         style={{
           backgroundColor: 'var(--bg-subtle)',
