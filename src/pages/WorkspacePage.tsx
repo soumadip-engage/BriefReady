@@ -17,6 +17,10 @@ import {
 } from '../utils/constants';
 import { readTextFromClipboard } from '../utils/clipboard';
 import { containsPotentialHtmlOrScript } from '../utils/id';
+import {
+  detectSensitiveDataCategories,
+  formatSensitiveWarning,
+} from '../utils/privacyCheck';
 
 export function WorkspacePage() {
   const { draftInput, setDraftInput, lastError, setLastError, runAnalysis, notify } =
@@ -28,6 +32,7 @@ export function WorkspacePage() {
   const isOversized = charCount > MAX_INPUT_CHARS;
   const pct = Math.min(100, Math.round((charCount / MAX_INPUT_CHARS) * 100));
   const hasMarkup = containsPotentialHtmlOrScript(draftInput);
+  const sensitiveCategories = detectSensitiveDataCategories(draftInput);
 
   const handlePaste = async () => {
     setClipboardNotice(null);
@@ -209,6 +214,22 @@ export function WorkspacePage() {
           >
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
             <span>{clipboardNotice}</span>
+          </div>
+        )}
+
+        {sensitiveCategories.length > 0 && (
+          <div
+            role="status"
+            aria-label="Sensitive data warning"
+            className="flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium"
+            style={{
+              backgroundColor: 'var(--unclear-bg)',
+              borderColor: 'var(--unclear-border)',
+              color: 'var(--unclear-text)',
+            }}
+          >
+            <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{formatSensitiveWarning(sensitiveCategories)}</span>
           </div>
         )}
 

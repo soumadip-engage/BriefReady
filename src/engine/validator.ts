@@ -1,4 +1,8 @@
 import { MAX_INPUT_CHARS } from '../utils/constants';
+import {
+  detectSensitiveDataCategories,
+  formatSensitiveWarning,
+} from '../utils/privacyCheck';
 import type { InputQuality, ValidationResult } from '../types/brief';
 
 export function validateClientRequest(rawInput: string): ValidationResult {
@@ -43,6 +47,11 @@ export function assessInputQuality(text: string): {
 } {
   const trimmed = text.trim();
   const warnings: string[] = [];
+
+  const sensitive = detectSensitiveDataCategories(text);
+  if (sensitive.length > 0) {
+    warnings.push(formatSensitiveWarning(sensitive));
+  }
 
   const letters = (trimmed.match(/\p{L}/gu) || []).length;
   const words = trimmed.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));

@@ -324,6 +324,49 @@ export function detectConflictsAndMissingDecisions(
         'shared',
       );
     }
+  } else if (extracted.projectType !== 'Unspecified project') {
+    // Non-website project (e.g., mobile or desktop app): add general missing decisions
+    addMissing(
+      'feature',
+      'Core features and scope',
+      'To be confirmed',
+      'Automated feature extraction is focused on websites. Confirm the exact features, screens, and workflows required for the first release.',
+      'shared',
+    );
+    addMissing(
+      'functional',
+      'Target users and roles',
+      'To be confirmed',
+      'The request does not specify who will use the application, what roles exist, or what permissions each role needs.',
+      'client',
+    );
+    if (!extracted.hasAnyTimeline) {
+      addMissing(
+        'timeline',
+        'Timeline and launch deadline',
+        'To be confirmed',
+        'No delivery date, launch target, or milestone schedule was stated in the request.',
+        'shared',
+      );
+    }
+    if (!extracted.hasAnyBudget) {
+      addMissing(
+        'budget',
+        'Budget and constraints',
+        'To be confirmed',
+        'No budget range or financial constraint was provided in the request.',
+        'client',
+      );
+    }
+    if (!extracted.hasAgreedOverallAcceptance || !extracted.hasApprovalProcess) {
+      addMissing(
+        'acceptance',
+        'Final acceptance and approval',
+        'To be confirmed',
+        'The request does not define who approves the finished work or what tests confirm completion.',
+        'shared',
+      );
+    }
   }
 
   return { findings, conflicts };

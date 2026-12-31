@@ -56,13 +56,25 @@ export function analyzeRequest(
 
   // Stage 2: exact unmodified text
   const originalText = rawInput;
-  const { quality, warnings } = assessInputQuality(originalText);
+  const { quality, warnings: baseWarnings } = assessInputQuality(originalText);
+  const warnings = [...baseWarnings];
 
   // Stage 3: segmentation with exact UTF-16 offsets
   const segments = segmentText(originalText);
 
   // Stages 4–6: extraction with negation/uncertainty/ownership/phase
   const extracted = extractRequirements(originalText, segments, sourceRevision);
+
+  if (
+    !extracted.isWebProject &&
+    extracted.projectType !== 'Unspecified project' &&
+    quality !== 'irrelevant' &&
+    quality !== 'malformed'
+  ) {
+    warnings.push(
+      `Non-website project detected (${extracted.projectType}). Automated feature extraction is focused on website requests — general missing decisions and questions are provided below, and manual review is recommended.`,
+    );
+  }
 
   // Stages 7 & 9: conflicts + missing decisions
   const { findings: rawFindings, conflicts } = detectConflictsAndMissingDecisions(

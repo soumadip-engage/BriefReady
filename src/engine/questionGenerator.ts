@@ -95,6 +95,35 @@ export function generateClientQuestions(
     if (qId) missingPages.relatedQuestionId = qId;
   }
 
+  // 3b. General non-website missing core features & target users
+  const missingCoreFeatures = findings.find(
+    (f) => f.status === 'missing' && f.title === 'Core features and scope',
+  );
+  if (missingCoreFeatures) {
+    const qId = addQuestion(
+      'Which core features, screens, and workflows must be included in the first release?',
+      'Clarifies scope for non-website projects alongside manual review.',
+      'high',
+      'scope',
+      [missingCoreFeatures.id],
+    );
+    if (qId) missingCoreFeatures.relatedQuestionId = qId;
+  }
+
+  const missingUsers = findings.find(
+    (f) => f.status === 'missing' && f.title === 'Target users and roles',
+  );
+  if (missingUsers) {
+    const qId = addQuestion(
+      'Who are the target users or roles, and what should each role be able to do?',
+      'Defines user flows, access control, and offline/platform requirements.',
+      'high',
+      'scope',
+      [missingUsers.id],
+    );
+    if (qId) missingUsers.relatedQuestionId = qId;
+  }
+
   // 4. Multiple interpretation questions (Innovation 1) for active/unclear features
   // Strictly skip explicitly excluded features and items held in conflict (already asked above).
   for (const f of findings) {
@@ -155,6 +184,20 @@ export function generateClientQuestions(
       const qId = addQuestion(
         `For "${tf.originalQuote}", which exact calendar date (and timezone) do you mean, and is it a flexible target or a firm deadline?`,
         'Distinguishes preferred timing from a contractual deadline.',
+        'high',
+        'timeline',
+        [tf.id],
+      );
+      if (qId) tf.relatedQuestionId = qId;
+    } else if (
+      tf.datePrecision === 'ambiguous' &&
+      /\b(?:in|within)\s+(?:\d{1,3}|a|an|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|couple\s+of|few)\s+(?:business\s+|working\s+)?(?:days?|weeks?|months?)\b/i.test(
+        tf.originalQuote ?? '',
+      )
+    ) {
+      const qId = addQuestion(
+        `For "${tf.originalQuote}", what is the start date this duration counts from, does it mean calendar or business days, and is it a firm deadline or a flexible target?`,
+        'Turns a relative duration into a verifiable schedule without inventing a calendar date.',
         'high',
         'timeline',
         [tf.id],
