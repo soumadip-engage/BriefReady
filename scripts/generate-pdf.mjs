@@ -8,7 +8,7 @@ const SHOT_DIR = path.join(ROOT, 'docs', 'screenshots');
 
 function imgDataUri(filename) {
   const full = path.join(SHOT_DIR, filename);
-  if (!fs.existsSync(full)) return '';
+  if (!fs.existsSync(full)) throw new Error('Missing screenshot ' + filename);
   const b64 = fs.readFileSync(full).toString('base64');
   return `data:image/png;base64,${b64}`;
 }
@@ -172,7 +172,7 @@ const html = `<!doctype html>
     <div class="grid-4">
       <div class="kpi"><div class="num">65 / 65</div><div class="lbl">Vitest Unit, Eval &amp; Integration</div></div>
       <div class="kpi"><div class="num">20 / 20</div><div class="lbl">4-Browser Playwright E2E</div></div>
-      <div class="kpi"><div class="num">99 / 100</div><div class="lbl">Lighthouse Perf (b831851)</div></div>
+      <div class="kpi"><div class="num">94 / 100</div><div class="lbl">Lighthouse Performance</div></div>
       <div class="kpi"><div class="num">100 / 100</div><div class="lbl">LH A11y · Best Prac · SEO</div></div>
     </div>
 
@@ -303,7 +303,7 @@ const html = `<!doctype html>
       <tr><td><code>src/engine/evidenceVerifier.ts</code></td><td>Immutable offset verifier, edit drift calculator (2 → 5 pages), export/checklist eligibility guards.</td></tr>
       <tr><td><code>src/engine/questionGenerator.ts</code></td><td>Prioritized, deduplicated questions; suppresses excluded features &amp; answered acceptance tests.</td></tr>
       <tr><td><code>src/engine/exporter.ts</code></td><td>Re-verifies every quote before building Brief, Checklist, Questions (Chat/Email), and Annotated Draft.</td></tr>
-      <tr><td><code>src/App.tsx</code> &amp; <code>src/utils/privacyCheck.ts</code></td><td><code>React.lazy</code> routes (<code>464.02 kB</code> entry / <code>151.56 kB</code> gzipped); local non-echoing sensitive-data detector (password, API key, Luhn card, email, phone).</td></tr>
+      <tr><td><code>src/App.tsx</code> &amp; <code>src/utils/privacyCheck.ts</code></td><td><code>React.lazy</code> routes (<code>505.36 kB</code> entry / <code>163.39 kB</code> gzipped); local non-echoing sensitive-data detector; AutoAnimate + landing Lenis.</td></tr>
     </tbody>
   </table>
 
@@ -325,12 +325,12 @@ const html = `<!doctype html>
   <table>
     <thead><tr><th>Verification Check</th><th>Actual Outcome</th></tr></thead>
     <tbody>
-      <tr><td>Lint / Typecheck / Production Build (<code>npm run check</code>)</td><td class="pass">PASS — 0 errors, 0 warnings, built in 435 ms (0 chunk warnings)</td></tr>
-      <tr><td>Vitest Suite (36 baseline + 15 unseen + 15 TDD fixes + 6 RTL)</td><td class="pass">PASS — 65 / 65 passed (4.21 s); targeted TDD suite went 14 fail → 15/15 pass</td></tr>
+      <tr><td>Lint / Typecheck / Production Build (<code>npm run check</code>)</td><td class="pass">PASS — 0 errors, 0 warnings, built in 535 ms (entry 505.36 kB / 163.39 kB gzip)</td></tr>
+      <tr><td>Vitest Suite (36 baseline + 15 unseen + 15 TDD fixes + 6 RTL)</td><td class="pass">PASS — 65 / 65 passed (5.47 s); targeted TDD suite went 14 fail → 15/15 pass</td></tr>
       <tr><td>Independent 15-Case Unseen Eval (<code>IND-01..IND-15</code>)</td><td class="pass">PASS — Recall 45/46 (97.8%) → 46/46 (100.0%) · Evidence 103/103 (100.0%) · 0 false positives · 0 invented quotes</td></tr>
-      <tr><td>Playwright 4-Browser E2E (Chrome, Edge, Firefox 162, WebKit 27.2)</td><td class="pass">PASS — 20 / 20 passed (29.7 s; 320–1440px, slow loading, reload, denied clipboard, reduced motion, XSS, 0 ext. reqs)</td></tr>
+      <tr><td>Playwright 4-Browser E2E (Chrome, Edge, Firefox 162, WebKit 27.2)</td><td class="pass">PASS — 20 / 20 passed (45.4 s; 320–1440px, Hero Replay, slow load, reload, denied clipboard, reduced motion, XSS, 0 ext. reqs)</td></tr>
       <tr><td>Axe-core WCAG 2.1 AA (8 screens, light &amp; dark)</td><td class="pass">PASS — 0 violations</td></tr>
-      <tr><td>Lighthouse Production Audit (prior commit <code>b831851</code>)</td><td class="pass">Performance 99 · A11y 100 · Best Practices 100 · SEO 100 (FCP/LCP 1.7s, TBT 10ms, CLS 0.016) — not re-run post-patch</td></tr>
+      <tr><td>Lighthouse Production Audit (<code>feat/premium-ui</code>)</td><td class="pass">PASS — Performance 94 · A11y 100 · Best Practices 100 · SEO 100 (FCP 0.8s, LCP 2.2s, TBT 80ms, CLS 0.128)</td></tr>
       <tr><td>Human Pilot Study (4/5 users &amp; 25% reply-time target)</td><td class="pending">PENDING — requires genuine human pilot participants</td></tr>
     </tbody>
   </table>
@@ -360,7 +360,7 @@ const html = `<!doctype html>
 
 async function main() {
   fs.mkdirSync(path.dirname(OUT_PDF), { recursive: true });
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const page = await browser.newPage();
   await page.setContent(html, { waitUntil: 'load' });
   await page.pdf({

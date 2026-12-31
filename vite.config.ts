@@ -4,7 +4,13 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), {
+    name: 'allow-local-hmr',
+    apply: 'serve',
+    transformIndexHtml(html) {
+      return html.replace("connect-src 'none'", "connect-src 'self'");
+    },
+  }],
   build: {
     outDir: 'dist',
     sourcemap: false,

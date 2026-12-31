@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import { Check, Copy, Eye, EyeOff, FileText, ShieldCheck } from 'lucide-react';
 import { useReviewSession } from '../hooks/useReviewSession';
 import { EmptyAnalysisState } from '../components/EmptyAnalysisState';
@@ -16,6 +17,7 @@ export function BriefPage() {
   const [showPreview, setShowPreview] = useState(true);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const briefExport = useMemo(
     () => (analysis ? buildExportPayload(analysis, 'brief') : null),
@@ -74,7 +76,12 @@ export function BriefPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0.96, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
+      className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6"
+    >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
           <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--brand-text)' }}>
@@ -209,7 +216,7 @@ export function BriefPage() {
           </aside>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 }
 

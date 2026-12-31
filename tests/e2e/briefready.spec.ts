@@ -49,11 +49,19 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     await expect(
       page.getByRole('heading', { name: /from unclear requests to actionable project briefs/i }),
     ).toBeVisible();
-    await page.waitForTimeout(600);
+    // Let the step-by-step hero transformation finish & verify interactive Replay + step tabs
+    await expect(page.getByText(/clean brief output \(live engine\)/i)).toBeVisible({
+      timeout: 5000,
+    });
+    await page.getByRole('button', { name: /^replay$/i }).click();
+    await expect(page.getByText(/raw message received/i)).toBeVisible();
+    await page.getByRole('tab', { name: /4\. brief/i }).click();
+    await expect(page.getByText(/clean brief output \(live engine\)/i)).toBeVisible();
+    await page.waitForTimeout(350);
 
     // Axe accessibility check on landing page
     const landingA11y = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(landingA11y.violations).toEqual([]);
     await captureCleanScreenshot(page, saveShots, 'docs/screenshots/01-landing-light.png');
@@ -81,7 +89,7 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
 
     // Axe accessibility check on review dashboard
     const reviewA11y = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(reviewA11y.violations).toEqual([]);
 
@@ -101,7 +109,7 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     expect(briefPreview).toContain('Pending proposal (not confirmed)');
     expect(briefPreview).not.toContain('Future possibility: Possible future scope:');
     const briefA11y = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(briefA11y.violations).toEqual([]);
     await captureCleanScreenshot(page, saveShots, 'docs/screenshots/04-brief-editor.png');
@@ -110,7 +118,7 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     await page.getByRole('link', { name: /checklist/i }).click();
     await expect(page.getByText(/paused \/ withheld tasks/i)).toBeVisible();
     const checklistA11y = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(checklistA11y.violations).toEqual([]);
     await captureCleanScreenshot(page, saveShots, 'docs/screenshots/05-checklist-paused.png');
@@ -125,7 +133,7 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     await page.getByRole('link', { name: /questions/i }).click();
     await expect(page.getByRole('heading', { name: /client follow-up builder/i })).toBeVisible();
     const questionsA11y = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(questionsA11y.violations).toEqual([]);
     await captureCleanScreenshot(page, saveShots, 'docs/screenshots/06-questions.png');
@@ -145,7 +153,7 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     await page.getByRole('tab', { name: /annotated draft/i }).click();
     await expect(page.getByLabel(/annotated draft.*preview/i)).toBeVisible();
     const exportA11y = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(exportA11y.violations).toEqual([]);
     await captureCleanScreenshot(page, saveShots, 'docs/screenshots/07-export-preview.png');
@@ -154,16 +162,19 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     await page.getByRole('link', { name: /privacy & security/i }).first().click();
     await expect(page.getByRole('heading', { name: /privacy & security boundaries/i })).toBeVisible();
     const privacyA11y = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(privacyA11y.violations).toEqual([]);
 
     // Toggle dark mode & verify Accessibility on landing dark mode
     await page.getByRole('button', { name: /switch to dark mode/i }).click();
     await page.goto('/#/');
-    await page.waitForTimeout(600);
+    await expect(page.getByText(/clean brief output \(live engine\)/i)).toBeVisible({
+      timeout: 5000,
+    });
+    await page.waitForTimeout(350);
     await captureCleanScreenshot(page, saveShots, 'docs/screenshots/08-landing-dark.png');
-    const darkA11y = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    const darkA11y = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(darkA11y.violations).toEqual([]);
 
     // Verify private request NEVER landed in localStorage, sessionStorage, or URL
@@ -189,12 +200,18 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     for (const vp of VIEWPORTS) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/');
+      await expect(page.getByRole("heading", {name:/from unclear requests to actionable project briefs/i})).toBeVisible();
       const overflowLanding = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth + 1,
       );
       expect(overflowLanding, `Horizontal overflow on Landing at ${vp.name}`).toBe(false);
 
       await page.goto('/#/workspace');
+      await expect(page.getByRole('heading', { name: /request input workspace/i })).toBeVisible();
+      const overflowWorkspace = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 1,
+      );
+      expect(overflowWorkspace, `Horizontal overflow on Workspace at ${vp.name}`).toBe(false);
       await page.getByRole('button', { name: /load example/i }).click();
       await page.getByRole('button', { name: /analyze request/i }).click();
       await expect(page.getByRole('heading', { name: /café website/i })).toBeVisible();

@@ -216,20 +216,6 @@ export function generateClientQuestions(
     }
   }
 
-  // 6. Vague qualifier questions
-  for (const vf of findings) {
-    if (vf.category !== 'vague_term' || vf.dismissed) continue;
-    const vt = VAGUE_TERMS.find((v) => v.pattern.test(vf.originalQuote ?? ''));
-    const qId = addQuestion(
-      vt?.question ?? `Could you share concrete examples or criteria for "${vf.originalQuote}"?`,
-      vf.reason,
-      'medium',
-      'scope',
-      [vf.id],
-    );
-    if (qId) vf.relatedQuestionId = qId;
-  }
-
   // 7. Content ownership & timing
   const missingContent = findings.find(
     (f) => f.status === 'missing' && f.category === 'content',
@@ -295,9 +281,36 @@ export function generateClientQuestions(
     if (qId) missingTech.relatedQuestionId = qId;
   }
 
+  // 11. Vague qualifier questions
+  for (const vf of findings) {
+    if (vf.category !== 'vague_term' || vf.dismissed) continue;
+    const vt = VAGUE_TERMS.find((v) => v.pattern.test(vf.originalQuote ?? ''));
+    const qId = addQuestion(
+      vt?.question ?? `Could you share concrete examples or criteria for "${vf.originalQuote}"?`,
+      vf.reason,
+      'low',
+      'scope',
+      [vf.id],
+    );
+    if (qId) vf.relatedQuestionId = qId;
+  }
+
   // Sort deterministically by priority (high -> medium -> low), keeping logical order inside each tier
   const rank: Record<QuestionPriority, number> = { high: 0, medium: 1, low: 2 };
-  questions.sort((a, b) => rank[a.priority] - rank[b.priority] || a.order - b.order);
+  // Within a tier settle scope before dates, then proof of completion.
+  function topicOrder(q: ClientQuestion) {
+    switch (q.category) {
+      case 'conflict': return 0;
+      case 'scope':
+      case 'interpretation': return q.priority === 'low' ? 5 : 1;
+      case 'timeline':
+      case 'content': return 2;
+      case 'acceptance':
+      case 'approval': return 3;
+      default: return 4;
+    }
+  }
+  questions.sort((a, b) => rank[a.priority] - rank[b.priority] || topicOrder(a) - topicOrder(b) || a.order - b.order);
 
   // Assign clean sequential order and pre-select top 5 prioritized questions by default
   questions.forEach((q, idx) => {

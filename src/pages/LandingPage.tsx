@@ -1,30 +1,48 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
+
 import {
   AlertTriangle,
   ArrowRight,
-  Ban,
-  CheckCircle2,
   FileText,
   GitBranch,
-  HelpCircle,
   ListChecks,
   Lock,
   MessageSquareText,
   ShieldCheck,
   Sparkles,
-  User,
 } from 'lucide-react';
 import { useReviewSession } from '../hooks/useReviewSession';
 import { DEFAULT_EXAMPLE_REQUEST } from '../utils/constants';
 import { analyzeRequest } from '../engine/analyze';
+import { HeroTransformation } from '../components/HeroTransformation';
+import { DotGridPattern } from '../components/ui/DotGridPattern';
+import { BlurFade } from '../components/ui/BlurFade';
 
 export function LandingPage() {
   const { runAnalysis } = useReviewSession();
   const navigate = useNavigate();
+  const prefersReducedMotion = useReducedMotion();
 
-  // Live preview runs through the real local analysis engine — zero hardcoded analysis output
+  // Smooth scrolling via Lenis ONLY on the landing page (respects reduced-motion)
+  useEffect(() => {
+    if (prefersReducedMotion || typeof window === 'undefined') return;
+    if (typeof ResizeObserver === 'undefined') return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    let disposed = false;
+    let instance: import('lenis').default | undefined;
+    void import('lenis').then(({default: Lenis}) => {
+      if (!disposed) instance = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.95, autoRaf: true });
+    }).catch(() => { /* Native scrolling remains available if the optional chunk fails. */ });
+    return () => {
+      disposed = true;
+      instance?.destroy();
+    };
+  }, [prefersReducedMotion]);
+
+  // Real engine preview — zero hardcoded analysis output
   const livePreview = useMemo(() => {
     const out = analyzeRequest(DEFAULT_EXAMPLE_REQUEST, 1);
     return out.ok ? out.result : null;
@@ -35,63 +53,103 @@ export function LandingPage() {
     if (ok) navigate('/review');
   };
 
-  const confirmedPreview = livePreview?.findings.filter(
-    (f) => f.status === 'confirmed' && f.inclusion === 'included' && f.owner === 'builder',
-  ) ?? [];
-  const clientPreview = livePreview?.findings.filter(
-    (f) => f.owner === 'client' && f.status === 'confirmed',
-  ) ?? [];
-  const excludedPreview = livePreview?.findings.filter((f) => f.inclusion === 'excluded') ?? [];
-  const unclearPreview = livePreview?.findings.filter((f) => f.status === 'unclear') ?? [];
-  const missingPreview = livePreview?.findings.filter((f) => f.status === 'missing') ?? [];
-
   return (
     <div className="w-full">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden subtle-grid-bg border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+      {/* Hero Section with original local SVG art & subtle DotGridPattern */}
+      <section
+        className="relative overflow-hidden hero-atmosphere border-b"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        <DotGridPattern className="text-indigo-500/70 dark:text-indigo-300/60" />
+        <img
+          src="./art/hero-workflow-bg.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 h-full w-full object-cover opacity-80 dark:opacity-55"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <motion.div
-              initial={{ opacity: 0.92, y: 10 }}
+              initial={prefersReducedMotion ? false : { opacity: 0.92, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.4 }}
               className="lg:col-span-6 space-y-6"
             >
               <div
-                className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold"
+                className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold shadow-sm"
                 style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  borderColor: 'var(--border-strong)',
-                  color: 'var(--brand-text)',
+                  backgroundColor: 'var(--mint-bg)',
+                  borderColor: 'var(--mint-border)',
+                  color: 'var(--mint-text)',
                 }}
               >
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                100% browser-based · Zero external AI APIs · No login required
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                100% local in your browser · Zero external AI APIs · Free
               </div>
 
               <h1
-                className="text-4xl font-extrabold tracking-tight leading-[1.12] sm:text-5xl"
+                className="text-4xl font-extrabold tracking-tight leading-[1.1] sm:text-5xl lg:text-[3.35rem]"
                 style={{ color: 'var(--text-primary)' }}
               >
                 From unclear requests to{' '}
-                <span style={{ color: 'var(--brand-text)' }}>actionable project briefs.</span>
+                <span className="brand-gradient-text">actionable project briefs.</span>
               </h1>
 
               <p
                 className="text-base sm:text-lg leading-relaxed max-w-xl"
                 style={{ color: 'var(--text-secondary)' }}
               >
-                Turn messy client emails and chats into evidence-backed briefs, verified deliverable
-                checklists, and prioritized clarification questions. BriefReady never silently turns
+                Convert messy client emails and chats into evidence-backed briefs, confirmed-only
+                deliverable checklists, and prioritized clarification questions. Never silently turn
                 an assumption into an agreed requirement.
               </p>
+
+              {/* Color legend pills for instant clarity */}
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1"
+                  style={{
+                    backgroundColor: 'var(--confirmed-bg)',
+                    borderColor: 'var(--confirmed-border)',
+                    color: 'var(--confirmed-text)',
+                  }}
+                >
+                  <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
+                  Confirmed
+                </span>
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1"
+                  style={{
+                    backgroundColor: 'var(--unclear-bg)',
+                    borderColor: 'var(--unclear-border)',
+                    color: 'var(--unclear-text)',
+                  }}
+                >
+                  <span className="h-2 w-2 rounded-full bg-amber-600" aria-hidden="true" />
+                  Unclear
+                </span>
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1"
+                  style={{
+                    backgroundColor: 'var(--missing-bg)',
+                    borderColor: 'var(--missing-border)',
+                    color: 'var(--missing-text)',
+                  }}
+                >
+                  <span className="h-2 w-2 rounded-full bg-rose-600" aria-hidden="true" />
+                  Missing
+                </span>
+              </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => navigate('/workspace')}
                   className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
-                  style={{ backgroundColor: 'var(--brand-primary)' }}
+                  style={{
+                    background: 'linear-gradient(120deg, var(--brand-primary), var(--brand-violet))',
+                  }}
                 >
                   Get Started
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -113,207 +171,90 @@ export function LandingPage() {
 
               <p className="text-xs flex items-center gap-1.5" style={{ color: 'var(--text-muted)' }}>
                 <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Client messages stay in browser memory only — nothing is stored or transmitted.
+                Messages stay in browser memory only — nothing is logged, stored, or transmitted.
               </p>
             </motion.div>
 
-            {/* Live Transformation Visual */}
+            {/* Step-by-step Hero Transformation */}
             <motion.div
-              initial={{ opacity: 0.92, y: 12 }}
+              initial={prefersReducedMotion ? false : { opacity: 0.94, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.04 }}
+              transition={{ duration: 0.45, delay: 0.05 }}
               className="lg:col-span-6"
             >
-              <div className="surface-elevated overflow-hidden">
-                {/* Raw message bar */}
-                <div
-                  className="border-b px-5 py-4 space-y-2"
-                  style={{
-                    backgroundColor: 'var(--bg-subtle)',
-                    borderColor: 'var(--border-subtle)',
-                  }}
-                >
-                  <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>
-                    <span className="inline-flex items-center gap-1.5">
-                      <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
-                      Incoming client message
-                    </span>
-                    <span>Original preserved verbatim</span>
-                  </div>
-                  <p
-                    className="rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed"
-                    style={{
-                      backgroundColor: 'var(--bg-surface)',
-                      borderColor: 'var(--border-subtle)',
-                      color: 'var(--text-primary)',
-                    }}
-                  >
-                    “Build a <mark className="evidence-unclear">modern</mark>{' '}
-                    <mark className="evidence-confirmed">two-page</mark> café website with a{' '}
-                    <mark className="evidence-confirmed">menu</mark> and a{' '}
-                    <mark className="evidence-confirmed">contact form</mark>. We’ll send photos.{' '}
-                    <mark className="evidence-excluded">No online payments.</mark>{' '}
-                    <mark className="evidence-unclear">Maybe add booking later.</mark>{' '}
-                    <mark className="evidence-unclear">Ideally live by Friday.</mark>”
-                  </p>
-                </div>
-
-                {/* Live Brief Output */}
-                <div className="p-5 space-y-3" style={{ backgroundColor: 'var(--bg-surface)' }}>
-                  <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--brand-text)' }}>
-                    <span className="inline-flex items-center gap-1.5">
-                      <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                      Structured brief (live engine output)
-                    </span>
-                    <span>Evidence-verified</span>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    <div
-                      className="rounded-xl border p-3 space-y-1.5"
-                      style={{
-                        backgroundColor: 'var(--confirmed-bg)',
-                        borderColor: 'var(--confirmed-border)',
-                      }}
-                    >
-                      <p className="text-xs font-bold flex items-center gap-1" style={{ color: 'var(--confirmed-text)' }}>
-                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        Confirmed tasks ({confirmedPreview.filter((f) => f.isDeliverable).length})
-                      </p>
-                      <ul className="text-xs space-y-0.5" style={{ color: 'var(--confirmed-text)' }}>
-                        {confirmedPreview
-                          .filter((f) => f.isDeliverable)
-                          .slice(0, 3)
-                          .map((f) => (
-                            <li key={f.id}>• {f.currentValue}</li>
-                          ))}
-                      </ul>
-                    </div>
-
-                    <div
-                      className="rounded-xl border p-3 space-y-1.5"
-                      style={{
-                        backgroundColor: 'var(--unclear-bg)',
-                        borderColor: 'var(--unclear-border)',
-                      }}
-                    >
-                      <p className="text-xs font-bold flex items-center gap-1" style={{ color: 'var(--unclear-text)' }}>
-                        <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                        Unclear ({unclearPreview.length})
-                      </p>
-                      <ul className="text-xs space-y-0.5" style={{ color: 'var(--unclear-text)' }}>
-                        {unclearPreview.slice(0, 3).map((f) => (
-                          <li key={f.id}>• {f.title}</li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div
-                      className="rounded-xl border p-3 space-y-1.5"
-                      style={{
-                        backgroundColor: 'var(--bg-subtle)',
-                        borderColor: 'var(--border-strong)',
-                      }}
-                    >
-                      <p className="text-xs font-bold flex items-center gap-1" style={{ color: 'var(--text-primary)' }}>
-                        <Ban className="h-3.5 w-3.5" aria-hidden="true" />
-                        Excluded ({excludedPreview.length}) &amp; Client ({clientPreview.length})
-                      </p>
-                      <ul className="text-xs space-y-0.5" style={{ color: 'var(--text-secondary)' }}>
-                        {excludedPreview.slice(0, 1).map((f) => (
-                          <li key={f.id}>• {f.currentValue}</li>
-                        ))}
-                        {clientPreview.slice(0, 1).map((f) => (
-                          <li key={f.id} className="flex items-center gap-1">
-                            <User className="h-3 w-3 shrink-0" aria-hidden="true" />
-                            <span>{f.currentValue}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div
-                      className="rounded-xl border p-3 space-y-1.5"
-                      style={{
-                        backgroundColor: 'var(--missing-bg)',
-                        borderColor: 'var(--missing-border)',
-                      }}
-                    >
-                      <p className="text-xs font-bold flex items-center gap-1" style={{ color: 'var(--missing-text)' }}>
-                        <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                        Missing decisions ({missingPreview.length})
-                      </p>
-                      <ul className="text-xs space-y-0.5" style={{ color: 'var(--missing-text)' }}>
-                        {missingPreview.slice(0, 3).map((f) => (
-                          <li key={f.id}>• {f.title}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              {livePreview && (
+                <HeroTransformation analysis={livePreview} onTryExample={handleTryExample} />
+              )}
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Three-Step How It Works */}
-      <section id="how-it-works" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
+      <section id="how-it-works" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <BlurFade className="text-center max-w-2xl mx-auto space-y-3 mb-12">
           <h2 className="text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
             How BriefReady works
           </h2>
           <p className="text-sm sm:text-base" style={{ color: 'var(--text-muted)' }}>
-            A transparent, three-step review workflow built for freelancers, designers, and small
-            teams before estimating or writing code.
+            A calm, three-step review workflow built for freelancers, designers, and small teams
+            before estimating or writing code.
           </p>
-        </div>
+        </BlurFade>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {[
             {
               step: '01',
               title: 'Paste the original message',
-              desc: 'Drop one raw email or chat message (up to 10,000 characters). BriefReady keeps every character immutable in browser memory.',
+              desc: 'Drop one raw email or chat message (up to 10,000 characters). Local warnings flag sensitive data before analysis, and every character stays verbatim.',
               icon: MessageSquareText,
+              accentBg: 'var(--brand-soft)',
+              accentColor: 'var(--brand-text)',
             },
             {
               step: '02',
               title: 'Review verified evidence',
-              desc: 'Every confirmed and unclear finding links to an exact source span. Negations, future ideas, client tasks, conflicts, and gaps stay cleanly separated.',
+              desc: 'Every confirmed and unclear finding links to an exact UTF-16 quote. List negations, durations, future ideas, client tasks, conflicts, and gaps stay cleanly separated.',
               icon: ShieldCheck,
+              accentBg: 'var(--mint-bg)',
+              accentColor: 'var(--mint-text)',
             },
             {
               step: '03',
               title: 'Edit, verify & copy outputs',
               desc: 'Unsupported edits are flagged immediately. Copy the brief, confirmed-only checklist, prioritized client questions, or annotated working draft.',
               icon: FileText,
+              accentBg: 'var(--missing-bg)',
+              accentColor: 'var(--missing-text)',
             },
-          ].map((item) => {
+          ].map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div key={item.step} className="surface-card p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <div
-                    className="flex h-10 w-10 items-center justify-center rounded-xl"
-                    style={{ backgroundColor: 'var(--brand-soft)', color: 'var(--brand-text)' }}
-                  >
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+              <BlurFade key={item.step} delay={idx * 0.06}>
+                <div className="surface-card h-full p-6 space-y-4 transition hover:-translate-y-0.5">
+                  <div className="flex items-center justify-between">
+                    <div
+                      className="flex h-10 w-10 items-center justify-center rounded-xl"
+                      style={{ backgroundColor: item.accentBg, color: item.accentColor }}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <span
+                      className="text-xs font-bold tracking-wider"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      STEP {item.step}
+                    </span>
                   </div>
-                  <span
-                    className="text-xs font-bold tracking-wider"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    STEP {item.step}
-                  </span>
+                  <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    {item.desc}
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  {item.desc}
-                </p>
-              </div>
+              </BlurFade>
             );
           })}
         </div>
@@ -322,14 +263,20 @@ export function LandingPage() {
       {/* Three Essential Innovations */}
       <section
         id="innovations"
-        className="border-y py-16"
+        className="relative overflow-hidden border-y py-16"
         style={{
           backgroundColor: 'var(--bg-subtle)',
           borderColor: 'var(--border-subtle)',
         }}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-2xl space-y-3 mb-10">
+        <img
+          src="./art/workflow-accent.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute right-0 top-0 h-full w-auto max-w-[560px] object-contain opacity-65 dark:opacity-35"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
+          <BlurFade className="max-w-2xl space-y-3 mb-10">
             <h2 className="text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
               Built to stop silent assumptions
             </h2>
@@ -337,104 +284,121 @@ export function LandingPage() {
               Three dedicated safeguards protect your scope from the moment a message arrives to
               the moment you copy your reply.
             </p>
-          </div>
+          </BlurFade>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <div className="surface-card p-6 space-y-3">
-              <div
-                className="flex h-10 w-10 items-center justify-center rounded-xl"
-                style={{ backgroundColor: 'var(--unclear-bg)', color: 'var(--unclear-text)' }}
-              >
-                <GitBranch className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
-                Multiple interpretation detection
-              </h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Requests like “add table booking” show realistic options — simple form, staff
-                approval, or instant availability — without silently picking one for you.
-              </p>
-            </div>
-
-            <div className="surface-card p-6 space-y-3">
-              <div
-                className="flex h-10 w-10 items-center justify-center rounded-xl"
-                style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger-text)' }}
-              >
-                <AlertTriangle className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
-                Continuous evidence verification
-              </h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Change “two-page” to “five-page” and BriefReady flags the +3 unsupported pages,
-                pauses the task, blocks confirmed export, and offers Restore Original or Ask Client.
-              </p>
-            </div>
-
-            <div className="surface-card p-6 space-y-3">
-              <div
-                className="flex h-10 w-10 items-center justify-center rounded-xl"
-                style={{ backgroundColor: 'var(--brand-soft)', color: 'var(--brand-text)' }}
-              >
-                <ListChecks className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
-                Acceptance &amp; completion planning
-              </h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Prompts for inbox destination, required fields, and pass checks — while recording
-                client-stated tests and suppressing duplicate questions automatically.
-              </p>
-            </div>
+            {[
+              {
+                title: 'Multiple interpretation detection',
+                desc: 'Requests like “add table booking” show realistic options — simple form, staff approval, or instant availability — without silently picking one for you.',
+                icon: GitBranch,
+                bg: 'var(--unclear-bg)',
+                color: 'var(--unclear-text)',
+              },
+              {
+                title: 'Continuous evidence verification',
+                desc: 'Change “two-page” to “five-page” and BriefReady flags the +3 unsupported pages, pauses the task, blocks confirmed export, and offers Restore Original or Ask Client.',
+                icon: AlertTriangle,
+                bg: 'var(--missing-bg)',
+                color: 'var(--missing-text)',
+              },
+              {
+                title: 'Acceptance & completion planning',
+                desc: 'Prompts for inbox destination, required fields, and pass checks — while recording client-stated tests and suppressing duplicate questions automatically.',
+                icon: ListChecks,
+                bg: 'var(--mint-bg)',
+                color: 'var(--mint-text)',
+              },
+            ].map((card, idx) => {
+              const Icon = card.icon;
+              return (
+                <BlurFade key={card.title} delay={idx * 0.06}>
+                  <div className="surface-card h-full p-6 space-y-3">
+                    <div
+                      className="flex h-10 w-10 items-center justify-center rounded-xl"
+                      style={{ backgroundColor: card.bg, color: card.color }}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                      {card.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      {card.desc}
+                    </p>
+                  </div>
+                </BlurFade>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Privacy & CTA */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="surface-elevated p-8 sm:p-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--confirmed-text)' }}>
-              <Lock className="h-4 w-4" aria-hidden="true" />
-              Privacy by architecture
+        <BlurFade>
+          <div className="surface-elevated relative overflow-hidden p-8 sm:p-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <img
+              src="./art/workflow-accent.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute -right-10 -bottom-6 h-48 w-auto opacity-50 dark:opacity-25"
+            />
+            <div className="relative z-10 space-y-3 max-w-2xl">
+              <div
+                className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wide"
+                style={{
+                  backgroundColor: 'var(--mint-bg)',
+                  borderColor: 'var(--mint-border)',
+                  color: 'var(--mint-text)',
+                }}
+              >
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                Privacy by architecture
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
+                Ready to clarify your next client request?
+              </h2>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                No account, no backend, no API keys, and zero network transmission of client
+                messages. Read our honest{' '}
+                <Link
+                  to="/privacy"
+                  className="font-semibold underline"
+                  style={{ color: 'var(--brand-text)' }}
+                >
+                  privacy and security boundaries
+                </Link>
+                .
+              </p>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
-              Ready to clarify your next client request?
-            </h2>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              No account, no backend, no API keys, and zero network transmission of client messages.
-              Read our honest{' '}
-              <Link to="/privacy" className="font-semibold underline" style={{ color: 'var(--brand-text)' }}>
-                privacy and security boundaries
-              </Link>
-              .
-            </p>
+            <div className="relative z-10 flex flex-wrap gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={handleTryExample}
+                className="rounded-xl border px-5 py-3 text-sm font-semibold transition hover:opacity-90"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  backgroundColor: 'var(--bg-surface)',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                Try Example
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/workspace')}
+                className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white transition hover:opacity-95"
+                style={{
+                  background: 'linear-gradient(120deg, var(--brand-primary), var(--brand-violet))',
+                }}
+              >
+                Open Workspace
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={handleTryExample}
-              className="rounded-xl border px-5 py-3 text-sm font-semibold transition hover:opacity-90"
-              style={{
-                borderColor: 'var(--border-strong)',
-                backgroundColor: 'var(--bg-surface)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              Try Example
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/workspace')}
-              className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white transition hover:opacity-95"
-              style={{ backgroundColor: 'var(--brand-primary)' }}
-            >
-              Open Workspace
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
+        </BlurFade>
       </section>
     </div>
   );

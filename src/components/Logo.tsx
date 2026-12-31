@@ -18,7 +18,7 @@ export function Logo({ size = 34, showWordmark = true, subtitle }: LogoProps) {
         <defs>
           <linearGradient id="br-logo-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#4338CA" />
-            <stop offset="100%" stopColor="#2563EB" />
+            <stop offset="100%" stopColor="#6D28D9" />
           </linearGradient>
           <linearGradient id="br-logo-chk" x1="29" y1="24" x2="49" y2="44" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#10B981" />

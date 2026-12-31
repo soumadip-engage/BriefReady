@@ -32,8 +32,23 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
-
-      - name: Run Playwright E2E & Axe accessibility tests
-        run: npm run test:e2e
+  browser:
+    needs: verify
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, msedge, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Run production workflows, privacy checks and Axe
+        env:
+          PW_ALL_BROWSERS: '1'
+        run: npm run test:e2e -- --project=${{ matrix.browser }}

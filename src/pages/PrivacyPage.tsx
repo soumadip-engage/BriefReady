@@ -1,12 +1,19 @@
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import { AlertTriangle, CheckCircle2, Lock, ShieldCheck, Trash2 } from 'lucide-react';
 import { useReviewSession } from '../hooks/useReviewSession';
 
 export function PrivacyPage() {
   const { analysis, clearSession } = useReviewSession();
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0.96, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
+      className="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8"
+    >
       <div className="space-y-2">
         <div
           className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold"
@@ -111,6 +118,6 @@ export function PrivacyPage() {
           </Link>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

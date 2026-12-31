@@ -6,9 +6,9 @@ All results below were recorded from actual command executions in `C:\Users\soum
 
 | Check | Command | Actual Result |
 |---|---|---|
-| Combined check (lint, typecheck, Vitest, build) | `npm.cmd run check` | **PASS** — 0 ESLint errors/warnings, 0 TypeScript errors, **65 / 65 Vitest tests passed** (`4.21 s`), Vite built cleanly in `435 ms` (`index` entry: `464.02 kB` / `151.56 kB` gzipped, 0 chunk warnings) |
-| 4-browser Playwright E2E + Axe WCAG 2.1 AA | `PW_ALL_BROWSERS=1 npm.cmd run test:e2e` | **PASS** — **20 / 20 tests passed** (`29.7 s`) across Chromium (Chrome), Microsoft Edge, Firefox `162.0.1`, and WebKit `27.2` |
-| Lighthouse audit (`vite preview`) | Measured prior to this patch (on commit `b831851`) | Performance **99** · Accessibility **100** · Best Practices **100** · SEO **100** (`FCP 1.7s`, `LCP 1.7s`, `TBT 10ms`, `CLS 0.016`). *Not re-run after this targeted patch.* |
+| Combined check (`feat/premium-ui`) | `npm.cmd run check` | **PASS** — 0 ESLint errors/warnings, 0 TypeScript errors, **65 / 65 Vitest tests passed** (`5.47 s`), Vite built cleanly in `535 ms` (`index` entry: `505.36 kB` / `163.39 kB` gzipped; Vite emits a `> 500 kB` chunk-size advisory after adding Lenis + hero animation components) |
+| 4-browser Playwright E2E + Axe WCAG 2.1 AA (`feat/premium-ui`) | `PW_ALL_BROWSERS=1 npm.cmd run test:e2e` | **PASS** — **20 / 20 tests passed** (`45.4 s`) across Chromium (Chrome), Microsoft Edge, Firefox `162.0.1`, and WebKit `27.2` (includes step-by-step Hero `Replay` + step tabs and Workspace/Landing/Review overflow at `320–1440px`) |
+| Lighthouse audit (`feat/premium-ui`, `vite preview`) | `npx lighthouse http://127.0.0.1:4175/` | **PASS** — Performance **94** · Accessibility **100** · Best Practices **100** · SEO **100** (`FCP 0.8s`, `LCP 2.2s`, `TBT 80ms`, `CLS 0.128`, `SI 1.2s`; target `Perf 90+`, `A11y 100` met) |
 
 ## Targeted TDD Fix Suite (`tests/unit/targetedFixes.test.ts` — 15 New Messages)
 
@@ -68,7 +68,7 @@ Covers full fresh-visit workflow, Axe-core WCAG 2.1 AA (`0` violations across 8 
 
 - **Round 1 submitted file:** No Round 1 submission file has been added to `docs/` yet; `CHANGES_FROM_ROUND_1.md` maps against `../BriefReady-Round-1-Plan.pdf` until you place your submitted Round 1 file into `docs/`.
 - **Live deployment URL:** GitHub Pages is not yet enabled on the repo (`has_pages=False` in our earlier API check); merge the feature branch to `main` and enable **Settings → Pages → Source: GitHub Actions**.
-- **Lighthouse:** Scores (`99 / 100 / 100 / 100`) reflect the prior audit on `b831851` and were not re-run after adding `privacyCheck.ts` and the targeted engine fixes.
+- **Lighthouse CLS & chunk size:** `feat/premium-ui` scored Performance `94` / Accessibility `100` / Best Practices `100` / SEO `100`. Mobile `CLS` was `0.128` (associated with the hero card bounding box settling after webfont load), and `index` JS slightly crossed Vite's `500 kB` advisory (`505.36 kB` minified, `163.39 kB` gzipped) because Lenis and the hero transformation live in the entry chunk.
 - **Human pilot, physical mobile hardware & screen reader passes:** Not yet executed.
 - **Language scope:** Extraction rules target English requests; non-English requests are preserved verbatim for manual review.
 - **CSP framing header:** Static `<meta>` CSP cannot enforce `frame-ancestors 'none'`; configure HTTP headers at the hosting layer where supported.

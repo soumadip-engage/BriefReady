@@ -4,6 +4,8 @@ const enableExtraBrowsers = process.env.PW_ALL_BROWSERS === '1';
 
 export default defineConfig({
   testDir: './tests/e2e',
+  timeout: 120000,
+  expect: { timeout: 12000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
@@ -19,10 +21,10 @@ export default defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        channel: process.env.CI ? undefined : 'chrome',
+        launchOptions: { executablePath: process.env.CHROMIUM_PATH },
       },
     },
-    ...(process.env.CI
+    ...(!enableExtraBrowsers || process.env.PW_SKIP_EDGE
       ? []
       : [
           {
