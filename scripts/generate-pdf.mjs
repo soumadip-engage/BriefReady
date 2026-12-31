@@ -171,8 +171,8 @@ const html = `<!doctype html>
 
     <div class="grid-4">
       <div class="kpi"><div class="num">68 / 68</div><div class="lbl">Vitest Unit, Eval &amp; Integration</div></div>
-      <div class="kpi"><div class="num">24 / 24</div><div class="lbl">4-Browser Playwright E2E</div></div>
-      <div class="kpi"><div class="num">97 / 100</div><div class="lbl">Lighthouse Performance</div></div>
+      <div class="kpi"><div class="num">32 / 32</div><div class="lbl">4-Browser Playwright E2E</div></div>
+      <div class="kpi"><div class="num">69 / 98</div><div class="lbl">Performance · CI / local</div></div>
       <div class="kpi"><div class="num">100 / 100</div><div class="lbl">Lighthouse Accessibility</div></div>
     </div>
 
@@ -303,7 +303,7 @@ const html = `<!doctype html>
       <tr><td><code>src/engine/evidenceVerifier.ts</code></td><td>Immutable offset verifier, edit drift calculator (2 → 5 pages), export/checklist eligibility guards.</td></tr>
       <tr><td><code>src/engine/questionGenerator.ts</code></td><td>Prioritized, deduplicated questions; suppresses excluded features &amp; answered acceptance tests.</td></tr>
       <tr><td><code>src/engine/exporter.ts</code></td><td>Re-verifies every quote before building Brief, Checklist, Questions (Chat/Email), and Annotated Draft.</td></tr>
-      <tr><td><code>src/App.tsx</code> &amp; <code>src/utils/privacyCheck.ts</code></td><td><code>React.lazy</code> routes (<code>383.62 kB</code> entry / <code>120.16 kB</code> gzipped); local non-echoing sensitive-data detector; AutoAnimate + landing Lenis.</td></tr>
+      <tr><td><code>src/App.tsx</code> &amp; <code>src/utils/privacyCheck.ts</code></td><td><code>React.lazy</code> routes (<code>383.88 kB</code> entry / <code>120.26 kB</code> gzipped); local non-echoing sensitive-data detector; AutoAnimate + landing Lenis.</td></tr>
     </tbody>
   </table>
 
@@ -320,15 +320,15 @@ const html = `<!doctype html>
 <!-- PAGE 5: QA, UNSEEN EVAL, LIGHTHOUSE & ROADMAP -->
 <section class="page-break">
   <h2>4. Final Verification Results, Round 1 Alignment &amp; Roadmap</h2>
-  <p>1 January 2027 · Production build · Candidate 14fb5d8 · Results from local tests and GitHub Actions run 53029039081.</p>
+  <p>1 January 2027 · Production build · Candidate 06f3c58 · Results from local tests and GitHub Actions run 53029696687.</p>
   <table>
     <thead><tr><th>Verification</th><th>Measured result</th></tr></thead>
     <tbody>
-      <tr><td>Lint, TypeScript, production build</td><td>Passed. Entry bundle 383.62 kB, 120.16 kB compressed.</td></tr>
+      <tr><td>Lint, TypeScript, production build</td><td>Passed. Entry bundle 383.88 kB, 120.26 kB compressed.</td></tr>
       <tr><td>Vitest and React Testing Library</td><td>68 tests passed across five files, including 15 targeted regressions.</td></tr>
       <tr><td>15 independent regression examples</td><td>46/46 expected tasks, 103/103 exact evidence matches. No listed forbidden task appeared. These results apply to the tested examples.</td></tr>
-      <tr><td>Playwright and Axe</td><td>Six tests per browser across Chromium, Edge, Firefox and WebKit. Includes mobile widths and selected WCAG 2.2 checks.</td></tr>
-      <tr><td>Lighthouse mobile audit (GitHub)</td><td>Performance 97, Accessibility 100. Cumulative layout shift 0. Local mobile score 99, accessibility 100, CLS 0.</td></tr>
+      <tr><td>Playwright and Axe</td><td>Eight tests passed per browser across Chromium, Edge, Firefox and WebKit. Includes mobile widths and selected WCAG 2.2 checks.</td></tr>
+      <tr><td>Lighthouse mobile</td><td>Performance 69 on PR, 71 on push and 98 locally. The 90 target remains inconsistent. Accessibility 100, best practices 100, SEO 91 and CLS 0.</td></tr>
       <tr><td>Five-person pilot</td><td>Pending. Targets are four independent completions and 25% median time saved.</td></tr>
     </tbody>
   </table>
@@ -337,7 +337,7 @@ const html = `<!doctype html>
     <li><strong>Stale client replies.</strong> Restoring a two-page site left a question about five pages in the reply. The session now withdraws obsolete proposals and hides follow-ups tied to dismissed findings. Undo preserves the reviewer's wording.</li>
     <li><strong>Scope.</strong> Exclusions cover lists and reset at contrast clauses. Relative deadlines retain the original duration. Non-website requests get general questions and a manual review notice.</li>
     <li><strong>Privacy.</strong> The production policy now blocks even same-origin fetches. A synthetic marker test checks network activity, console output, browser storage, cookies and URL.</li>
-    <li><strong>Usability.</strong> Style questions now follow launch and acceptance decisions. Hero panels update without waiting for the previous panel to animate out.</li>
+    <li><strong>Usability.</strong> Style questions now follow launch and acceptance decisions. Hero panels keep full contrast. Keyboard shortcuts to page sections preserve the active route.</li>
   </ul>
   <h3>Round 1 commitments and limitations</h3>
   <p>The 13-page plan called for an evidence-backed brief, a guarded checklist and a reply. The working product covers all three. Rules focus on English website requests. Review unusual phrasing and confirm uncertain dates with the client.</p>

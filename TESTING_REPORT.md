@@ -1,10 +1,16 @@
 # BriefReady release verification · 1 January 2027
 
+## Final application verification · 06f3c58
+
+- [PR checks](https://github.com/soumadip-engage/BriefReady/actions/runs/53029696687) and [push checks](https://github.com/soumadip-engage/BriefReady/actions/runs/53029688718) passed. Lint, types and production build succeeded. Vitest passed 68/68. Each run passed 8/8 per browser across Chromium, Firefox, WebKit and Edge, 32/32 total. No failed or skipped tests.
+- Mobile Lighthouse 13.9.1 performance was 69 on PR, 71 on push and 98 locally on the production preview. Accessibility 100, best practices 100, SEO 91 and CLS 0 on all three. The workflow records scores without enforcing thresholds. Performance 90+ is not consistently met. Compare repeated runs on identical hardware before making a performance claim.
+- The local audit used Chromium 158 with 160 ms total blocking time and 1.9 s largest contentful paint. The remote runs use GitHub-hosted Linux runners. These lab results do not establish live-site performance.
+
 ## Keyboard navigation follow-up
 
 Both new tests failed on Chromium before the fix. HashRouter consumed local fragment links instead of focusing the workspace or landing sections. The app now keeps the URL stable, moves focus to the target and clears the sticky header. All six targeted checks passed locally across Chromium, Firefox and WebKit. The final bundle is 383.88 kB (120.26 kB gzip). The four-project matrix now includes two extra checks per browser.
 
-## Measured baseline for the submission PDF
+## Earlier optimization benchmark
 
 Candidate `14fb5d8` combines the merged fixes with `4ac7d35`. [CI evidence](https://github.com/soumadip-engage/BriefReady/actions/runs/53029039081). Linux, Node 24.24.0 and npm 11.21.3 locally. CI verifies the app on Node 22.
 
