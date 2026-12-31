@@ -28,3 +28,7 @@ For a later commercial product (never forced onto the free local MVP):
 - **Role-based architecture evaluation:** Separate client and administrator login interfaces backed by server-enforced authorization rules (RBAC).
 - **Monetization evaluation:** Optional team workspaces, subscription management, and payment integration (such as Razorpay for Indian freelancers/agencies) after validating demand with real users.
 - **Optional opt-in AI assist:** Evaluate privacy-preserving local/on-device WebGPU models (e.g., open-weight small models) as an opt-in enhancement without weakening deterministic evidence verification.
+
+## Round 1 follow-through
+
+Evaluate paraphrases and relative dates against fresh, independently labeled examples. Confirm uncertain dates with the user. Expand to logo, video and app templates only after measuring English website performance. Future candidates include comparing replies, version history, Markdown and PDF exports, multilingual rules and shared checklists. Any optional model requires privacy review, redaction and explicit opt-in before transmission.

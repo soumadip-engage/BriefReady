@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -223,13 +223,12 @@ export function HeroTransformation({ analysis, onTryExample }: HeroTransformatio
           className="px-5 py-4 min-h-[436px] sm:min-h-[308px] flex flex-col justify-between gap-3"
           style={{ backgroundColor: 'var(--bg-surface)' }}
         >
-          <AnimatePresence mode="wait">
+          {/* Replace the panel immediately. An interrupted exit must never strand the previous step. */}
             {step === 0 && (
               <motion.div
                 key="stage-raw"
                 initial={{ opacity: 0.7, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.25 }}
                 className="flex-1 flex flex-col items-center justify-center text-center py-6 space-y-2.5"
               >
@@ -258,7 +257,6 @@ export function HeroTransformation({ analysis, onTryExample }: HeroTransformatio
                 key="stage-scan"
                 initial={{ opacity: 0.7, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.25 }}
                 className="flex-1 flex flex-col justify-center space-y-3 py-3"
               >
@@ -288,7 +286,6 @@ export function HeroTransformation({ analysis, onTryExample }: HeroTransformatio
                 key="stage-labels"
                 initial={{ opacity: 0.7, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.25 }}
                 className="flex-1 flex flex-col justify-center gap-3 py-2"
               >
@@ -323,7 +320,6 @@ export function HeroTransformation({ analysis, onTryExample }: HeroTransformatio
                 key="stage-brief"
                 initial={{ opacity: 0.75, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.28 }}
                 className="space-y-2.5"
               >
@@ -392,7 +388,6 @@ export function HeroTransformation({ analysis, onTryExample }: HeroTransformatio
                 </div>
               </motion.div>
             )}
-          </AnimatePresence>
 
           {/* Footer Action Row */}
           <div

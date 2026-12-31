@@ -52,3 +52,26 @@ jobs:
         env:
           PW_ALL_BROWSERS: '1'
         run: npm run test:e2e -- --project=${{ matrix.browser }}
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Audit production preview
+        run: |
+          node_modules/.bin/vite preview --host 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:4173/ >/dev/null
+          npx --yes lighthouse@13.9.1 http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lighthouse.json --quiet
+          node -e "const r=require('./lighthouse.json'); for (const [key,c] of Object.entries(r.categories)) console.log(key, Math.round(100*c.score)); console.log('CLS',r.audits['cumulative-layout-shift'].numericValue)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse.json
