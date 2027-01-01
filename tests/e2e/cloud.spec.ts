@@ -93,7 +93,7 @@ test('password reset can finish in a second tab without sharing the session', as
   const tab = await context.newPage();
   await tab.goto('/?code=mock-code');
   await expect(tab.getByRole('heading', { name: 'Choose password' })).toBeVisible({
-    timeout: 5000,
+    timeout: 12000,
   });
   expect(await tab.evaluate(() => localStorage.getItem('br-auth'))).toBeNull();
   expect(await page.evaluate(() => sessionStorage.getItem('br-auth'))).toBeNull();

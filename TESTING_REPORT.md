@@ -7,6 +7,7 @@
 - The registration provider reports GitHub and email enabled. The owner confirmed GitHub login. Google was disabled at inspection. Mailbox delivery and live password recovery still need independent verification.
 - A new two-tab password recovery test initially failed. After the fix it passed using simulated auth responses. Only the PKCE verifier data is shared across tabs. The authenticated session remains tab-specific.
 - npm run check passed with 74 tests, lint, typecheck and production build. See GitHub Actions for the full submission revision browser matrix.
+- Two local Chromium checks timed out during a concurrent run (responsive layout and reset). Both passed on a serial rerun after routing callback URLs before the lazy account module loads.
 - No human pilot outcomes were recorded. Earlier results below are historical.
 
 # BriefReady 2.0 release verification · 1 January 2027
