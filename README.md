@@ -1,4 +1,4 @@
-# BriefReady 2.0
+# BriefReady 3.0
 
 **From unclear requests to actionable project briefs.**
 
@@ -49,7 +49,7 @@ Freelancers, designers, and small agencies regularly receive incomplete project 
 
 Without explicit page counts, features, content responsibilities, budget, deadlines, or acceptance criteria, guessing creates scope creep and delivery disputes. BriefReady accepts **one raw pasted client message**, preserves it verbatim, and produces a structured, editable brief where **Confirmed**, **Unclear**, **Missing**, **Excluded**, and **Client-owned** items stay transparently separated with exact UTF-16 source evidence.
 
-No registration, no login, no database, no paid services, and **zero external AI API keys**.
+Guest mode requires no account. [My projects](docs/CLOUD.md) adds optional Supabase sign-in, project storage, version history and account controls. The client uses @supabase/supabase-js 2.121.0 (MIT). No paid AI key is required.
 
 ## Key Features
 

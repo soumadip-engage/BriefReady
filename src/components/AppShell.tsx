@@ -1,3 +1,4 @@
+import {CircleUserRound} from 'lucide-react'
 import {
   Lightbulb,
   Network,
@@ -218,6 +219,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           {/* Right actions */}
           <div className="flex items-center gap-2">
+            <Link className="cloud-entry" to="/account" title="Account and projects" aria-label="My projects and account"><CircleUserRound size={19}/><span>My projects</span></Link>
             {analysis && (
               <button
                 type="button"
@@ -359,7 +361,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </h2>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               This removes the pasted client request, all extracted findings, edits, checklist
-              states, and clarification questions from browser memory. Note that clearing BriefReady
+              states, and clarification questions from browser memory. Cloud copies are kept. Clearing BriefReady
               cannot erase your system clipboard, browser extensions, or messages sent elsewhere.
             </p>
             <div className="flex items-center justify-end gap-2">
@@ -422,7 +424,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="space-y-1.5">
             <Logo size={26} />
             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              {APP_INFO.tagline} Processed 100% locally in your browser — no external AI APIs or
+              {APP_INFO.tagline} Local analysis, optional cloud storage, no
               tracking.
             </p>
           </div>

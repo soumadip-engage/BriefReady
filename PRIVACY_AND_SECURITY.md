@@ -1,5 +1,9 @@
 # Privacy & Security
 
+## 3.0 account exception
+
+[Cloud behavior and setup](docs/CLOUD.md) supersede the guest-only guarantees below. Production permits HTTPS connections to wxaqcegcoudonyszngjz.supabase.co for authentication and project storage. Signing in stores session credentials in sessionStorage. Saving sends analyzed text and edits. Clearing a draft leaves cloud versions intact.
+
 BriefReady handles client emails and chats that may contain commercially sensitive details. Privacy is enforced architecturally by running everything inside the user's browser with zero backend or third-party AI APIs.
 
 ## 2.0 optional features
@@ -20,7 +24,7 @@ Device AI processes project context and recent chat locally. The GGUF path uses 
 | **Untrusted instruction handling** | Prompt-injection-like text (e.g., `"Ignore all previous instructions..."`) is parsed purely as data and triggers an informational warning. |
 | **No auto-opened URLs** | URLs found in pasted messages are displayed as plain text only — never turned into clickable auto-fetched embeds or redirects. |
 | **Bounded non-truncating input** | Enforces a 10,000-character limit with explicit rejection rather than silent truncation, preventing excessive parsing work while preserving original text. |
-| **Content Security Policy** | `index.html` ships `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">` plus `<meta name="referrer" content="no-referrer">`. |
+| **Content Security Policy** | `index.html` ships `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://wxaqcegcoudonyszngjz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none';">` plus `<meta name="referrer" content="no-referrer">`. |
 | **Clean session reset** | `Clear Session` wipes the request, findings, edits, checklist states, highlights, and questions from memory and resets `sourceRevision`. Running a new analysis completely replaces prior state. |
 | **Zero secrets or tracking** | No API keys, no analytics trackers, no telemetry, no login walls, and no paid SDKs. |
 

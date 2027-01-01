@@ -1,7 +1,7 @@
 {
   "name": "briefready",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "type": "module",
   "description": "Privacy-first browser application that transforms unclear client requests into structured project briefs, verified deliverables, and prioritized clarification questions.",
   "scripts": {
@@ -22,6 +22,7 @@
     "@fontsource-variable/inter": "^6.0.2",
     "@fontsource-variable/manrope": "^6.0.0",
     "@formkit/auto-animate": "^0.11.0",
+    "@supabase/supabase-js": "2.121.0",
     "@wllama/wllama": "^2.3.7",
     "lenis": "^1.3.32",
     "lucide-react": "^1.98.0",

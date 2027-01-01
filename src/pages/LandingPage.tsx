@@ -282,8 +282,7 @@ export function LandingPage() {
                 Ready to clarify your next client request?
               </h2>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                No account, no backend, no API keys, and zero network transmission of client
-                messages. Read our honest{' '}
+                Use guest mode for local analysis or sign in to save a project. Read our{' '}
                 <Link
                   to="/privacy"
                   className="font-semibold underline"

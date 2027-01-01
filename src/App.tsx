@@ -1,6 +1,7 @@
-import {Launcher} from './studio/Launcher';
+import './cloud/cloud.css';
+import { Launcher } from './studio/Launcher';
 import { lazy, Suspense } from 'react';
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, useLocation, Navigate, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { ReviewSessionProvider } from './hooks/useReviewSession';
 import { AppShell } from './components/AppShell';
@@ -12,9 +13,7 @@ const WorkspacePage = lazy(() =>
 const ReviewPage = lazy(() =>
   import('./pages/ReviewPage').then((m) => ({ default: m.ReviewPage })),
 );
-const BriefPage = lazy(() =>
-  import('./pages/BriefPage').then((m) => ({ default: m.BriefPage })),
-);
+const BriefPage = lazy(() => import('./pages/BriefPage').then((m) => ({ default: m.BriefPage })));
 const ChecklistPage = lazy(() =>
   import('./pages/ChecklistPage').then((m) => ({ default: m.ChecklistPage })),
 );
@@ -28,6 +27,15 @@ const PrivacyPage = lazy(() =>
   import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
 );
 
+const Cloud = lazy(() => import('./cloud/Cloud'));
+function Account() {
+  const { pathname } = useLocation();
+  return pathname === '/account' ||
+    sessionStorage.getItem('br-auth') ||
+    /[?&](code|error|token_hash)=/.test(location.search) ? (
+    <Cloud />
+  ) : null;
+}
 function RouteLoader() {
   return (
     <div
@@ -48,7 +56,9 @@ export function App() {
         <HashRouter>
           <AppShell>
             <Suspense fallback={<RouteLoader />}>
+              <Account />
               <Routes>
+                <Route path="/account" element={null} />
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/workspace" element={<WorkspacePage />} />
                 <Route path="/review" element={<ReviewPage />} />

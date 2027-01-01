@@ -45,6 +45,7 @@ interface ReviewSessionContextValue {
   highlightFinding: (findingId: string | null) => void;
   runAnalysis: (textOverride?: string) => boolean;
   clearSession: () => void;
+  resume: (saved: AnalysisResult) => void;
   editFinding: (findingId: string, newValue: string) => void;
   restoreFinding: (findingId: string) => void;
   askClientAboutFinding: (findingId: string) => string | null;
@@ -425,6 +426,15 @@ export function ReviewSessionProvider({ children }: { children: ReactNode }) {
     highlightFinding,
     runAnalysis,
     clearSession,
+    resume(saved) {
+      resetStudio(n=>n+1);
+      revisionRef.current=saved.sourceRevision;
+      setAnalysis(saved);
+      setDraftInput(saved.originalText);
+      setSelectedFindingId(null);
+      setLastError(null);
+      dismissToast();
+    },
     editFinding,
     restoreFinding,
     askClientAboutFinding,
