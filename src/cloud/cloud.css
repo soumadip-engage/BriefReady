@@ -1,0 +1,122 @@
+.cloud-entry,
+.cloud-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.cloud-entry {
+  min-width: 30px;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.cloud {
+  width: min(960px, 94%);
+  margin: 2rem auto;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.cloud.gate {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.cloud-hero,
+.cloud-card {
+  border-radius: 24px;
+  margin-bottom: 1rem;
+  padding: clamp(16px, 4vw, 44px);
+  min-width: 0;
+}
+.cloud-hero {
+  background:
+    radial-gradient(ellipse at 96% 108%, #b86829, transparent 53%),
+    linear-gradient(130deg, #060b21, #29203a);
+  color: #fff1da;
+}
+.cloud h1 {
+  font:
+    normal clamp(2.3rem, 5vw, 4.8rem)/1.06 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 1rem 0;
+}
+.cloud h2 {
+  font-size: 1.6rem;
+  font-weight: 650;
+}
+.cloud h3,
+.cloud summary {
+  font-weight: 650;
+  font-size: 1.1rem;
+}
+.cloud summary {
+  cursor: pointer;
+}
+.cloud-card {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.cloud article {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+.cloud p,
+.cloud-row,
+.cloud label {
+  margin: 0.8rem 0;
+}
+.cloud label {
+  display: block;
+}
+.cloud :is(input, select, button) {
+  max-width: 100%;
+  min-width: 0;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  color: var(--text-primary);
+}
+.cloud label :is(input:not([type='checkbox']), select) {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+.cloud button {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 3px 3px 3px 0;
+}
+.cloud button.hot,
+.cloud-hero button {
+  background: #ffdda8;
+  color: #241529;
+  border-color: #d79856;
+}
+.cloud button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.cloud button:hover:enabled {
+  box-shadow: 0 0 0 2px #bf8345;
+}
+.cloud fieldset {
+  min-width: 0;
+}
+@media (max-width: 1000px) {
+  .cloud-entry span {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .cloud.gate {
+    grid-template-columns: 100%;
+  }
+  .cloud.gate .cloud-hero {
+    margin: 0;
+  }
+}

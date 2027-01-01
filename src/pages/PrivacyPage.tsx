@@ -43,8 +43,8 @@ export function PrivacyPage() {
         <ul className="space-y-2.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
           {[
             'All parsing, classification, conflict detection, and verification run locally in your browser using deterministic TypeScript rules.',
-            'Zero external AI API calls, zero backend servers, zero analytics scripts, and zero accounts required.',
-            'Client request text, findings, edits, and questions live strictly in React memory — never in localStorage, sessionStorage, cookies, IndexedDB, or URLs. (Only your light/dark theme toggle is saved in localStorage.)',
+            'Guest mode uses local memory. Sign-in uses Supabase and stores the session in this tab. No account is required.',
+            'Saving uploads the analyzed request, findings, edits, checklist and questions to Supabase in Ireland. Ten prior versions are kept. Chat and research stay local. Clear Session leaves cloud copies intact. Delete them in My projects.',
             'All pasted content is rendered strictly as inert plain text (never dangerouslySetInnerHTML). Script tags, HTML markup, and URLs are never executed or auto-opened.',
             'Input length is bounded to 10,000 characters without silent truncation.',
             'Optional public research sends only the keywords you approve to GitHub or Wikipedia. They may log searches and connection details. Device AI runs locally and may require a browser model download. Downloads and printed files remain outside Clear Session.',

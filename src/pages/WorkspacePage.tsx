@@ -97,7 +97,7 @@ export function WorkspacePage() {
         <Lock className="h-4 w-4 shrink-0 mt-0.5" style={{ color: 'var(--brand-primary)' }} aria-hidden="true" />
         <p>
           <strong style={{ color: 'var(--text-primary)' }}>Privacy note:</strong> Processing happens
-          locally in browser memory only (nothing is saved to browser storage or sent to servers).
+          locally. Only a project you choose to save or autosave is sent to Supabase.
           Still, please remove passwords, API keys, payment numbers, or sensitive personal data
           before pasting any client message.
         </p>

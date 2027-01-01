@@ -8,7 +8,7 @@ export default defineConfig({
     name: 'allow-local-hmr',
     apply: 'serve',
     transformIndexHtml(html) {
-      return html.replace("connect-src 'none'", "connect-src 'self'");
+      return html.replace("connect-src https:", "connect-src 'self' https:");
     },
   }],
   build: {
