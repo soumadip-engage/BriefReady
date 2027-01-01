@@ -1,7 +1,7 @@
 {
   "name": "briefready",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "description": "Privacy-first browser application that transforms unclear client requests into structured project briefs, verified deliverables, and prioritized clarification questions.",
   "scripts": {
