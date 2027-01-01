@@ -1,10 +1,10 @@
 .landing-shell > header {
-  background: #080a16f5 !important;
+  background: #03071bf7 !important;
   border-color: #ffffff17 !important;
   color: white;
   --text-primary: #fff;
-  --brand-text: #b4a1ff;
-  --text-secondary: #d9ddfa;
+  --brand-text: #ffdaac;
+  --text-secondary: #f6ddc5;
   --bg-surface: #121529;
   --border-strong: #414660;
   --text-muted: #bcc6eb;
@@ -14,10 +14,10 @@
 }
 .horizon {
   background:
-    radial-gradient(ellipse at 75% 50%, #312184aa, transparent 39%),
-    radial-gradient(ellipse at 36% 107%, #331f8066, transparent 50%),
-    linear-gradient(125deg, #080a15, #0d0d24 62%, #090c1c);
-  color: #fafaff;
+    radial-gradient(ellipse at 75% 50%, #174d83c9, transparent 39%),
+    radial-gradient(ellipse at 36% 107%, #a95c2188, transparent 50%),
+    linear-gradient(125deg, #060615, #07132b 62%, #010516);
+  color: #fff4dc;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -46,7 +46,7 @@
 }
 .sky {
   z-index: -1;
-  color: #8d8dff47;
+  color: #ffd29465;
   mask-image: linear-gradient(90deg, #0001, #0003, #000);
 }
 .intro {
@@ -84,7 +84,7 @@
   margin: 26px 0;
 }
 .intro em {
-  background: linear-gradient(110deg, #ba9bff 15%, #868bff 48%, #84edff);
+  background: linear-gradient(110deg, #fff1d2 15%, #ffce89 48%, #f39b62);
   background-clip: text;
   color: transparent;
   font-style: normal;
@@ -95,7 +95,7 @@
   max-width: 465px;
   font-size: clamp(16px, 1.4vw, 19px);
   line-height: 1.65;
-  color: #c2c5e0;
+  color: #f2decb;
 }
 .hero-actions {
   display: flex;
@@ -120,15 +120,16 @@
   background: #ffffff0a;
 }
 .hero-actions button:first-child {
-  background: linear-gradient(110deg, #6343e9, #5131bc);
-  box-shadow: 0 8px 42px #6b4cff50;
+  background: linear-gradient(110deg, #ffecd1, #efae6f);
+  color: #211309;
+  box-shadow: 0 8px 42px #e89d4550;
 }
 .hero-actions button:hover {
-  box-shadow: 0 0 26px #8574ff73;
+  box-shadow: 0 0 26px #ffa94173;
   transform: translateY(-2px);
 }
 .discover-link {
-  color: #cbbeff;
+  color: #ffdaa7;
   font-size: 14px;
 }
 .discover-link:hover {
@@ -517,7 +518,7 @@
 }
 .app-space {
   --rail: 208px;
-  background-image: radial-gradient(ellipse at 70% 0%, #7656ff12, transparent 45%);
+  background-image: radial-gradient(ellipse at 70% 0%, #df843f1c, transparent 45%);
 }
 .app-space > header > div:first-child {
   max-width: none;
@@ -698,7 +699,7 @@ body .bb-launch:hover:before {
   margin-right: 7px;
 }
 .bb header {
-  background: linear-gradient(112deg, #272257, #4929a2);
+  background: linear-gradient(112deg, #0b203c, #60341b);
 }
 .bb article {
   background-image: linear-gradient(145deg, #9880ff0a, transparent);
@@ -835,5 +836,122 @@ body .bb-tour {
 @media (prefers-reduced-motion: reduce) {
   .prism-controls button {
     display: none;
+  }
+}
+
+/* Amber light on midnight glass. Keep semantic status colors independent. */
+:root:not(.dark) {
+  --bg-page: #fff8ee;
+  --bg-surface: #fffdf9;
+  --bg-subtle: #fff1df;
+  --bg-tint: #fff3e2;
+  --brand-primary: #843717;
+  --brand-primary-hover: #68280f;
+  --brand-violet: #963e16;
+  --brand-text: #863814;
+  --brand-blue: #813217;
+  --brand-soft: #ffe9ce;
+  --border-subtle: #e7d9c7;
+}
+:root.dark {
+  --bg-page: #04091b;
+  --bg-surface: #0b1830;
+  --bg-subtle: #11203a;
+  --brand-primary: #984419;
+  --brand-violet: #86391a;
+  --brand-text: #ffd197;
+  --brand-blue: #ffcf91;
+  --brand-soft: #39271e;
+}
+.landing-shell > header {
+  --brand-primary: #8c3d16;
+  --brand-violet: #733014;
+}
+.intro h1,
+.demo-story h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+.intro em {
+  font-style: italic;
+}
+.horizon .scene,
+.horizon .star-field {
+  filter: sepia(1) saturate(2.7) hue-rotate(345deg);
+}
+.release,
+.prism-controls,
+.prism-controls span {
+  color: #ffddac;
+}
+.horizon .sky {
+  background: radial-gradient(ellipse at 96% 108%, #e3883a66, transparent 43%);
+}
+.horizon:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fcd291, transparent);
+}
+body .bb-launch,
+.bb .bb-primary {
+  background: linear-gradient(125deg, #081832, #673212);
+  border-color: #d2a274;
+}
+body .bb-launch:before,
+.bb header strong:before {
+  filter: sepia(1) saturate(2.6);
+}
+.landing-shell main section:not(.horizon) {
+  scroll-margin-top: 84px;
+}
+@keyframes amber-entry {
+  from {
+    translate: 0 28px;
+    opacity: 0.82;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+@keyframes amber-drift {
+  to {
+    translate: 0 13%;
+    rotate: 5deg;
+  }
+}
+@keyframes reading-line {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-shell .arriving:not(:focus-within) {
+    animation: amber-entry 0.62s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+  @supports (animation-timeline: scroll()) {
+    .landing-shell > header:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      transform-origin: left;
+      background: linear-gradient(90deg, #b76829, #ffdaa0);
+      animation: reading-line linear both;
+      animation-timeline: scroll(root);
+    }
+    .horizon:not(.freeze) .prism {
+      animation: amber-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 740px;
+    }
   }
 }
