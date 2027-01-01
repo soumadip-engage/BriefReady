@@ -29,6 +29,7 @@ import {
 import { nextDeterministicId } from '../utils/id';
 
 interface ReviewSessionContextValue {
+  sessionId: number;
   draftInput: string;
   setDraftInput: (value: string) => void;
   analysis: AnalysisResult | null;
@@ -68,6 +69,7 @@ const ReviewSessionContext = createContext<ReviewSessionContextValue | null>(nul
  * for any client request content, findings, edits, or questions.
  */
 export function ReviewSessionProvider({ children }: { children: ReactNode }) {
+  const [sessionId, resetStudio] = useState(0);
   const [draftInput, setDraftInput] = useState<string>('');
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
   const [lastError, setLastError] = useState<string | null>(null);
@@ -107,6 +109,7 @@ export function ReviewSessionProvider({ children }: { children: ReactNode }) {
       revisionRef.current = nextRev;
       setDraftInput(targetText);
       // Completely replace prior state so zero stale findings, edits, or questions persist
+      resetStudio(n => n + 1);
       setAnalysis(outcome.result);
       setSelectedFindingId(null);
       setLastError(null);
@@ -117,6 +120,7 @@ export function ReviewSessionProvider({ children }: { children: ReactNode }) {
   );
 
   const clearSession = useCallback(() => {
+    resetStudio(n => n + 1);
     revisionRef.current = 0;
     setDraftInput('');
     setAnalysis(null);
@@ -405,6 +409,7 @@ export function ReviewSessionProvider({ children }: { children: ReactNode }) {
   }, [analysis, selectedFindingId]);
 
   const value: ReviewSessionContextValue = {
+    sessionId,
     draftInput,
     setDraftInput,
     analysis,
