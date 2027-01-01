@@ -92,7 +92,7 @@ export function LandingPage() {
                 }}
               >
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                100% local in your browser · Zero external AI APIs · Free
+                BriefReady 2.0 · Local analysis · Optional public research
               </div>
 
               <h1
@@ -179,6 +179,10 @@ export function LandingPage() {
                   />
                   Try Example
                 </button>
+                <button type="button" onClick={() => window.dispatchEvent(new Event('briefready-discover'))}
+                  className="rounded-xl px-3 py-3 text-sm font-semibold" style={{ color: 'var(--brand-text)' }}>
+                  Explore an idea ↗
+                </button>
               </div>
 
               <p
@@ -186,7 +190,7 @@ export function LandingPage() {
                 style={{ color: 'var(--text-muted)' }}
               >
                 <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Messages stay in browser memory only — nothing is logged, stored, or transmitted.
+                Client analysis stays local. Public searches require your approval.
               </p>
             </div>
 

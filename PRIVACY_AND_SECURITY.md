@@ -2,6 +2,12 @@
 
 BriefReady handles client emails and chats that may contain commercially sensitive details. Privacy is enforced architecturally by running everything inside the user's browser with zero backend or third-party AI APIs.
 
+## 2.0 optional features
+
+The main application keeps its production connection policy. Ordinary analysis never triggers a public search. An approved search opens a separate same-origin document with access to two fixed API paths only. It sends a keyword string, without credentials or referrer. The chosen service receives the connection metadata and can retain the query. The keyword filter is not a guarantee of anonymity. Never include private names or details. Search results are untrusted text and links. The optional external model download link opens a third-party website.
+
+Device AI processes project context and recent chat locally. The GGUF path uses a separate document allowing local WebAssembly and a blob worker. It reads a file the user selects, then destroys the inference frame. Choose trusted models and review the output. The browser may download and retain its own built-in model. Clear Session cannot remove exported documents, browser model downloads or a provider's search records. Closing the studio preserves its working state until a session reset or page refresh.
+
 ## Implemented Protections
 
 | Protection | Implementation |

@@ -1,4 +1,4 @@
-# BriefReady
+# BriefReady 2.0
 
 **From unclear requests to actionable project briefs.**
 
@@ -7,12 +7,35 @@
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-4338CA?style=flat-square)
-![Privacy](https://img.shields.io/badge/Processing-100%25_Local_Browser-059669?style=flat-square)
+![Privacy](https://img.shields.io/badge/Analysis-Local_Browser-059669?style=flat-square)
 
 A privacy-first, zero-cost, browser-based web application built by **Team QuantumMinds** for the **BuildX MeetAndHack Final Round** (submission deadline: **2 January 2027, 10:00 AM IST**).
 
 - **GitHub Repository:** https://github.com/soumadip-engage/BriefReady
-- **Expected Live Demo (GitHub Pages):** https://soumadip-engage.github.io/BriefReady/ *(activated once Pages is enabled under Settings → Pages → Source: GitHub Actions; see deployment note below)*
+- **Production** [GitHub Pages](https://soumadip-engage.github.io/BriefReady/) follows main. This feature branch can be previewed locally.
+
+## Try the 2.0 studio
+
+Use Node 22 or newer. Run `npm ci`, `npm run build`, then `npm run preview`. Follow the localhost link. The production preview includes the same isolated documents and policies as Pages.
+
+1. Open **Explore an idea**. Enter a problem, audience and outcome. Discovery offers templates for bookings, education, medication reminders, commerce, delivery, websites and general projects. Select Review proposal and explicitly add a suggestion. The Map separates suggestions, approved tasks, unresolved decisions and exclusions.
+2. Open **BriefBuddy** on any page. The local guide handles commands such as “What is missing?”, “Open Checklist”, “Add an approval step”, “Help me pitch” and “Research similar apps”. Tour links explain the six workflow screens. Open Chat to select optional AI.
+3. **Plan** gives 20 points each for a supported task, firm timing, budget, client input ownership and acceptance evidence. Treat it as coverage of those five checks. The risk list flags conflicts, unsupported edits, scope growth and open checks. The three proposed roadmap phases remain suggestions even at 100%.
+4. **Replies** accepts one decision per line. Select complete lines and inspect the before/after checks. Only applying a reviewed reply creates a new analysis. Save the old blueprint first. A new analysis clears existing edits, question customizations, check marks and all studio state. Contradictions still need human review.
+5. **Research** searches GitHub repositories or English Wikipedia after you approve the exact keywords. Search for a product category without personal details. Descriptions and shortened excerpts include links. Keyword comparisons are leads to investigate. A mention can be negative and Unknown means no match. Providers can be offline or rate limited. Remove irrelevant results before export.
+6. **Blueprint** combines the brief, tasks, questions, proposals, suggested stack, roadmap, research links and presentation prompts. Download Markdown or choose Print / Save PDF and select your browser's PDF destination. Review the files before sharing.
+
+### Free AI options
+
+The guide is deterministic. For free-form advice use either a supported browser's built-in LanguageModel or a local GGUF chat model. No provider account, billable API or server key is required. Some browsers need a model download. For the portable path open **Chat → Use a free local AI model**, download [SmolLM2 360M Instruct Q4_K_M](https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/blob/main/SmolLM2-360M-Instruct-Q4_K_M.gguf) separately, then select the trusted file. Tested file size 270,590,880 bytes. SHA-256 `2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2`. It is not included in this repository.
+
+Use a desktop with enough memory. Single-threaded CPU inference reloads the file for each answer, can take over a minute and uses limited context. Stop cancels it. Model errors and echo-only browser implementations fall back to labeled local guidance. Models can misunderstand instructions. Suggestions never execute as actions. Confirm proposals and source evidence separately.
+
+### Version 2 verification and licences
+
+Run `npm run check` and `npm run test:e2e`. Use the CI matrix for Chromium, Edge, Firefox and WebKit. Studio tests use synthetic device AI responses and controlled research fixtures. For real smoke tests, search GitHub for “medicine reminder”, search Wikipedia for “project management”, and ask a loaded GGUF model to suggest an attendance MVP. Check that no project text appears in the external search requests.
+
+The studio and its styling are original project code. The optional model runtime uses [@wllama/wllama 2.3.7](https://github.com/ngxson/wllama) and llama.cpp (MIT). The optional SmolLM2 model has its own [model card](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct). GitHub descriptions belong to their authors. Shortened English Wikipedia extracts are attributed via article links under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). No third-party search results are bundled. See [privacy boundaries](PRIVACY_AND_SECURITY.md).
 
 > **Central Principle:** BriefReady must never silently turn an assumption into an agreed requirement.
 
@@ -86,7 +109,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module map and strongly 
 - Lighthouse mobile performance varied across environments. The PR runner scored 69, push runner 71 and local production preview 98. Accessibility and best practices scored 100, SEO 91 and CLS 0. The 90 performance target remains open.
 - The 15 independent fixtures yielded 46/46 expected tasks and 103/103 exact source matches. No listed forbidden tasks appeared. Results describe those examples only.
 - Production uses `connect-src 'none'`. The development server allows same-origin hot reload. An undone proposal is removed from the reply. Dismissed findings hide their questions until restored.
-- [Round 1 delivery review](CHANGES_FROM_ROUND_1.md) · [Pilot and demo guide](docs/PILOT.md). The human pilot and public deployment are pending.
+- [Round 1 delivery review](CHANGES_FROM_ROUND_1.md) · [Pilot and demo guide](docs/PILOT.md). The human pilot remains pending. The original version is deployed on GitHub Pages.
 - Antigravity and ChatGPT/Codex assisted with code, tests and documentation. Runtime analysis uses local rules.
 
 | Before | After |

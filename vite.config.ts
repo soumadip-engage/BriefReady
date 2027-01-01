@@ -12,6 +12,7 @@ export default defineConfig({
     },
   }],
   build: {
+    rollupOptions: { input: ['index.html','device.html'] },
     outDir: 'dist',
     sourcemap: false,
     target: 'es2022',
