@@ -56,6 +56,8 @@
 .release,
 .chapter,
 .prism-controls {
+  position: relative;
+  z-index: 2;
   font: 600 11px/1.5 var(--font-sans);
   letter-spacing: 0.16em;
 }
@@ -140,6 +142,7 @@
   container-type: inline-size;
 }
 .stage {
+  pointer-events: none;
   aspect-ratio: 1.08;
   display: grid;
   place-items: center;
@@ -327,6 +330,8 @@
   color: #ff9bb6;
 }
 .prism-controls {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -945,7 +950,7 @@ body .bb-launch:before,
       animation: reading-line linear both;
       animation-timeline: scroll(root);
     }
-    .horizon:not(.freeze) .prism {
+    .horizon:not(.freeze) .stage {
       animation: amber-drift linear both;
       animation-timeline: scroll(root);
       animation-range: 0px 740px;
