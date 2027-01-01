@@ -2,7 +2,7 @@
 window.addEventListener(
   'message',
   async (event) => {
-    if (event.source !== parent || event.origin !== location.origin || parent === window) return;
+    if (!event.ports[0] || event.origin !== location.origin || parent === window) return;
     const { query, provider } = event.data || {};
     if (
       typeof query !== 'string' ||
@@ -47,9 +47,9 @@ window.addEventListener(
               url: 'https://en.wikipedia.org/?curid=' + p.pageid,
               description: p.extract || '',
             }));
-      parent.postMessage({ sources }, location.origin);
+      event.ports[0].postMessage({ sources });
     } catch {
-      parent.postMessage({ error: true }, location.origin);
+      event.ports[0].postMessage({ error: true });
     }
   },
   { once: true },
