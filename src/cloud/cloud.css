@@ -120,3 +120,439 @@
     margin: 0;
   }
 }
+.cloud {
+  --bg-surface: #191b23;
+  --bg-subtle: #22252f;
+  --text-primary: #f8f6f4;
+  --border-subtle: #ffffff17;
+  --border-strong: #ffffff26;
+  color-scheme: dark;
+  background: #101117;
+  color: var(--text-primary);
+  border-radius: 24px;
+  box-shadow: 0 26px 70px #070a2138;
+  font-size: 0.93rem;
+  isolation: isolate;
+}
+.cloud.gate {
+  max-width: 940px;
+  gap: 0;
+  background: #101625;
+  overflow: hidden;
+}
+.gate .cloud-hero,
+.gate .cloud-card {
+  margin: 0;
+  border-radius: 0;
+  padding: clamp(24px, 4vw, 56px);
+  border: none;
+}
+.gate .cloud-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse at 45% 32%, #432c12 0, #211b16 35%, #0a0e19 86%);
+  color: #fff8eb;
+}
+.crest {
+  border: 1px solid #ffc55e47;
+  padding: 18px;
+  border-radius: 50%;
+  background: #121718;
+  color: #ffc654;
+  box-shadow: 0 0 50px #ffa22022;
+}
+.gate h1 {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  margin-bottom: 0;
+}
+.gate p {
+  color: #c7ccd8;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.gate ul {
+  margin: 1.3rem 0 2rem;
+  text-align: left;
+}
+.gate li,
+.wordmark,
+.timeline h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.6rem 0;
+}
+.gate li svg,
+.wordmark svg {
+  color: #f6bb4e;
+}
+.wordmark {
+  font:
+    1.2rem Georgia,
+    serif;
+}
+.gate .cloud-card {
+  background: #121827;
+}
+.gate h2 {
+  font:
+    2.2rem Georgia,
+    serif;
+  margin: 2rem 0 1rem;
+}
+.gate label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #d7d9e4;
+}
+.gate input {
+  background: #0b111e;
+  font-size: 0.95rem;
+  letter-spacing: normal;
+}
+.gate button {
+  background: transparent;
+  border-color: #ffffff24;
+  color: #f8d89c;
+  border-radius: 30px;
+}
+.gate button.hot {
+  width: 100%;
+  background: linear-gradient(105deg, #ecc361, #c39137);
+  color: #16120b;
+  margin-top: 0.5rem;
+}
+.gate .cloud-row {
+  justify-content: space-between;
+}
+.gate .cloud-row button {
+  padding: 4px 0;
+  border: 0;
+}
+.console {
+  display: grid;
+  grid-template-columns: 195px minmax(0, 1fr);
+  width: min(1200px, 96%);
+  background:
+    radial-gradient(ellipse at top right, #71391144, transparent 45%),
+    radial-gradient(ellipse at 5% 80%, #4339a33a, transparent 50%), #101116;
+}
+.console aside {
+  padding: 24px 12px;
+  background: #111219ab;
+  border-radius: 24px;
+  border-right: 1px solid var(--border-subtle);
+}
+.console aside .wordmark {
+  padding-left: 8px;
+  margin-bottom: 32px;
+}
+.console nav {
+  display: grid;
+  gap: 6px;
+  position: sticky;
+  top: 100px;
+}
+.console nav button {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: none;
+  background: transparent;
+  color: #c7c7d1;
+  font-weight: 500;
+  text-align: left;
+  padding: 0.8rem 0.65rem;
+}
+.console nav button[aria-pressed='true'],
+.section-head button[aria-pressed='true'] {
+  background: #ffffff15;
+  color: white;
+}
+.console nav button[aria-pressed='true'] svg,
+.timeline svg,
+.console .wordmark svg {
+  color: #ff8e49;
+}
+.console .panel {
+  padding: clamp(12px, 2vw, 30px);
+  min-width: 0;
+}
+.console .cloud-hero {
+  padding: 1.6rem;
+  background:
+    radial-gradient(ellipse 75% 115% at 100% 120%, #ee7723 0, #a24717 35%, transparent 80%),
+    linear-gradient(120deg, #1a1a20, #32211a);
+  border: 1px solid var(--border-subtle);
+}
+.console h1 {
+  font-family: inherit;
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  font-weight: 600;
+  color: white;
+}
+.console h2 {
+  font-size: 1.2rem;
+}
+.console small,
+.console p,
+.timeline span,
+.metrics > div,
+.access-ring {
+  color: #c3c4d1;
+}
+.console button {
+  padding: 0.58rem 0.82rem;
+  font-size: 0.82rem;
+  border-radius: 10px;
+  background: #262731;
+  color: white;
+  border-color: #ffffff1a;
+}
+.console button.hot,
+.console .cloud-hero button:first-child {
+  background: linear-gradient(125deg, #ffab62, #ff792f);
+  color: #241003;
+}
+.console .cloud-card,
+.metrics > div,
+.timeline,
+.access-ring {
+  background: #ffffff0a;
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  border: 1px solid #ffffff17;
+  padding: 1.15rem;
+  min-width: 0;
+}
+.metrics,
+.admin-charts,
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+.metrics > div {
+  font-size: 0.85rem;
+  background: linear-gradient(140deg, #ffffff10, #ffffff04);
+}
+.metrics strong {
+  display: block;
+  font-size: 1.85rem;
+  letter-spacing: -0.04em;
+  color: white;
+  margin-top: 0.35rem;
+}
+.admin-charts {
+  grid-template-columns: 2fr 1fr;
+}
+.timeline {
+  margin-bottom: 1rem;
+}
+.timeline h3 {
+  font-size: 0.94rem;
+  margin-top: 0;
+}
+.timeline > div {
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  background: repeating-linear-gradient(transparent 0 28px, #ffffff0a 28px 29px);
+}
+.timeline span {
+  display: grid;
+  justify-items: center;
+  font-size: 0.75rem;
+  gap: 4px;
+}
+.timeline i {
+  width: clamp(12px, 2.5vw, 34px);
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(#ff9342, #a8462080);
+}
+.access-ring {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+.access-ring div,
+.access-ring strong {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 116px;
+}
+.access-ring strong {
+  background: #1c1c23;
+  width: 90px;
+  height: 90px;
+  font-size: 1.8rem;
+  color: white;
+}
+.section-head,
+.member {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.member {
+  padding: 14px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.console article {
+  margin: 0;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid #ffffff17;
+  background: linear-gradient(135deg, #363653a6, #1b1e30bb);
+  min-width: 0;
+}
+.console article > svg {
+  color: #ae99ff;
+  margin-bottom: 16px;
+}
+.console article:nth-child(3n + 2) > svg {
+  color: #66c6fd;
+}
+.console article:nth-child(3n) > svg {
+  color: #ff83b2;
+}
+.console article p {
+  font-size: 0.8rem;
+  margin: 0.4rem 0;
+}
+.console article .cloud-row {
+  gap: 0.35rem;
+  margin-bottom: 0;
+}
+.console article button {
+  padding: 0.42rem 0.55rem;
+  margin: 0;
+  font-size: 0.76rem;
+}
+.project-list {
+  display: grid;
+  gap: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .console article,
+  .cloud button {
+    transition:
+      transform 0.2s,
+      border-color 0.2s;
+  }
+  .console article:hover {
+    transform: translateY(-3px);
+    border-color: #a995ff99;
+  }
+  .cloud button:enabled:hover {
+    transform: translateY(-1px);
+  }
+  .console .panel section,
+  .gate form {
+    animation: cloud-enter 0.28s ease-out;
+  }
+  @keyframes cloud-enter {
+    from {
+      transform: translateY(6px);
+    }
+  }
+}
+@media (max-width: 1060px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .console {
+    grid-template-columns: 100%;
+  }
+  .console aside {
+    padding: 12px;
+  }
+  .console aside .wordmark {
+    margin: 0 0 12px;
+  }
+  .console nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .console nav button {
+    font-size: 0.76rem;
+    padding: 0.5rem;
+  }
+}
+@media (max-width: 700px) {
+  .gate .cloud-hero ul,
+  .gate .crest {
+    display: none;
+  }
+  .gate .cloud-hero {
+    padding: 16px;
+  }
+  .gate h1,
+  .gate h2 {
+    margin-top: 0;
+  }
+  .gate .wordmark {
+    display: none;
+  }
+  .gate .cloud-card {
+    padding: 20px;
+  }
+}
+@media (max-width: 610px) {
+  .project-grid,
+  .admin-charts {
+    grid-template-columns: 100%;
+  }
+  .metrics {
+    gap: 5px;
+  }
+  .metrics > div {
+    padding: 9px 6px;
+    font-size: 0.72rem;
+  }
+  .metrics strong {
+    font-size: 1.4rem;
+  }
+  .console .cloud-card,
+  .timeline {
+    padding: 12px;
+  }
+  .timeline span {
+    font-size: 0.62rem;
+  }
+  .console nav button {
+    width: 47%;
+    gap: 0.25rem;
+  }
+  .console nav svg {
+    flex-shrink: 0;
+  }
+  .console .cloud-hero {
+    padding: 1rem;
+  }
+}
+.app-space[data-screen='account'] main {
+  background: radial-gradient(ellipse at 60% 10%, #2a1c17, transparent 60%), #090b13;
+}
+.console:has(.cloud-row input[type='search']):has(nav button:nth-child(2)[aria-pressed='true']) {
+  background:
+    radial-gradient(ellipse at 80% 5%, #49296288, transparent 50%),
+    linear-gradient(112deg, #0b0c2a 20%, #19357a 20%, #14183b 52%, #080927 52%, #1a1147);
+}
+.console:has(nav button:nth-child(2)[aria-pressed='true']) .cloud-hero {
+  background: linear-gradient(120deg, #20213ca1, #46348080);
+}

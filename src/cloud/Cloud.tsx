@@ -1,3 +1,4 @@
+import { Layers3, CheckCircle2 } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { User } from '@supabase/supabase-js';
@@ -82,7 +83,7 @@ export default function Cloud() {
         sessionStorage.setItem('br-recover', 'yes');
         const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: callback });
         if (error) throw error;
-        tell('If registered, check your email. Use this browser to open the reset link.');
+        tell('If registered, check your email. Open the reset link in this tab.');
       } else if (mode === 'Register') {
         const { error } = await db.auth.signUp({
           email,
@@ -90,7 +91,7 @@ export default function Cloud() {
           options: { emailRedirectTo: callback },
         });
         if (error) throw error;
-        tell('Check your inbox to verify your email, then sign in.');
+        tell('Open the verification link in this tab, then sign in.');
       } else {
         const { error } = await db.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -104,19 +105,27 @@ export default function Cloud() {
   return (
     <div className="cloud gate">
       <div className="cloud-hero">
-        <small>BRIEFREADY / 03</small>
+        <div className="crest">
+          <Layers3 size={36} />
+        </div>
         <h1>
-          Your projects,
-          <br />
-          <em>in one place.</em>
+          <em>{action === 'Register' ? 'Start a workspace' : 'Welcome back'}</em>
         </h1>
-        <p>
-          Pick up a brief on another device. Compare past versions. Keep the client’s original words
-          close.
-        </p>
+        <p>Turn client conversations into clear, actionable project briefs.</p>
+        <ul>
+          {['Private project library', 'Version history', 'Optional cloud sync'].map((t) => (
+            <li key={t}>
+              <CheckCircle2 size={17} />
+              {t}
+            </li>
+          ))}
+        </ul>
         <button onClick={() => navigate('/workspace')}>Continue as guest →</button>
       </div>
       <form key={action} onSubmit={submit} className="cloud-card">
+        <div className="wordmark">
+          <Layers3 /> BriefReady
+        </div>
         <h2>{action}</h2>
         {!user && (
           <label>
