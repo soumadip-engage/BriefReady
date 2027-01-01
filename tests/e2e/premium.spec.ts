@@ -1,0 +1,23 @@
+import { test, expect } from '@playwright/test';
+test('control motion and use the studio rail without losing the brief', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).first().click();
+  await click('Pause cube animation');
+  await click('Play cube animation');
+  await click('Restart cube animation');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.getByRole('button', { name: 'Pause cube animation' })).toHaveCount(0);
+  await click('Try Example');
+  await click('Compact navigation');
+  await click('Scope map');
+  await click('Zoom in');
+  await expect(page.locator('.map-tools output')).toHaveText('110%');
+  await click('Fit width');
+  await click('List view');
+  await page.keyboard.press('Escape');
+  await click('Blueprint');
+  await expect(page.getByRole('navigation', { name: 'Blueprint sections' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('heading', { name: /café website/i })).toBeVisible();
+});
