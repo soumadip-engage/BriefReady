@@ -229,24 +229,24 @@
     transparent
   );
 }
-.front {
+.pane.front {
   transform: translateZ(21cqw);
 }
-.back {
+.pane.back {
   transform: rotateY(180deg) translateZ(21cqw);
 }
-.left {
+.pane.left {
   transform: rotateY(-90deg) translateZ(21cqw);
 }
-.right {
+.pane.right {
   transform: rotateY(90deg) translateZ(21cqw);
   background-color: #76ddff2b;
 }
-.top {
+.pane.top {
   transform: rotateX(90deg) translateZ(21cqw);
   background-color: #adebff30;
 }
-.base {
+.pane.base {
   transform: rotateX(-90deg) translateZ(21cqw);
   background-color: #9f65ff45;
 }
@@ -432,13 +432,12 @@
   .sig2 {
     animation-delay: 1.7s;
   }
-  .star-field i {
+  .star-field {
     animation: scatter 3.5s alternate infinite ease-in-out;
   }
   .freeze .stage * {
     animation-play-state: paused;
   }
-  .intro h1,
   .bb section > h2,
   .app-space main h1 {
     animation: enterBrief 0.45s ease-out;
