@@ -12,7 +12,7 @@
 A privacy-first, zero-cost, browser-based web application built by **Team QuantumMinds** for the **BuildX MeetAndHack Final Round** (submission deadline: **2 January 2027, 10:00 AM IST**).
 
 - **GitHub Repository:** https://github.com/soumadip-engage/BriefReady
-- **Production** [GitHub Pages](https://soumadip-engage.github.io/BriefReady/) follows main. This feature branch can be previewed locally.
+- **Production** [GitHub Pages](https://soumadip-engage.github.io/BriefReady/) follows main. [Final submission PDF](docs/BriefReady_Final_Submission.pdf) · [Verification](TESTING_REPORT.md)
 
 ## Try the 2.0 studio
 
@@ -85,37 +85,25 @@ flowchart LR
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module map and strongly typed evidence model.
 
-## Screenshots
+[Three-minute demo](docs/DEMO.md) · [Production test evidence](TESTING_REPORT.md)
 
-| Landing Page (Light) | Landing Page (Dark) |
+## Release gallery
+
+| Start a brief | Review evidence |
 |---|---|
-| ![BriefReady landing page in light mode](docs/screenshots/01-landing-light.png) | ![BriefReady landing page in dark mode](docs/screenshots/08-landing-dark.png) |
+| ![Amber landing page](docs/screenshots/landing.jpg) | ![Review](docs/screenshots/review.jpg) |
+| ![BriefBuddy](docs/screenshots/assistant.jpg) | ![Readiness](docs/screenshots/plan.jpg) |
+| ![Checklist](docs/screenshots/checklist.jpg) | ![Client follow-up](docs/screenshots/questions.jpg) |
 
-| Continuous Evidence Verification (2 → 5 pages) | Paused Checklist Task |
-|---|---|
-| ![Evidence drift alert on review dashboard](docs/screenshots/03-evidence-drift.png) | ![Paused task inside deliverables checklist](docs/screenshots/05-checklist-paused.png) |
+## Submission build · 1 January 2027
 
-| Client Follow-up Builder | Export & Preview (Annotated Draft) |
-|---|---|
-| ![Client questions builder](docs/screenshots/06-questions.png) | ![Export preview showing live verification metrics](docs/screenshots/07-export-preview.png) |
+The premium interface uses original CSS glass panels, locally rendered typography and amber highlights against midnight blue. The landing page adds section transitions and, in supporting browsers, a scroll progress indicator and subtle movement of the prism. Reduced motion keeps the layout still. No additional animation packages or external artwork are required.
 
-| Conflict Detection & XSS Safety | Mobile Review (375px) |
-|---|---|
-| ![Same-phase booking conflict banner and escaped script tag](docs/screenshots/10-conflict-detection.png) | ![Mobile review screen with Show Source dialog](docs/screenshots/09-mobile-review-375.png) |
-
-## Release candidate · 1 January 2027
-
-- [Application commit 06f3c58](https://github.com/soumadip-engage/BriefReady/actions/runs/53029696687) passed 68 Vitest tests and 32 browser tests across Chromium, Edge, Firefox and WebKit. [Testing details](TESTING_REPORT.md)
-- Lighthouse mobile performance varied across environments. The PR runner scored 69, push runner 71 and local production preview 98. Accessibility and best practices scored 100, SEO 91 and CLS 0. The 90 performance target remains open.
-- The 15 independent fixtures yielded 46/46 expected tasks and 103/103 exact source matches. No listed forbidden tasks appeared. Results describe those examples only.
-- Production uses `connect-src 'none'`. The development server allows same-origin hot reload. An undone proposal is removed from the reply. Dismissed findings hide their questions until restored.
-- [Round 1 delivery review](CHANGES_FROM_ROUND_1.md) · [Pilot and demo guide](docs/PILOT.md). The human pilot remains pending. The original version is deployed on GitHub Pages.
-- Antigravity and ChatGPT/Codex assisted with code, tests and documentation. Runtime analysis uses local rules.
-
-| Before | After |
-|---|---|
-| ![Previous landing](docs/screenshots/before/01-landing-light.png) | ![New landing](docs/screenshots/01-landing-light.png) |
-| ![Previous review](docs/screenshots/before/02-review-dashboard.png) | ![New review](docs/screenshots/02-review-dashboard.png) |
+- [Release verification](https://github.com/soumadip-engage/BriefReady/actions/runs/53125081273) · 74 unit and integration tests passed. All 52 browser checks passed across Chromium, Edge, Firefox and WebKit.
+- All 15 live Chromium checks passed, including a batch of 15 client messages. GitHub and Wikipedia returned results. A separately loaded SmolLM2 model generated a reply, though its advice was generic.
+- Lighthouse performance reached 97 on the deployed revision, versus 75 on the PR and 84 on the branch. All three scored 100 for accessibility and best practices, 91 for SEO and zero layout shift.
+- [Round 1 delivery review](CHANGES_FROM_ROUND_1.md) · [Pilot and demo guide](docs/PILOT.md). No measured human time saving is claimed.
+- Antigravity and ChatGPT/Codex assisted with code, testing and documentation.
 
 ## Technology Stack
 
@@ -188,7 +176,7 @@ npm run test          # Vitest unit, unseen evaluation & RTL integration tests
 npm run test:e2e      # Chromium with Axe and privacy assertions
 # With Edge installed, set PW_ALL_BROWSERS=1 for all four browsers.
 # In PowerShell use $env:PW_ALL_BROWSERS="1" before npm run test:e2e
-node scripts/generate-pdf.mjs  # after Chromium screenshots
+node scripts/generate-pdf.mjs  # rebuild the dated report using the checked-in JPEG captures
 ```
 
 *(On Windows PowerShell where script execution policy blocks `npm.ps1`, use `npm.cmd`.)*
@@ -215,8 +203,8 @@ node scripts/generate-pdf.mjs  # after Chromium screenshots
 
 ## Known Limitations
 
-- Extraction rules target English website development requests; non-English requests are preserved safely for manual review.
-- Human pilot testing (4/5 independent completions & 25% shorter reply time targets) is honestly marked **Pending** until performed with real participants.
+- Extraction rules target English website development requests. Non-English requests are preserved safely for manual review.
+- Human pilot testing (4/5 independent completions & 25% shorter reply time targets) is marked **Pending** until performed with real participants.
 - Clearing app memory cannot erase text left on the OS clipboard, browser extensions, or external chat/email threads.
 
 ## License

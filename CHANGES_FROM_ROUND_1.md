@@ -1,6 +1,6 @@
 # Round 1 delivery review · 1 January 2027
 
-Source: BriefReady_Complete_Submission.pdf, 13 pages, supplied in the project workspace. Page numbers count the two continuation slides. The source is kept outside this public repository. “Done” means the behavior exists in the candidate. Evaluation, publication and human evidence are tracked separately.
+Source: BriefReady_Complete_Submission.pdf, 13 pages, supplied in the project workspace. Page numbers count the two continuation slides. The source is kept outside this public repository. “Done” means the behavior exists in the released application. Evaluation, publication and human evidence are tracked separately.
 
 | Pages | Commitment | Status | Implementation or remaining evidence |
 |---|---|---|---|
@@ -17,8 +17,8 @@ Source: BriefReady_Complete_Submission.pdf, 13 pages, supplied in the project wo
 | 6 | Text labels, plain text rendering and small screens | Done | StatusBadge, escaped React text, responsive Playwright checks from 320 to 1440 px. |
 | 7–8 | Local React, TypeScript, CSS, Vite and deterministic rules | Done | No server, database or remote model. Tailwind generates local CSS. |
 | 7–8 | Single state, precise clause positions, reset and replacement | Done | React context and state replace the proposed useReducer. A custom splitter replaces Intl.Segmenter. Only the theme preference persists. |
-| 7–8 | No request content in logs, analytics, URLs or persistent storage | Done | Production CSP blocks connections, privacy.spec.ts checks a synthetic marker and a blocked same-origin fetch. Browser extensions and user copies are outside app control. |
-| 7–9 | Static HTTPS and deployed privacy verification | Partial | GitHub Pages workflow replaces the proposed hosting options. Production preview tested locally. Live verification remains open. |
+| 7–8 | No request content in logs, analytics, URLs or persistent storage | Done | The main app blocks fetch. Approved keywords use a separate research document. privacy.spec.ts checks a synthetic marker and a blocked same-origin fetch. Browser extensions and user copies are outside app control. |
+| 7–9 | Static HTTPS and deployed privacy verification | Done | Pages serves the HTTPS build. Live Chromium checks covered a synthetic sensitive marker, storage, outgoing requests and same-origin fetch blocking. |
 | 8–10 | GitHub, CI, architecture diagrams, rule and journey tests | Done | Workflow matrix, Mermaid in ARCHITECTURE.md, Vitest, Playwright and Axe. |
 | 8–10 | Keyboard, accessibility and WCAG 2.2 AA | Partial | Automated checks cover selected routes. Manual keyboard and assistive technology review remains open. |
 | 9, 13 | Team ownership, cross-review, disclosures and official build-window evidence | Partial | Three roles in README and PDF. Git history records changes. Team review, event eligibility and private registration details require separate evidence. |
@@ -29,4 +29,4 @@ Source: BriefReady_Complete_Submission.pdf, 13 pages, supplied in the project wo
 | 10–11 | Five matched pairs, four independent completions and 25% median time saving | Not done | See docs/PILOT.md. No real participant outcomes supplied. |
 | 10 | Live presentation | Not done | Demo path prepared in docs/PILOT.md. No claim that a presentation occurred. |
 | 12 | Roadmap for paraphrases, dates, other domains, reply comparison, Markdown/PDF, languages, teams and opt-in AI safeguards | Done | Documented as future work in ROADMAP.md. Relative durations and general non-web fallback are available now. |
-| 12 | Full implementation of those future extensions | Not done | Deliberately deferred. The submission report PDF is separate from in-app export. |
+| 12 | Full implementation of those future extensions | Partial | Reply comparison, opt-in local AI, public keyword research, Markdown and print-to-PDF are available. Multilingual analysis and shared team workspaces remain future work. |

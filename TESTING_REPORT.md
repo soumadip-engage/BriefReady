@@ -1,4 +1,66 @@
-# BriefReady release verification · 1 January 2027
+# BriefReady 2.0 release verification · 1 January 2027
+
+[Live application](https://soumadip-engage.github.io/BriefReady/) · [Design PR](https://github.com/soumadip-engage/BriefReady/pull/7) · [Amber release](https://github.com/soumadip-engage/BriefReady/pull/8) · [Browser checks](https://github.com/soumadip-engage/BriefReady/actions/runs/53125081273) · [Deployment](https://github.com/soumadip-engage/BriefReady/actions/runs/53125538191)
+
+## Results
+
+74 unit and integration tests passed. All 52 browser checks passed across Chromium, Edge, Firefox and WebKit.
+
+All 15 live Chromium checks passed, including a batch of 15 client messages. GitHub and Wikipedia returned results. A separately loaded SmolLM2 model generated a reply, though its advice was generic.
+
+Lighthouse performance reached 97 on the deployed revision, versus 75 on the PR and 84 on the branch. All three scored 100 for accessibility and best practices, 91 for SEO and zero layout shift.
+
+[Deployed revision](https://github.com/soumadip-engage/BriefReady/actions/runs/53125538193), [PR audit](https://github.com/soumadip-engage/BriefReady/actions/runs/53125081273) and [branch audit](https://github.com/soumadip-engage/BriefReady/actions/runs/53125077945) are simulated lab runs on GitHub. Do not interpret them as observed visitor speed. Axe scans apply to the tested states. A manual screen reader review remains open.
+
+## Reproduction and scope
+
+Use Node 22, npm ci, npm run check and npm run test:e2e. The CI matrix runs the same 13 cases separately in Chromium, Edge, Firefox and WebKit. It covers input validation, evidence drift, paused work, exclusions and conflicts, export, clipboard fallback, clearing the session, keyboard navigation, responsive layouts, reduced motion and selected accessibility checks. Device AI and research responses in the suite are controlled fixtures.
+
+### Live walkthrough · 1 January 2027
+
+The deployed entry script was index-BxdYvboa.js and the stylesheet was index-BkzkltVU.css. They matched the build log of the deployed revision 9665554. The live Chromium run used the repository tests with the Pages path, network proxy settings and longer network waits. The two additional checks were an amber scroll and reduced-motion check and the message batch below. These are separate from the four-browser CI totals.
+
+| # | Fictional input | Check | Tasks |
+|---|---|---|---|
+|1|Build a 3-page website with a gallery.|Page count and gallery|2|
+|2|No blog, gallery or login.|Three exclusions|0|
+|3|Build a website without login, payments and blog.|Three exclusions|0|
+|4|No blog but add a gallery.|One exclusion and a gallery|1|
+|5|We don't need login or payments.|Two exclusions|0|
+|6|Build a website in 10 days.|Relative deadline and start date question|0|
+|7|Complete my website within 2 weeks.|Relative deadline and start date question|0|
+|8|Deliver my website in one month.|Relative deadline and start date question|0|
+|9|Maybe add booking later.|Future possibility|0|
+|10|I will provide all photos and content.|Client responsibility|0|
+|11|Build a website with online booking.|Booking interpretations|1|
+|12|I need a beautiful website ASAP.|Ambiguous urgency|0|
+|13|Build an Android attendance app.|Manual review, features, users, budget, acceptance and timing|0|
+|14|My email is demo@example.com.|Sensitive information warning before analysis|0|
+|15|Add a blog. Actually, no blog is required.|Contradiction|0|
+
+The real local guide identified missing budget, launch timing and approval details for the café. The brief outline moved focus to section eight. Separate consent-based searches returned GitHub repositories for “medicine reminder” and English Wikipedia articles for “project management”. The blueprint printed to a two-page browser PDF. These checks do not certify search quality or coverage.
+
+The live site loaded the separately downloaded SmolLM2 360M Instruct Q4_K_M model with the SHA-256 recorded in README. For an attendance MVP it generated a device AI reply about dates and scheduling. The advice was generic and requires review. Built-in browser AI reported downloadable and was simulated separately in adapter tests. No built-in browser model download was tested.
+
+The main page's content policy blocked a direct fetch. The marker test checked console, outgoing requests, storage, cookies and URL for a fictional email. This is a bounded regression check. Search providers can retain submitted keywords and network metadata. A browser download, copied text or saved document can outlive the active session.
+
+
+## Corrections during the redesign
+
+- The compact menu label and reduced-motion controls failed initial checks. The visible label now matches the accessible name. Motion controls respond to the current media query.
+- A style shared with the hero covered blueprint controls. Restricting it to the prism restored the download and tour.
+- The first amber run passed 11 of 13 local checks. Replay missed the first step while the section moved, and End tour detached during a rebuild. Animation now targets the explanatory text. With a stable production build the complete local rerun passed 13 of 13.
+- Earlier overlapping local jobs had two integration timeouts. The isolated rerun and final hosted checks passed.
+
+- Firefox reported pointer interception on the moving cube. The artwork now moves independently of its controls and scales to fit short displays. The targeted Firefox test passed after this change.
+
+## Evidence limits
+
+Manual team signoff, the five-person paired pilot and presentation remain separate. No savings percentage or universal accuracy is inferred from the fixture set. The original results below describe historical builds.
+
+---
+
+## Historical BriefReady release verification · 1 January 2027
 
 ## Final application verification · 06f3c58
 
@@ -28,6 +90,8 @@ Candidate `14fb5d8` combines the merged fixes with `4ac7d35`. [CI evidence](http
 3. A same-origin fetch succeeded in the production preview. A new test now verifies rejection and checks a synthetic marker in network, console, storage, cookies and URL. The browser test passed.
 4. Initial local runs hit blocked Chromium downloads, GTK dependency checks and Firefox timeouts. The local suite used Chromium 158 via CHROMIUM_PATH and headless WPE WebKit. Firefox passed after waiting for the rendered page before measuring overflow. WebKit showed a stale hero panel. The final implementation replaces outgoing panels immediately and retains the original five-second hero assertion. A separate WebKit run reported contrast as low as 3.93 during a fade. The hero now moves without reducing opacity.
 5. The [main deployment](https://github.com/soumadip-engage/BriefReady/actions/runs/53027305951) failed at Configure Pages with a site lookup error. Enable GitHub Actions in repository Pages settings before deployment. Verify the public URL and privacy behavior independently.
+
+- Firefox reported pointer interception on the moving cube. The artwork now moves independently of its controls and scales to fit short displays. The targeted Firefox test passed after this change.
 
 ## Evidence limits
 
