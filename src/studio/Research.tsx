@@ -5,6 +5,7 @@ export type Search = { query: string; provider: string; sources: Source[]; date:
 
 function search(query: string, provider: string, signal: AbortSignal): Promise<Source[]> {
   return new Promise((resolve, reject) => {
+    const channel = new MessageChannel();
     const frame = document.createElement('iframe');
     frame.hidden = true;
     frame.title = 'Approved search';
@@ -17,13 +18,13 @@ function search(query: string, provider: string, signal: AbortSignal): Promise<S
     function finish(sources?: Source[]) {
       signal.removeEventListener('abort', cancel);
       clearTimeout(timer);
-      window.removeEventListener('message', receive);
+      channel.port1.close();
+      channel.port2.close();
       frame.remove();
       if (sources) resolve(sources);
       else reject(new Error('Unavailable'));
     }
     function receive(e: MessageEvent) {
-      if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
       const list = e.data?.sources;
       if (!Array.isArray(list)) return finish();
       finish(
@@ -43,8 +44,9 @@ function search(query: string, provider: string, signal: AbortSignal): Promise<S
           })),
       );
     }
-    window.addEventListener('message', receive);
-    frame.onload = () => frame.contentWindow?.postMessage({ query, provider }, location.origin);
+    channel.port1.onmessage = receive;
+    frame.onload = () =>
+      frame.contentWindow?.postMessage({ query, provider }, location.origin, [channel.port2]);
     document.body.appendChild(frame);
   });
 }
