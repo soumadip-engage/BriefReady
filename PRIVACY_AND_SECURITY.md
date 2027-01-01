@@ -41,3 +41,5 @@ Device AI processes project context and recent chat locally. The GGUF path uses 
 3. **Inline styles (`style-src 'self' 'unsafe-inline'`):** Kept in the meta CSP because React applies dynamic CSS custom property style objects and Motion applies transform styles at runtime. `script-src` remains strictly `'self'`.
 4. **Deterministic accuracy limits:** Rule-based analysis can miss nuanced phrasing, sarcasm, or non-English requests. Users should always inspect the original source text and review findings before quoting or signing agreements.
 5. **No formal penetration test:** Automated unit, integration, XSS payload, and Playwright network/storage checks have been performed; independent third-party security auditing is outside the hackathon scope.
+
+During sign-in and recovery, temporary PKCE verifier data can be shared through localStorage. The app ignores entries older than one hour on read. Restricted storage falls back to the original tab. Account sessions stay in sessionStorage.

@@ -95,13 +95,14 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module map and strongly 
 | ![BriefBuddy](docs/screenshots/assistant.jpg) | ![Readiness](docs/screenshots/plan.jpg) |
 | ![Checklist](docs/screenshots/checklist.jpg) | ![Client follow-up](docs/screenshots/questions.jpg) |
 
-## Submission build · 1 January 2027
+## Submission build · 2 January 2027
 
 The premium interface uses original CSS glass panels, locally rendered typography and amber highlights against midnight blue. The landing page adds section transitions and, in supporting browsers, a scroll progress indicator and subtle movement of the prism. Reduced motion keeps the layout still. No additional animation packages or external artwork are required.
 
-- [Release verification](https://github.com/soumadip-engage/BriefReady/actions/runs/53125081273) · 74 unit and integration tests passed. All 52 browser checks passed across Chromium, Edge, Firefox and WebKit.
-- All 15 live Chromium checks passed, including a batch of 15 client messages. GitHub and Wikipedia returned results. A separately loaded SmolLM2 model generated a reply, though its advice was generic.
-- Lighthouse performance reached 97 on the deployed revision, versus 75 on the PR and 84 on the branch. All three scored 100 for accessibility and best practices, 91 for SEO and zero layout shift.
+- [Final submission PDF](docs/BriefReady_Final_Submission.pdf) · [Test report](TESTING_REPORT.md)
+- [Dashboard release checks](https://github.com/soumadip-engage/BriefReady/actions/runs/53160295213) · 74 unit and integration tests and 60 browser tests passed after retrying an Edge installation failure.
+- Judges can select **Try Example** without registering. Open Review, check the quoted evidence, edit a requirement and export the brief. Saving to an account is optional.
+- GitHub and email sign-in are enabled. Google depends on separate provider configuration. See [account setup](docs/CLOUD.md).
 - [Round 1 delivery review](CHANGES_FROM_ROUND_1.md) · [Pilot and demo guide](docs/PILOT.md). No measured human time saving is claimed.
 - Antigravity and ChatGPT/Codex assisted with code, testing and documentation.
 

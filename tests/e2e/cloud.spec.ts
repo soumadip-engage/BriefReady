@@ -62,3 +62,42 @@ test('account navigation and admin metrics fit narrow screens', async ({ page })
     );
   }
 });
+
+test('password reset can finish in a second tab without sharing the session', async ({
+  page,
+  context,
+}) => {
+  const user = { id: 'qa', email: 'test@example.invalid', user_metadata: {} };
+  await context.route('https://*.supabase.co/**', (route) => {
+    const url = route.request().url();
+    const json = url.includes('/token')
+      ? {
+          access_token: 'mock-access',
+          refresh_token: 'mock-refresh',
+          expires_in: 3600,
+          token_type: 'bearer',
+          user,
+        }
+      : url.includes('/user')
+        ? user
+        : url.includes('br_projects')
+          ? []
+          : {};
+    return route.fulfill({ json, headers: { 'access-control-allow-origin': '*' } });
+  });
+  await page.goto('/#/account');
+  await page.getByText('Forgot password?').click();
+  await page.getByLabel('Email', { exact: true }).fill(user.email);
+  await page.getByText('Send reset email').click();
+  await expect(page.getByText(/If registered/)).toBeVisible();
+  const tab = await context.newPage();
+  await tab.goto('/?code=mock-code');
+  await expect(tab.getByRole('heading', { name: 'Choose password' })).toBeVisible({
+    timeout: 5000,
+  });
+  expect(await tab.evaluate(() => localStorage.getItem('br-auth'))).toBeNull();
+  expect(await page.evaluate(() => sessionStorage.getItem('br-auth'))).toBeNull();
+  await tab.getByLabel('Password', { exact: true }).fill('TestFixture42!');
+  await tab.getByRole('button', { name: 'Choose password' }).click();
+  await expect(tab.getByText('Active projects', { exact: false })).toBeVisible();
+});
