@@ -146,30 +146,30 @@
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 82%, #8b72ff55, transparent 22%),
-    radial-gradient(ellipse, #5848cf88, transparent 65%);
+    radial-gradient(ellipse at 50% 82%, #ffc47955, transparent 22%),
+    radial-gradient(ellipse, #a36a3888, transparent 65%);
 }
 .star-field i {
   position: absolute;
   width: 2px;
   height: 2px;
-  box-shadow: 0 0 7px #a9adff;
-  background: #e4e5ff;
+  box-shadow: 0 0 7px #ffe0b3;
+  background: #fff1d0;
   border-radius: 50%;
 }
 .star-field i:nth-child(6n) {
   width: 4px;
   height: 4px;
-  box-shadow: 0 0 12px #7beaff;
+  box-shadow: 0 0 12px #ffc975;
 }
 .orbit {
   position: absolute;
   width: 92%;
   height: 36%;
   transform: rotate(-26deg);
-  border: 1px solid #9ca3ff60;
+  border: 1px solid #f1c38160;
   border-radius: 50%;
-  box-shadow: inset 0 0 15px #807fff12;
+  box-shadow: inset 0 0 15px #ffc38012;
 }
 .orbit.second {
   width: 97%;
@@ -184,8 +184,8 @@
   left: 9%;
   width: 6px;
   height: 6px;
-  background: #b4f8ff;
-  box-shadow: 0 0 14px 3px #706cff;
+  background: #fff3d7;
+  box-shadow: 0 0 14px 3px #e59d5d;
   border-radius: 50%;
 }
 .scene {
@@ -205,28 +205,28 @@
   transform: rotateX(-21deg) rotateY(-32deg);
 }
 .pane {
-  border: 1.7px solid #ddedffce;
+  border: 1.7px solid #fff3cece;
   border-radius: 7%;
-  background: linear-gradient(130deg, #b9e5ff47, transparent 27%, #5348f326 68%, #8b67ff5c);
+  background: linear-gradient(130deg, #ffdea447, transparent 27%, #e6833026 68%, #ffb8565c);
   box-shadow:
-    0 0 12px #8876ff88,
+    0 0 12px #ffac5188,
     inset 0 0 3px 2px #ffffffa8,
-    inset 0 0 24px #639bffbd,
-    inset -10px -16px 38px #513be671;
+    inset 0 0 24px #ffb356bd,
+    inset -10px -16px 38px #c47e3971;
 }
 .pane:after {
   content: '';
   position: absolute;
   inset: 4%;
   border-radius: 6%;
-  border: 1px solid #c4ddff59;
+  border: 1px solid #ffce8d59;
   background: linear-gradient(
     125deg,
     transparent 5%,
-    #ccfaff24 6%,
+    #fff3cd24 6%,
     transparent 32%,
     transparent 68%,
-    #d6ceff24 69%,
+    #ffd8af24 69%,
     transparent
   );
 }
@@ -241,24 +241,24 @@
 }
 .pane.right {
   transform: rotateY(90deg) translateZ(21cqw);
-  background-color: #76ddff2b;
+  background-color: #eca35d2b;
 }
 .pane.top {
   transform: rotateX(90deg) translateZ(21cqw);
-  background-color: #adebff30;
+  background-color: #fff2c030;
 }
 .pane.base {
   transform: rotateX(-90deg) translateZ(21cqw);
-  background-color: #9f65ff45;
+  background-color: #ff9a3d45;
 }
 .sheet {
   position: absolute;
   inset: 11% 20%;
-  background: linear-gradient(150deg, #f1fbff, #bfbeff 90%);
-  box-shadow: 0 2px 35px #96caffaf;
+  background: linear-gradient(150deg, #fff8da, #ffc473 90%);
+  box-shadow: 0 2px 35px #ffe195af;
   border-radius: 9%;
   padding: 8%;
-  color: #4130b9;
+  color: #792d09;
   border: 1px solid white;
 }
 .sheet:nth-child(1) {
@@ -272,7 +272,7 @@
   width: 100%;
   height: 4%;
   border-radius: 10px;
-  background: #6556cc;
+  background: #a75416;
   margin-top: 11%;
 }
 .sheet b:nth-child(3n) {
@@ -875,10 +875,6 @@ body .bb-tour {
 }
 .intro em {
   font-style: italic;
-}
-.horizon .scene,
-.horizon .star-field {
-  filter: sepia(1) saturate(2.7) hue-rotate(345deg);
 }
 .release,
 .prism-controls,
