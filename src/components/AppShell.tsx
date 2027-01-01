@@ -210,7 +210,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   onClick={() => collapse(!compact)}
                 >
                   <PanelLeft size={16} />
-                  <span>Collapse</span>
+                  <span>Compact navigation</span>
                 </button>
               </>
             )}
