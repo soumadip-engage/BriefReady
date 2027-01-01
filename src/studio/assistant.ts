@@ -130,6 +130,7 @@ export function localFileAnswer(
   signal: AbortSignal,
 ): Promise<string> {
   return new Promise((resolve, reject) => {
+    const channel = new MessageChannel();
     const frame = document.createElement('iframe');
     frame.title = 'Private local model';
     frame.hidden = true;
@@ -141,19 +142,21 @@ export function localFileAnswer(
     function finish(text?: string) {
       clearTimeout(timer);
       signal.removeEventListener('abort', cancel);
-      window.removeEventListener('message', receive);
+      channel.port1.close();
+      channel.port2.close();
       frame.remove();
       if (text?.trim()) resolve(text);
       else reject(Error('Unable to generate'));
     }
     function receive(event: MessageEvent) {
-      if (event.source !== frame.contentWindow || event.origin !== location.origin) return;
       finish(typeof event.data?.text === 'string' ? event.data.text : undefined);
     }
     signal.addEventListener('abort', cancel, { once: true });
-    window.addEventListener('message', receive);
+    channel.port1.onmessage = receive;
     frame.onload = () =>
-      frame.contentWindow?.postMessage({ file, question, context }, location.origin);
+      frame.contentWindow?.postMessage({ file, question, context }, location.origin, [
+        channel.port2,
+      ]);
     document.body.appendChild(frame);
   });
 }
