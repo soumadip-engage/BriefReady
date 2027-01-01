@@ -24,6 +24,21 @@ export function LandingPage() {
   const navigate = useNavigate();
   const prefersReducedMotion = useReducedMotion();
 
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('arriving', entry.isIntersecting);
+        }
+      },
+      { rootMargin: '0px 0px -6% 0px' },
+    );
+    document
+      .querySelectorAll('.landing-shell main section:not(.horizon)')
+      .forEach((el) => watcher.observe(el));
+    return () => watcher.disconnect();
+  }, []);
   // Smooth scrolling via Lenis ONLY on the landing page (respects reduced-motion)
   useEffect(() => {
     if (prefersReducedMotion || typeof window === 'undefined') return;
