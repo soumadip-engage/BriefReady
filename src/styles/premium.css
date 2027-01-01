@@ -957,3 +957,12 @@ body .bb-launch:before,
     }
   }
 }
+@media (min-width: 901px) and (max-height: 840px) {
+  .horizon-inner {
+    padding-block: 30px;
+  }
+  .horizon .prism {
+    width: min(100%, max(420px, (100svh - 190px) * 1.08));
+    justify-self: center;
+  }
+}
