@@ -47,7 +47,7 @@ export function PrivacyPage() {
             'Client request text, findings, edits, and questions live strictly in React memory — never in localStorage, sessionStorage, cookies, IndexedDB, or URLs. (Only your light/dark theme toggle is saved in localStorage.)',
             'All pasted content is rendered strictly as inert plain text (never dangerouslySetInnerHTML). Script tags, HTML markup, and URLs are never executed or auto-opened.',
             'Input length is bounded to 10,000 characters without silent truncation.',
-            'Self-hosted variable fonts (Inter and Manrope) keep third-party requests at zero under a strict Content Security Policy.',
+            'Optional public research sends only the keywords you approve to GitHub or Wikipedia. They may log searches and connection details. Device AI runs locally and may require a browser model download. Downloads and printed files remain outside Clear Session.',
             'Re-analyzing a new request increments the source revision and replaces prior analysis state completely so no stale data leaks across clients.',
           ].map((item, idx) => (
             <li key={idx} className="flex items-start gap-2.5">
