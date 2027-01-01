@@ -8,6 +8,15 @@ function Button() {
   const [mode, show] = useState<Tab | null>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {
+    function jump(event: Event) {
+      const next = (event as CustomEvent<Tab>).detail;
+      show(next);
+      setOpen(true);
+    }
+    window.addEventListener('briefready-tab', jump);
+    return () => window.removeEventListener('briefready-tab', jump);
+  }, []);
+  useEffect(() => {
     function discover() {
       show('Discovery');
       setOpen(true);
