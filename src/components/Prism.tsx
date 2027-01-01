@@ -11,12 +11,10 @@ import {
   Sparkles,
   MessageSquareText,
 } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
 
 export function Prism({ example }: { example: () => void }) {
   const navigate = useNavigate();
-  const reduced = useReducedMotion();
   const [paused, pause] = useState(false);
   const [cycle, replay] = useState(0);
   return (
@@ -125,25 +123,21 @@ export function Prism({ example }: { example: () => void }) {
           </div>
           <div className="prism-controls">
             <span>DEMO</span> Message → Evidence → Brief
-            {!reduced && (
-              <>
-                <button
-                  aria-label={paused ? 'Play cube animation' : 'Pause cube animation'}
-                  onClick={() => pause(!paused)}
-                >
-                  {paused ? <Play size={14} /> : <Pause size={14} />}
-                </button>
-                <button
-                  aria-label="Restart cube animation"
-                  onClick={() => {
-                    pause(false);
-                    replay(cycle + 1);
-                  }}
-                >
-                  <RotateCcw size={14} />
-                </button>
-              </>
-            )}
+            <button
+              aria-label={paused ? 'Play cube animation' : 'Pause cube animation'}
+              onClick={() => pause(!paused)}
+            >
+              {paused ? <Play size={14} /> : <Pause size={14} />}
+            </button>
+            <button
+              aria-label="Restart cube animation"
+              onClick={() => {
+                pause(false);
+                replay(cycle + 1);
+              }}
+            >
+              <RotateCcw size={14} />
+            </button>
           </div>
         </div>
       </div>
