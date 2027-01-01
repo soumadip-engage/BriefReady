@@ -85,7 +85,7 @@ const PROJECT_TYPE_PATTERNS: ReadonlyArray<{ label: string; isWeb: boolean; patt
   {
     label: 'Mobile application',
     isWeb: false,
-    pattern: /\b(?:mobile\s+app(?:lication)?|ios\s+app|android\s+app)\b/i,
+    pattern: /\b(?:mobile|ios|android)(?:[ \t]+(?!website\b|site\b|and\b|or\b|web\b)[a-z-]+){0,3}[ \t]+app(?:lication)?\b/i,
   },
   {
     label: 'Desktop application',
