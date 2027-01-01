@@ -13,7 +13,7 @@ Saving includes the analyzed request, source passages, edits, checklist and ques
 
 The migration in supabase/migrations is already applied to the configured free project. For another deployment apply it once and change the endpoint, publishable key and CSP. Never ship privileged keys.
 
-Set the Supabase Auth Site URL and allowed redirect URL to https://soumadip-engage.github.io/BriefReady/ including the trailing slash. Keep email verification enabled. Open email links in the original tab for PKCE. For a new tab, configure email templates to use {{ .SiteURL }}?token_hash={{ .TokenHash }}&type=recovery for reset and type=email for confirmation. Test delivery with an authorized mailbox.
+Set the Supabase Auth Site URL and allowed redirect URL to https://soumadip-engage.github.io/BriefReady/ including the trailing slash. Keep email verification enabled. Open email links in the same browser profile for PKCE. For a new tab, configure email templates to use {{ .SiteURL }}?token_hash={{ .TokenHash }}&type=recovery for reset and type=email for confirmation. Test delivery with an authorized mailbox.
 
 For Google and GitHub, configure each provider with callback https://wxaqcegcoudonyszngjz.supabase.co/auth/v1/callback and enter its client ID and secret only in Supabase Auth. Buttons remain unavailable while disabled.
 
@@ -28,4 +28,6 @@ on conflict(user_id) do update set admin=true,suspended=false;
 
 ## Validation
 
-Run npm run check and npm run test:e2e. The mobile auth test mocks provider availability. Separate checks against Supabase used temporary accounts for password login, administrator restrictions, isolation, stale writes, history, suspension and reactivation. Chromium exercised save, reopen, update, duplicate, archive, unarchive, profile editing, JSON download and sign-out. Provider consent and mailbox delivery need separate verification. The original submission PDF documents version 2.
+Run npm run check and npm run test:e2e. The mobile auth test mocks provider availability. Separate checks against Supabase used temporary accounts for password login, administrator restrictions, isolation, stale writes, history, suspension and reactivation. Chromium exercised save, reopen, update, duplicate, archive, unarchive, profile editing, JSON download and sign-out. Provider consent and mailbox delivery need separate verification. The submission PDF documents version 3.
+
+During sign-in and recovery, temporary PKCE verifier data can be shared through localStorage. The app ignores entries older than one hour on read. Restricted storage falls back to the original tab. Account sessions stay in sessionStorage.

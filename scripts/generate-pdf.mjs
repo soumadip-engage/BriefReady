@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { chromium } from '@playwright/test';
 const site = 'https://soumadip-engage.github.io/BriefReady/';
 const repo = 'https://github.com/soumadip-engage/BriefReady';
-const checks = repo + '/actions/runs/53125538193';
+const checks = repo + '/actions/runs/53160295213';
 const shot = (name, caption) =>
   '<figure><img src="data:image/jpeg;base64,' +
   fs.readFileSync('docs/screenshots/' + name + '.jpg').toString('base64') +
@@ -13,7 +13,7 @@ const pair = (a, b) => '<div class="pair">' + a + b + '</div>';
 const report = [
   [
     'Final submission',
-    'BriefReady 2.0',
+    'BriefReady 3.0',
     `
 <p class="lead">A freelancer can turn a client message into a brief, check what the client actually agreed to and send back the questions that still matter.</p>
 ${shot('landing', 'The interactive demo uses the same analysis rules as the workspace.')}
@@ -21,7 +21,7 @@ ${shot('landing', 'The interactive demo uses the same analysis rules as the work
 <p><b>Soumadip Das</b> · Team lead, architecture, analysis and integration<br>
 <b>Shubham Mukharjee</b> · Interface design and frontend development<br>
 <b>Tridip Debroy</b> · Research, quality assurance and repository management</p>
-<p><a href="${site}">Open the live application</a> &nbsp; &nbsp; <a href="${repo}">Browse the source</a></p>`,
+<p><a href="${site}">Open the app · Try Example</a> &nbsp; &nbsp; <a href="${repo}">Browse the source</a></p>`,
   ],
   [
     'The problem',
@@ -63,16 +63,15 @@ ${pair(shot('assistant', 'Chat and optional device AI.'), shot('plan', 'Readines
     'Engineering and verification',
     'How we checked the release',
     `
-<p class="lead">React and TypeScript run in the browser. Vite builds static files for GitHub Pages. No account or paid API is needed.</p>
+<p class="lead">Choose Try Example on the homepage. Review a highlighted source, edit a requirement and export the brief. No sign-in is required.</p>
+<h2>Personal workspace</h2>
+<p>My projects adds optional Supabase accounts. Save a brief, track checklist changes and restore up to ten earlier versions as drafts. Administrators can suspend storage. Users can download or delete their account data.</p>
 <h2>Privacy boundaries</h2>
-<p>Client text remains in the active session. Local warnings flag likely secrets and contact details before analysis. Public research runs in a separate document and sends approved keywords to the selected provider. Downloads and provider logs are outside Clear Session.</p>
+<p>React and TypeScript analyze requests locally. Saving uploads the request and review to Supabase. Clear Session leaves cloud copies intact. Research sends approved keywords to a public provider.</p>
 <h2>Release evidence</h2>
-<p><b>74 unit and integration tests passed. All 52 browser checks passed across Chromium, Edge, Firefox and WebKit.</b></p>
-<p>All 15 live Chromium checks passed, including a batch of 15 client messages. GitHub and Wikipedia returned results. A separately loaded SmolLM2 model generated a reply, though its advice was generic.</p>
-<p>Lighthouse performance reached 97 on the deployed revision, versus 75 on the PR and 84 on the branch. All three scored 100 for accessibility and best practices, 91 for SEO and zero layout shift.</p>
-<p>Replay initially failed during a scroll transition. Moving the animation to the accompanying text kept the interactive controls stable on retest.</p>
-<h2>What remains unverified</h2>
-<p>English website requests are the strongest fit. Other projects require manual review. Automated accessibility scans cover selected flows. The five-person pilot has no recorded outcomes, so the team makes no claim about time saved.</p>
+<p>74 unit and integration tests passed. The dashboard release passed 60 browser checks across Chromium, Edge, Firefox and WebKit. A live Chromium run covered all 15 sample messages.</p>
+<h2>Limitations</h2>
+<p>English website briefs work best. Other projects need manual review. Google sign-in and live password reset delivery remain unverified. No measured time savings are claimed.</p>
 <aside>Antigravity and ChatGPT/Codex assisted with development, verification and documentation. The team is responsible for reviewing the outputs.</aside>
 <p><a href="${checks}">Build checks</a> &nbsp; <a href="${repo}/blob/main/TESTING_REPORT.md">Test report</a> &nbsp; <a href="${repo}/blob/main/CHANGES_FROM_ROUND_1.md">Round 1 comparison</a></p>`,
   ],
@@ -80,7 +79,7 @@ ${pair(shot('assistant', 'Chat and optional device AI.'), shot('plan', 'Readines
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 try {
   const page = await browser.newPage();
-  await page.setContent(`<html lang="en"><head><title>BriefReady 2.0 | Team QuantumMinds</title><style>
+  await page.setContent(`<html lang="en"><head><title>BriefReady 3.0 | Team QuantumMinds</title><style>
  @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#14233b;font:11.2pt/1.48 Arial,sans-serif}
  section{background:#fffaf1;width:210mm;height:297mm;padding:16mm 17mm;position:relative;break-after:page;border-top:5px solid #e5a061}
  section:first-child{background:#071329;color:#ffe6c5}section:last-child{break-after:auto}

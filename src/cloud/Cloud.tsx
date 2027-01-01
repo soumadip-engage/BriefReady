@@ -36,6 +36,7 @@ export default function Cloud() {
       const { data } = await db.auth.getSession();
       if (active) {
         set(data.session?.user ?? null);
+        if (sessionStorage.getItem('br-recover') === 'yes' && data.session) change(true);
         load(true);
         tell(msg);
         if (location.hash === '#/account') navigate('/account', { replace: true });
@@ -80,10 +81,9 @@ export default function Cloud() {
       sessionStorage.removeItem('br-recover');
       change(false);
       if (mode === 'Recover') {
-        sessionStorage.setItem('br-recover', 'yes');
         const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: callback });
         if (error) throw error;
-        tell('If registered, check your email. Open the reset link in this tab.');
+        tell('If registered, check your email. Open the reset link in this browser.');
       } else if (mode === 'Register') {
         const { error } = await db.auth.signUp({
           email,
@@ -91,7 +91,7 @@ export default function Cloud() {
           options: { emailRedirectTo: callback },
         });
         if (error) throw error;
-        tell('Open the verification link in this tab, then sign in.');
+        tell('Open the verification link in this browser, then sign in.');
       } else {
         const { error } = await db.auth.signInWithPassword({ email, password });
         if (error) throw error;
