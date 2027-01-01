@@ -14,12 +14,15 @@ import { buildExportPayload } from '../../src/engine/exporter';
 
 describe('Fix 1 — List negation, without-lists, but-clauses, and contractions', () => {
   it('FIX1-01: "We do not need a blog, gallery or login" excludes all three from checklist', () => {
-    const input = 'Build a 3-page website with a contact form. We do not need a blog, gallery or login.';
+    const input =
+      'Build a 3-page website with a contact form. We do not need a blog, gallery or login.';
     const res = analyzeRequest(input, 1);
     expect(res.ok).toBe(true);
     if (!res.ok) return;
 
-    const checklist = res.result.findings.filter((f) => isEligibleChecklistTask(f, res.result.originalText));
+    const checklist = res.result.findings.filter((f) =>
+      isEligibleChecklistTask(f, res.result.originalText),
+    );
     const checklistKeys = checklist.map((f) => f.featureKey ?? f.category);
     expect(checklistKeys).toContain('contact_form');
     expect(checklistKeys).not.toContain('blog');
@@ -27,7 +30,9 @@ describe('Fix 1 — List negation, without-lists, but-clauses, and contractions'
     expect(checklistKeys).not.toContain('user_accounts');
 
     for (const key of ['blog', 'gallery', 'user_accounts']) {
-      const excluded = res.result.findings.find((f) => f.featureKey === key && f.inclusion === 'excluded');
+      const excluded = res.result.findings.find(
+        (f) => f.featureKey === key && f.inclusion === 'excluded',
+      );
       expect(excluded, `Expected "${key}" to be excluded`).toBeDefined();
       expect(verifyFindingEvidence(input, excluded!)).toBe('verified');
     }
@@ -82,7 +87,9 @@ describe('Fix 1 — List negation, without-lists, but-clauses, and contractions'
     expect(res.ok).toBe(true);
     if (!res.ok) return;
 
-    expect(res.result.findings.some((f) => f.featureKey === 'blog' && f.inclusion === 'excluded')).toBe(true);
+    expect(
+      res.result.findings.some((f) => f.featureKey === 'blog' && f.inclusion === 'excluded'),
+    ).toBe(true);
     expect(
       res.result.findings.some(
         (f) => f.featureKey === 'gallery' && isEligibleChecklistTask(f, res.result.originalText),
@@ -119,7 +126,8 @@ describe('Fix 1 — List negation, without-lists, but-clauses, and contractions'
     }
     expect(
       res.result.findings.some(
-        (f) => f.featureKey === 'contact_form' && isEligibleChecklistTask(f, res.result.originalText),
+        (f) =>
+          f.featureKey === 'contact_form' && isEligibleChecklistTask(f, res.result.originalText),
       ),
     ).toBe(true);
   });
@@ -139,9 +147,7 @@ describe('Fix 2 — Duration expressions as deadlines (never invent calendar dat
     expect(timeline?.originalQuote).toContain('in 10 days');
     // Must not invent a calendar year/date like 2027-01-10
     expect(timeline?.currentValue).not.toMatch(/\b202\d-\d{2}-\d{2}\b/);
-    expect(
-      res.result.questions.some((q) => /start date/i.test(q.text)),
-    ).toBe(true);
+    expect(res.result.questions.some((q) => /start date/i.test(q.text))).toBe(true);
   });
 
   it('FIX2-02: "within 2 weeks" is detected without inventing a date and asks for start date', () => {
@@ -174,14 +180,19 @@ describe('Fix 2 — Duration expressions as deadlines (never invent calendar dat
 });
 
 describe('Fix 3 — Non-website requests get general missing decisions, questions & scope notice', () => {
-  it('FIX3-01: "Build an Android app for attendance" produces general missing decisions & notice', () => {
-    const input = 'Build an Android app for attendance.';
+  it.each([
+    'Build an Android app for attendance.',
+    'Build an Android attendance app.',
+    'Build an iOS fitness tracking application.',
+  ])('FIX3-01: %s produces general missing decisions and notice', (input) => {
     const res = analyzeRequest(input, 1);
     expect(res.ok).toBe(true);
     if (!res.ok) return;
 
     expect(res.result.isWebProject).toBe(false);
-    expect(res.result.warnings.some((w) => /website/i.test(w) && /manual review/i.test(w))).toBe(true);
+    expect(res.result.warnings.some((w) => /website/i.test(w) && /manual review/i.test(w))).toBe(
+      true,
+    );
 
     const missingTitles = res.result.findings
       .filter((f) => f.status === 'missing')
@@ -214,8 +225,12 @@ describe('Fix 3 — Non-website requests get general missing decisions, question
     if (!res.ok) return;
 
     expect(res.result.isWebProject).toBe(false);
-    expect(res.result.warnings.some((w) => /website/i.test(w) && /manual review/i.test(w))).toBe(true);
-    expect(res.result.findings.filter((f) => f.status === 'missing').length).toBeGreaterThanOrEqual(4);
+    expect(res.result.warnings.some((w) => /website/i.test(w) && /manual review/i.test(w))).toBe(
+      true,
+    );
+    expect(res.result.findings.filter((f) => f.status === 'missing').length).toBeGreaterThanOrEqual(
+      4,
+    );
     expect(res.result.questions.length).toBeGreaterThanOrEqual(4);
   });
 });
