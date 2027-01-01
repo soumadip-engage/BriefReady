@@ -1,3 +1,15 @@
+import {
+  Lightbulb,
+  Network,
+  Globe,
+  ChartPie,
+  GitCompare,
+  BookOpen,
+  Compass,
+  PanelLeft,
+} from 'lucide-react';
+import type { Tab } from '../studio/assistant';
+import '../styles/premium.css';
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -19,6 +31,36 @@ import { useTheme } from '../hooks/useTheme';
 import { useReviewSession } from '../hooks/useReviewSession';
 import { APP_INFO } from '../utils/constants';
 
+const shortcuts = [
+  ['Discovery', 'Idea discovery', Lightbulb],
+  ['Plan', 'Readiness & risks', ChartPie],
+  ['Research', 'Public research', Globe],
+  ['Map', 'Scope map', Network],
+  ['Replies', 'Compare replies', GitCompare],
+  ['Blueprint', 'Blueprint', BookOpen],
+  ['Tour', 'Guided tour', Compass],
+] as const;
+function StudioLinks({ close }: { close?: () => void }) {
+  return (
+    <div className="shortcuts">
+      <small>Studio</small>
+      {shortcuts.map(([tab, label, Icon]) => (
+        <button
+          key={tab}
+          aria-label={label}
+          title={label}
+          onClick={() => {
+            close?.();
+            window.dispatchEvent(new CustomEvent<Tab>('briefready-tab', { detail: tab }));
+          }}
+        >
+          <Icon size={16} />
+          <span>{label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 const PRIMARY_NAV = [
   { to: '/workspace', label: 'Workspace', icon: PenLine },
   { to: '/review', label: 'Review', icon: SearchCheck },
@@ -40,6 +82,7 @@ function jumpWithinPage(event: MouseEvent<HTMLAnchorElement>) {
 export function AppShell({ children }: { children: ReactNode }) {
   const { theme, toggleTheme } = useTheme();
   const { analysis, stats, clearSession, toastMessage, dismissToast } = useReviewSession();
+  const [compact, collapse] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
   const location = useLocation();
@@ -61,7 +104,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-page)' }}>
+    <div
+      data-screen={location.pathname.slice(1)}
+      data-compact={compact}
+      className={`min-h-screen flex flex-col ${isLanding ? 'landing-shell' : 'app-space'}`}
+      style={{ backgroundColor: 'var(--bg-page)' }}
+    >
       <a href="#main-content" onClick={jumpWithinPage} className="skip-link">
         Skip to main content
       </a>
@@ -83,14 +131,16 @@ export function AppShell({ children }: { children: ReactNode }) {
             {isLanding ? (
               <>
                 <a
-                  href="#how-it-works" onClick={jumpWithinPage}
+                  href="#how-it-works"
+                  onClick={jumpWithinPage}
                   className="rounded-lg px-3 py-2 text-sm font-medium transition hover:opacity-80"
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   How it works
                 </a>
                 <a
-                  href="#innovations" onClick={jumpWithinPage}
+                  href="#innovations"
+                  onClick={jumpWithinPage}
                   className="rounded-lg px-3 py-2 text-sm font-medium transition hover:opacity-80"
                   style={{ color: 'var(--text-secondary)' }}
                 >
@@ -117,6 +167,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                         : undefined;
                 return (
                   <NavLink
+                    title={item.label}
+                    aria-label={compact ? item.label : undefined}
                     key={item.to}
                     to={item.to}
                     className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition"
@@ -147,6 +199,20 @@ export function AppShell({ children }: { children: ReactNode }) {
                   </NavLink>
                 );
               })
+            )}
+            {!isLanding && (
+              <>
+                <StudioLinks />
+                <button
+                  className="fold-nav"
+                  aria-label="Compact navigation"
+                  aria-pressed={compact}
+                  onClick={() => collapse(!compact)}
+                >
+                  <PanelLeft size={16} />
+                  <span>Compact navigation</span>
+                </button>
+              </>
             )}
           </nav>
 
@@ -242,6 +308,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </NavLink>
               );
             })}
+            <StudioLinks close={() => setMobileMenuOpen(false)} />
             <NavLink
               to="/privacy"
               onClick={() => setMobileMenuOpen(false)}
@@ -283,13 +350,17 @@ export function AppShell({ children }: { children: ReactNode }) {
           aria-labelledby="clear-session-title"
         >
           <div className="surface-elevated w-full max-w-md p-6 space-y-4">
-            <h2 id="clear-session-title" className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+            <h2
+              id="clear-session-title"
+              className="text-lg font-bold"
+              style={{ color: 'var(--text-primary)' }}
+            >
               Clear current session?
             </h2>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              This removes the pasted client request, all extracted findings, edits, checklist states,
-              and clarification questions from browser memory. Note that clearing BriefReady cannot
-              erase your system clipboard, browser extensions, or messages sent elsewhere.
+              This removes the pasted client request, all extracted findings, edits, checklist
+              states, and clarification questions from browser memory. Note that clearing BriefReady
+              cannot erase your system clipboard, browser extensions, or messages sent elsewhere.
             </p>
             <div className="flex items-center justify-end gap-2">
               <button
@@ -351,14 +422,23 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="space-y-1.5">
             <Logo size={26} />
             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              {APP_INFO.tagline} Processed 100% locally in your browser — no external AI APIs or tracking.
+              {APP_INFO.tagline} Processed 100% locally in your browser — no external AI APIs or
+              tracking.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium">
-            <Link to="/workspace" className="hover:underline" style={{ color: 'var(--text-secondary)' }}>
+            <Link
+              to="/workspace"
+              className="hover:underline"
+              style={{ color: 'var(--text-secondary)' }}
+            >
               Workspace
             </Link>
-            <Link to="/privacy" className="hover:underline" style={{ color: 'var(--text-secondary)' }}>
+            <Link
+              to="/privacy"
+              className="hover:underline"
+              style={{ color: 'var(--text-secondary)' }}
+            >
               Privacy &amp; Security
             </Link>
             <a

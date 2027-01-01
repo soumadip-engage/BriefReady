@@ -47,7 +47,7 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await expect(
-      page.getByRole('heading', { name: /from unclear requests to actionable project briefs/i }),
+      page.getByRole('heading', { name: /every great project begins with clarity/i }),
     ).toBeVisible();
     // Let the step-by-step hero transformation finish & verify interactive Replay + step tabs
     await expect(page.getByText(/clean brief output \(live engine\)/i)).toBeVisible({
@@ -67,7 +67,10 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     await captureCleanScreenshot(page, saveShots, 'docs/screenshots/01-landing-light.png');
 
     // Click Try Example -> real engine analyzes café demo request
-    await page.getByRole('button', { name: /try example/i }).first().click();
+    await page
+      .getByRole('button', { name: /try example/i })
+      .first()
+      .click();
     await expect(page.getByRole('heading', { name: /café website/i })).toBeVisible();
 
     // Highlight source evidence for booking (Innovation 1)
@@ -159,8 +162,13 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     await captureCleanScreenshot(page, saveShots, 'docs/screenshots/07-export-preview.png');
 
     // Privacy page
-    await page.getByRole('link', { name: /privacy & security/i }).first().click();
-    await expect(page.getByRole('heading', { name: /privacy & security boundaries/i })).toBeVisible();
+    await page
+      .getByRole('link', { name: /privacy & security/i })
+      .first()
+      .click();
+    await expect(
+      page.getByRole('heading', { name: /privacy & security boundaries/i }),
+    ).toBeVisible();
     const privacyA11y = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
@@ -174,7 +182,9 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     });
     await page.waitForTimeout(350);
     await captureCleanScreenshot(page, saveShots, 'docs/screenshots/08-landing-dark.png');
-    const darkA11y = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    const darkA11y = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
     expect(darkA11y.violations).toEqual([]);
 
     // Verify private request NEVER landed in localStorage, sessionStorage, or URL
@@ -200,7 +210,9 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     for (const vp of VIEWPORTS) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/');
-      await expect(page.getByRole("heading", {name:/from unclear requests to actionable project briefs/i})).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: /every great project begins with clarity/i }),
+      ).toBeVisible();
       const overflowLanding = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth + 1,
       );
@@ -259,9 +271,13 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
 
     // Direct navigation & page refresh on HashRouter routes
     await page.goto('/#/privacy');
-    await expect(page.getByRole('heading', { name: /privacy & security boundaries/i })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /privacy & security boundaries/i }),
+    ).toBeVisible();
     await page.reload();
-    await expect(page.getByRole('heading', { name: /privacy & security boundaries/i })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: /privacy & security boundaries/i }),
+    ).toBeVisible();
 
     await page.goto('/#/workspace');
     await page.reload();
@@ -275,9 +291,10 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
 
     // Add manual finding tied to exact UTF-16 passage
     await page.getByRole('button', { name: /add finding/i }).click();
-    const startIdx = 'Build a 2-page website with a custom ROI calculator and contact form.'.indexOf(
-      'custom ROI calculator',
-    );
+    const startIdx =
+      'Build a 2-page website with a custom ROI calculator and contact form.'.indexOf(
+        'custom ROI calculator',
+      );
     const endIdx = startIdx + 'custom ROI calculator'.length;
     await page.getByLabel(/start offset/i).fill(String(startIdx));
     await page.getByLabel(/end offset/i).fill(String(endIdx));
@@ -301,7 +318,10 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
     await expect(page.getByRole('alert')).toContainText(/denied|manual/i);
 
     // Repeated analysis clears prior findings completely (no stale ROI calculator!)
-    await page.getByRole('link', { name: /workspace/i }).first().click();
+    await page
+      .getByRole('link', { name: /workspace/i })
+      .first()
+      .click();
     await page
       .getByLabel(/client project request/i)
       .fill('Build a 4-page portfolio with a gallery. No blog.');
@@ -350,19 +370,30 @@ test.describe('BriefReady E2E, Accessibility, Privacy & Responsiveness', () => {
 
     // Clear Session Cancel keeps data; Confirm wipes memory completely
     await page.getByRole('button', { name: /clear session/i }).click();
-    await page.getByRole('dialog').getByRole('button', { name: /cancel/i }).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /cancel/i })
+      .click();
     await expect(page.getByText(/malformed or too brief/i)).toBeVisible();
 
     await page.getByRole('button', { name: /clear session/i }).click();
-    await page.getByRole('dialog').getByRole('button', { name: /clear session/i }).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /clear session/i })
+      .click();
     await expect(page.getByRole('heading', { name: /request input workspace/i })).toBeVisible();
     expect(await page.getByLabel(/client project request/i).inputValue()).toBe('');
 
     // Verify all visible quick-sample cards work & mobile menu navigation works
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole('button', { name: /open navigation menu/i }).click();
-    await page.getByRole('navigation', { name: /mobile navigation/i }).getByRole('link', { name: /privacy & security/i }).click();
-    await expect(page.getByRole('heading', { name: /privacy & security boundaries/i })).toBeVisible();
+    await page
+      .getByRole('navigation', { name: /mobile navigation/i })
+      .getByRole('link', { name: /privacy & security/i })
+      .click();
+    await expect(
+      page.getByRole('heading', { name: /privacy & security boundaries/i }),
+    ).toBeVisible();
 
     await context.close();
   });

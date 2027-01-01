@@ -1,3 +1,4 @@
+import { Canvas, DocumentReader } from './Canvas';
 import { useState, useRef, useEffect, type FormEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useReviewSession } from '../hooks/useReviewSession';
@@ -132,6 +133,16 @@ export default function Studio({
       : []),
   ].join('\n\n');
   useEffect(() => {
+    function jump(event: Event) {
+      const next = (event as CustomEvent<Tab>).detail;
+      select(next);
+      propose('');
+      body.current?.scrollTo(0, 0);
+    }
+    window.addEventListener('briefready-tab', jump);
+    return () => window.removeEventListener('briefready-tab', jump);
+  }, []);
+  useEffect(() => {
     const onDiscover = () => {
       select('Discovery');
       propose('');
@@ -237,6 +248,8 @@ export default function Studio({
       )}
       {open && tab === 'Blueprint' && <pre className="bb-print">{blueprint}</pre>}
       <dialog
+        data-view={tab}
+        data-busy={busy}
         className={'bb ' + (wide ? 'wide' : '')}
         ref={dialog}
         aria-label="BriefBuddy studio"
@@ -596,29 +609,32 @@ export default function Studio({
             <>
               <h2>{a?.projectType || 'Idea'} · scope map</h2>
               <p>Expand a branch and select an item to inspect its evidence.</p>
-              <div className="bb-map">
-                {groups.map(([label, items]) => (
-                  <details key={label} open={items.length > 0}>
-                    <summary>
-                      {label} ({items.length})
-                    </summary>
-                    {items.map((item, i) => (
-                      <div key={i}>
-                        <button onClick={() => setExpanded(label + i)}>{item}</button>
-                        {expanded === label + i && (
-                          <aside>
-                            {label === 'Proposed only'
-                              ? 'Suggestion only. Ask the client before planning work.'
-                              : a?.findings.find((f) => f.title === item || f.currentValue === item)
-                                  ?.originalQuote ||
-                                'No direct quote. Clarify this with the client.'}
-                          </aside>
-                        )}
-                      </div>
-                    ))}
-                  </details>
-                ))}
-              </div>
+              <Canvas>
+                <div className="bb-map">
+                  {groups.map(([label, items]) => (
+                    <details key={label} open={items.length > 0}>
+                      <summary>
+                        {label} ({items.length})
+                      </summary>
+                      {items.map((item, i) => (
+                        <div key={i}>
+                          <button onClick={() => setExpanded(label + i)}>{item}</button>
+                          {expanded === label + i && (
+                            <aside>
+                              {label === 'Proposed only'
+                                ? 'Suggestion only. Ask the client before planning work.'
+                                : a?.findings.find(
+                                    (f) => f.title === item || f.currentValue === item,
+                                  )?.originalQuote ||
+                                  'No direct quote. Clarify this with the client.'}
+                            </aside>
+                          )}
+                        </div>
+                      ))}
+                    </details>
+                  ))}
+                </div>
+              </Canvas>
               <button onClick={() => go('Discovery')}>Explore ideas</button>
             </>
           )}
@@ -632,21 +648,23 @@ export default function Studio({
                   Enter one decision per line. Choose complete lines to append as evidence.
                   Contradictions remain held for review.
                 </p>
-                <article>
-                  <h3>Original client request</h3>
-                  <p>{a.originalText}</p>
-                </article>
-                <textarea
-                  aria-label="Client reply"
-                  rows={4}
-                  value={reply}
-                  maxLength={10000}
-                  onChange={(e) => {
-                    setReply(e.target.value);
-                    accept([]);
-                    review(false);
-                  }}
-                />
+                <div className="compare-grid">
+                  <article>
+                    <h3>Original client request</h3>
+                    <p>{a.originalText}</p>
+                  </article>
+                  <textarea
+                    aria-label="Client reply"
+                    rows={4}
+                    value={reply}
+                    maxLength={10000}
+                    onChange={(e) => {
+                      setReply(e.target.value);
+                      accept([]);
+                      review(false);
+                    }}
+                  />
+                </div>
                 {detectSensitiveDataCategories(reply).length > 0 && (
                   <p role="alert">Possible sensitive data. Redact it before continuing.</p>
                 )}
@@ -734,7 +752,7 @@ export default function Studio({
                 </button>
                 <button onClick={() => window.print()}>Print / Save PDF</button>
               </div>
-              <pre>{blueprint}</pre>
+              <DocumentReader value={blueprint} />
             </>
           )}
           {tab === 'Tour' && (

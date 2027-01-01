@@ -11,13 +11,12 @@ import {
   Lock,
   MessageSquareText,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import { useReviewSession } from '../hooks/useReviewSession';
 import { DEFAULT_EXAMPLE_REQUEST } from '../utils/constants';
 import { analyzeRequest } from '../engine/analyze';
 import { HeroTransformation } from '../components/HeroTransformation';
-import { DotGridPattern } from '../components/ui/DotGridPattern';
+import { Prism } from '../components/Prism';
 import { BlurFade } from '../components/ui/BlurFade';
 
 export function LandingPage() {
@@ -67,145 +66,32 @@ export function LandingPage() {
 
   return (
     <div className="w-full">
-      {/* Hero Section with original local SVG art & subtle DotGridPattern */}
-      <section
-        className="relative overflow-hidden hero-atmosphere border-b"
-        style={{ borderColor: 'var(--border-subtle)' }}
-      >
-        <DotGridPattern className="text-indigo-500/70 dark:text-indigo-300/60" />
-        <img
-          src="./art/hero-workflow-bg.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-0 h-full w-full object-cover opacity-80 dark:opacity-55"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="br-panel-enter lg:col-span-6 space-y-6">
-              <div
-                className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold shadow-sm"
-                style={{
-                  backgroundColor: 'var(--mint-bg)',
-                  borderColor: 'var(--mint-border)',
-                  color: 'var(--mint-text)',
-                }}
-              >
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                BriefReady 2.0 · Local analysis · Optional public research
-              </div>
-
-              <h1
-                className="text-4xl font-extrabold tracking-tight leading-[1.1] sm:text-5xl lg:text-[3.35rem]"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                From unclear requests to{' '}
-                <span className="brand-gradient-text">actionable project briefs.</span>
-              </h1>
-
-              <p
-                className="text-base sm:text-lg leading-relaxed max-w-xl"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                Convert messy client emails and chats into evidence-backed briefs, confirmed-only
-                deliverable checklists, and prioritized clarification questions. Never silently turn
-                an assumption into an agreed requirement.
-              </p>
-
-              {/* Color legend pills for instant clarity */}
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1"
-                  style={{
-                    backgroundColor: 'var(--confirmed-bg)',
-                    borderColor: 'var(--confirmed-border)',
-                    color: 'var(--confirmed-text)',
-                  }}
-                >
-                  <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
-                  Confirmed
-                </span>
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1"
-                  style={{
-                    backgroundColor: 'var(--unclear-bg)',
-                    borderColor: 'var(--unclear-border)',
-                    color: 'var(--unclear-text)',
-                  }}
-                >
-                  <span className="h-2 w-2 rounded-full bg-amber-600" aria-hidden="true" />
-                  Unclear
-                </span>
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1"
-                  style={{
-                    backgroundColor: 'var(--missing-bg)',
-                    borderColor: 'var(--missing-border)',
-                    color: 'var(--missing-text)',
-                  }}
-                >
-                  <span className="h-2 w-2 rounded-full bg-rose-600" aria-hidden="true" />
-                  Missing
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => navigate('/workspace')}
-                  className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
-                  style={{
-                    background:
-                      'linear-gradient(120deg, var(--brand-primary), var(--brand-violet))',
-                  }}
-                >
-                  Get Started
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleTryExample}
-                  className="inline-flex items-center gap-2 rounded-xl border px-6 py-3 text-sm font-semibold transition hover:opacity-90"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    borderColor: 'var(--border-strong)',
-                    color: 'var(--text-primary)',
-                  }}
-                >
-                  <Sparkles
-                    className="h-4 w-4"
-                    style={{ color: 'var(--brand-text)' }}
-                    aria-hidden="true"
-                  />
-                  Try Example
-                </button>
-                <button type="button" onClick={() => window.dispatchEvent(new Event('briefready-discover'))}
-                  className="rounded-xl px-3 py-3 text-sm font-semibold" style={{ color: 'var(--brand-text)' }}>
-                  Explore an idea ↗
-                </button>
-              </div>
-
-              <p
-                className="text-xs flex items-center gap-1.5"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Client analysis stays local. Public searches require your approval.
-              </p>
-            </div>
-
-            {/* Step-by-step Hero Transformation */}
-            <div className="br-panel-enter lg:col-span-6">
-              {livePreview && (
-                <HeroTransformation analysis={livePreview} onTryExample={handleTryExample} />
-              )}
-            </div>
-          </div>
+      <Prism example={handleTryExample} />
+      <section className="demo-story">
+        <div>
+          <span className="chapter">01 &nbsp; / &nbsp; LIVE DEMO</span>
+          <h2>See the thinking behind the brief.</h2>
+          <p>
+            Follow a café owner’s request from the first message to the final handoff. Select a step
+            to see exactly what the client said.
+          </p>
+          <ul>
+            <li>Confirmed · backed by a quote</li>
+            <li>Unclear · needs a decision</li>
+            <li>Missing · worth asking about</li>
+          </ul>
         </div>
+        {livePreview && (
+          <HeroTransformation analysis={livePreview} onTryExample={handleTryExample} />
+        )}
       </section>
 
       {/* Three-Step How It Works */}
-      <section id="how-it-works" tabIndex={-1} className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section
+        id="how-it-works"
+        tabIndex={-1}
+        className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6"
+      >
         <BlurFade className="text-center max-w-2xl mx-auto space-y-3 mb-12">
           <h2 className="text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>
             How BriefReady works
@@ -276,7 +162,8 @@ export function LandingPage() {
 
       {/* Three Essential Innovations */}
       <section
-        id="innovations" tabIndex={-1}
+        id="innovations"
+        tabIndex={-1}
         className="relative overflow-hidden border-y py-16"
         style={{
           backgroundColor: 'var(--bg-subtle)',
