@@ -932,7 +932,8 @@ body .bb-launch:before,
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .landing-shell .arriving:not(:focus-within) {
+  .landing-shell .demo-story.arriving > div:first-child,
+  .landing-shell .arriving:not(.demo-story) h2 {
     animation: amber-entry 0.62s cubic-bezier(0.2, 0.75, 0.25, 1);
   }
   @supports (animation-timeline: scroll()) {
