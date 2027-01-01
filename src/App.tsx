@@ -1,3 +1,4 @@
+import {Launcher} from './studio/Launcher';
 import { lazy, Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
@@ -60,6 +61,7 @@ export function App() {
               </Routes>
             </Suspense>
           </AppShell>
+          <Launcher />
         </HashRouter>
       </ReviewSessionProvider>
     </MotionConfig>
