@@ -242,6 +242,7 @@ export default function Studio({
         aria-label="BriefBuddy studio"
         onCancel={(e) => {
           e.preventDefault();
+          stop();
           close();
         }}
       >
@@ -250,7 +251,14 @@ export default function Studio({
           <button className="bb-expand" onClick={() => expand(!wide)}>
             {wide ? 'Compact' : 'Expand'}
           </button>
-          <button onClick={close}>Close</button>
+          <button
+            onClick={() => {
+              stop();
+              close();
+            }}
+          >
+            Close
+          </button>
         </header>
         <nav aria-label="Project studio">
           {tabs.map((t) => (
@@ -259,7 +267,7 @@ export default function Studio({
             </button>
           ))}
         </nav>
-        <section ref={body}>
+        <section ref={body} data-lenis-prevent="">
           {proposal && (
             <aside role="status">
               <strong>Propose “{proposal}”?</strong>
@@ -359,6 +367,16 @@ export default function Studio({
                           ),
                         )}
                     </p>
+                    {m.text.startsWith('Device AI ·') && (
+                      <button
+                        onClick={() => {
+                          customize(m.text.split('\n').slice(1).join(' ').slice(0, 300));
+                          go('Plan');
+                        }}
+                      >
+                        Edit as a proposal
+                      </button>
+                    )}
                     {m.tab && <button onClick={() => go(m.tab!)}>Open {m.tab}</button>}
                     {m.route && <button onClick={() => route(m.route!)}>Open {m.route}</button>}
                     {m.proposal && (
@@ -471,6 +489,11 @@ export default function Studio({
               <div className="bb-row">
                 <div
                   className="bb-meter"
+                  role="meter"
+                  aria-label="Planning completeness"
+                  aria-valuenow={report.score}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
                   style={{
                     background:
                       'conic-gradient(var(--brand-text) ' +
@@ -483,6 +506,9 @@ export default function Studio({
                 <div>
                   <h2>Project readiness</h2>
                   <p>Five evidence checks · 20 points each</p>
+                  <small>
+                    Planning coverage only. Resolve every disputed item before work begins.
+                  </small>
                 </div>
               </div>
               {!a && (
@@ -653,6 +679,12 @@ export default function Studio({
                       Active tasks {report.tasks.length} → {plan(preview).tasks.length} · Open items{' '}
                       {report.issues.length} → {plan(preview).issues.length}
                     </p>
+                    {plan(preview).checks.map((c, i) => (
+                      <p key={c.name}>
+                        {c.name} · {report.checks[i].ok ? 'Covered' : 'Open'} →{' '}
+                        {c.ok ? 'Covered' : 'Open'}
+                      </p>
+                    ))}
                     {preview.findings
                       .filter(
                         (f) =>
