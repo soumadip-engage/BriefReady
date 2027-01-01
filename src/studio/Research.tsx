@@ -136,6 +136,7 @@ export default function Research({
       <button className="bb-primary" disabled={busy || !approved || !safeQuery(term)} onClick={run}>
         {busy ? 'Searching…' : 'Search public sources'}
       </button>
+      {busy && <div className="scan-lines" aria-hidden="true" />}
       {error && (
         <p role="alert">
           Source unavailable or rate limited. Try a different provider or continue with local
@@ -175,6 +176,35 @@ export default function Research({
                 </small>
               )}
               <h3>Compare potential gaps</h3>
+              {ideas.length > 0 && (
+                <div
+                  className="matrix"
+                  role="region"
+                  aria-label="Source keyword comparison"
+                  tabIndex={0}
+                >
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Suggestion</th>
+                        {result.sources.map((_, i) => (
+                          <th key={i}>[{i + 1}]</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {ideas.map((idea) => (
+                        <tr key={idea}>
+                          <th>{idea}</th>
+                          {result.sources.map((s, i) => (
+                            <td key={i}>{evidence(s.description, idea)}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               <p>
                 Keyword mentions can include negations. Unknown means no keyword match. Check the
                 links before drawing conclusions.
