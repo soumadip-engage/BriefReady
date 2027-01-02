@@ -858,16 +858,6 @@ body .bb-tour {
   --brand-soft: #ffe9ce;
   --border-subtle: #e7d9c7;
 }
-:root.dark {
-  --bg-page: #04091b;
-  --bg-surface: #0b1830;
-  --bg-subtle: #11203a;
-  --brand-primary: #984419;
-  --brand-violet: #86391a;
-  --brand-text: #ffd197;
-  --brand-blue: #ffcf91;
-  --brand-soft: #39271e;
-}
 .landing-shell > header {
   --brand-primary: #8c3d16;
   --brand-violet: #733014;
@@ -965,4 +955,85 @@ body .bb-launch:before,
     width: min(100%, max(420px, (100svh - 190px) * 1.08));
     justify-self: center;
   }
+}
+
+/* Dark work surfaces use the status colour as a thin edge and icon. */
+.dark .app-space {
+  background-image: none;
+}
+.dark .summary-tile {
+  --summary-surface: var(--bg-surface);
+  --summary-border: var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+}
+.dark .summary-tile::before {
+  content: '';
+  position: absolute;
+  inset: 14px auto 14px 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: currentColor;
+}
+.dark .summary-tile p {
+  color: var(--text-primary);
+}
+.dark .summary-tile[aria-pressed='true'] {
+  --summary-border: currentColor;
+  --summary-surface: color-mix(in srgb, currentColor 8%, var(--bg-surface));
+}
+.dark .app-space input[type='checkbox'] {
+  accent-color: #74bfff;
+}
+.dark .app-space[data-screen='questions'] textarea[readonly] {
+  background: var(--bg-subtle) !important;
+  font: 0.875rem/1.65 var(--font-sans);
+}
+.dark body .bb-launch,
+.dark .bb header {
+  background: #253848;
+  border-color: #567189;
+  box-shadow: var(--shadow-card);
+}
+.dark .bb .bb-primary {
+  background: var(--brand-primary);
+  border-color: #538bd2;
+}
+.dark body .bb-launch:before,
+.dark .bb header strong:before {
+  display: none;
+}
+.dark body .bb-launch svg {
+  display: block;
+  color: var(--mint-text);
+}
+
+/* Keep the amber artwork as a single focal point against cooler surfaces. */
+.dark .landing-shell > header {
+  background: #1b222bf7 !important;
+  --brand-text: #96d4ff;
+  --brand-primary: #2263bc;
+  --brand-violet: #245692;
+  --text-secondary: #d6dfe8;
+}
+.dark .horizon {
+  background: radial-gradient(ellipse at 74% 48%, #304861, transparent 55%), #181e27;
+  color: #f4f7fa;
+}
+.dark .horizon .sky {
+  background: none;
+}
+.dark .intro em {
+  background-image: linear-gradient(110deg, #b6ddff, #8ce2cd);
+}
+.dark .hero-actions button:first-child {
+  background: #a7daff;
+  color: #142638;
+  box-shadow: none;
+}
+.dark .hero-actions button:hover {
+  box-shadow: 0 0 0 2px var(--brand-text);
+}
+.dark :is(.release, .discover-link, .prism-controls, .prism-controls span, .intro p) {
+  color: #c6daea;
 }

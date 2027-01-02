@@ -204,11 +204,13 @@ export function ReviewPage() {
             <button
               key={card.label}
               type="button"
+              aria-pressed={filter === card.tab}
               onClick={() => setFilter(card.tab)}
-              className="rounded-xl border p-3.5 text-left transition hover:opacity-90"
+              className="summary-tile rounded-xl border p-3.5 text-left transition hover:opacity-90"
               style={{
-                backgroundColor: card.bg,
-                borderColor: card.border,
+                backgroundColor: `var(--summary-surface, ${card.bg})`,
+                borderColor: `var(--summary-border, ${card.border})`,
+                color: card.color,
               }}
             >
               <div className="flex items-center justify-between">
@@ -217,7 +219,7 @@ export function ReviewPage() {
                 </span>
                 <Icon className="h-4 w-4 shrink-0" style={{ color: card.color }} aria-hidden="true" />
               </div>
-              <p className="mt-1.5 text-2xl font-extrabold" style={{ color: card.color }}>
+              <p className="mt-1.5 text-2xl font-extrabold">
                 {card.value}
               </p>
             </button>
@@ -361,7 +363,7 @@ export function ReviewPage() {
                   <span
                     className="rounded-full px-1.5 py-0.2 text-[10px]"
                     style={{
-                      backgroundColor: active ? 'rgb(255 255 255 / 0.22)' : 'var(--bg-subtle)',
+                      backgroundColor: active ? 'rgb(0 0 0 / 0.16)' : 'var(--bg-subtle)',
                       color: active ? '#ffffff' : 'var(--text-muted)',
                     }}
                   >

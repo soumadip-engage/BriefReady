@@ -170,7 +170,7 @@ export function SourceViewer({
         style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-subtle)' }}
       >
         <div className="flex items-center gap-2 min-w-0">
-          <Highlighter className="h-4 w-4 shrink-0" style={{ color: 'var(--brand-primary)' }} aria-hidden="true" />
+          <Highlighter className="h-4 w-4 shrink-0" style={{ color: 'var(--brand-text)' }} aria-hidden="true" />
           <div className="min-w-0">
             <h2 className="text-sm font-bold truncate" style={{ color: 'var(--text-primary)' }}>
               Original Client Request

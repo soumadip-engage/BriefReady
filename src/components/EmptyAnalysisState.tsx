@@ -53,7 +53,7 @@ export function EmptyAnalysisState({ title, description }: EmptyAnalysisStatePro
               color: 'var(--text-primary)',
             }}
           >
-            <Sparkles className="h-4 w-4" style={{ color: 'var(--brand-primary)' }} aria-hidden="true" />
+            <Sparkles className="h-4 w-4" style={{ color: 'var(--brand-text)' }} aria-hidden="true" />
             Try Example
           </button>
         </div>
