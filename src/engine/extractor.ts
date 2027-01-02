@@ -132,8 +132,36 @@ const ACCEPTANCE_PATTERN =
 const FORM_DESTINATION_PATTERN =
   /\b(?:arrive\s+at|sent\s+to|send\s+(?:submissions?|messages?|emails?|forms?)\s+to|forwarded?\s+to|goes?\s+to|email\s+address|inbox)\b[^\n.;]{0,50}(?:[\w.+-]+@[\w-]+\.[\w.-]+|slack|crm|google\s+sheet|hubspot|airtable|inbox)/i;
 
-const GENERIC_EXCLUSION_PATTERN =
-  /\b(?:no|without|exclude|excluding|skip|omit|don['’]t\s+include|do\s+not\s+include)\s+([a-z][a-z0-9\s/-]{2,36}?)(?=[,.;!?]|$|\s+(?:in\s+the|for\s+now|at\s+launch|yet|or\s+))/gi;
+// Keep short, explicit exclusions in the client's words. A catalogue hit only
+// covers its own list item. Stop at a contrast, a new instruction or a date.
+function* uncataloguedExclusions(clause: string) {
+  const cues = /\b(?:no|without|exclude|excluding|skip|omit|(?:don['’]t|do\s+not)\s+(?:include|need|want|add))\s+/gi;
+  const seen = new Set<string>();
+  for (const cue of clause.matchAll(cues)) {
+    const start = cue.index + cue[0].length;
+    // Match the same 140-character scope window as isTermLocallyNegated.
+    const window = clause.slice(start, start + 141);
+    const list = window.split(
+      /[.;!?]|\b(?:but|however|except|instead|although|whereas|for now|at launch|in the|yet)\b/i, 1,
+    )[0];
+    let offset = start;
+    for (const part of list.split(/,|\b(?:and|or)\b/i)) {
+      const item = part.trim().replace(/\s+(?:needed|required)$/i, '');
+      if (!item) continue;
+      const pos = clause.indexOf(item, offset);
+      offset = pos + item.length;
+      if (offset - start > 140) break;
+      if (/^(?:the client|client|no|without|please|add|include|build|create|design|make|we|i|they|our|it|must|need|want|also|maybe|problem|worries|rush|delay|hurry|budget|deadline|idea|clue|doubt|fail|overflow|more than)\b/i.test(item)) break;
+      if (/\b(?:is|are|should|will|by|within|in|on|before|after|needed|required|due)\b/i.test(item)) break;
+      if (!isTermLocallyNegated(clause, pos)) break;
+      if (!/^[a-z][a-z0-9 /-]{2,36}$/i.test(item) || FEATURE_CATALOG.some(def => def.pattern.test(item))) continue;
+      if (seen.has(item.toLowerCase())) continue;
+      seen.add(item.toLowerCase());
+      // Include the governing negation in every quote, even for later items.
+      yield { item, start: cue.index, length: offset - cue.index };
+    }
+  }
+}
 
 function finalizeFinding(originalText: string, draft: Omit<Finding, 'evidenceCheck'>): Finding {
   const withCheck: Finding = {
@@ -324,7 +352,6 @@ export function extractRequirements(
     }
 
     // 4. Feature & technical/NFR catalog matching
-    let matchedAnyFeatureExclusionInClause = false;
     for (const def of FEATURE_CATALOG) {
       const match = clause.match(def.pattern);
       if (!match || match.index === undefined) continue;
@@ -368,7 +395,6 @@ export function extractRequirements(
         inclusion = 'excluded';
         isDeliverable = false;
         owner = 'tbd';
-        matchedAnyFeatureExclusionInClause = true;
         if (phase !== 'future') {
           excludedFeatureKeys.add(def.key);
         }
@@ -461,31 +487,9 @@ export function extractRequirements(
     }
 
     // 5. Generic exclusion phrases not covered by catalog (e.g., "No stock photos", "No animations")
-    if (!matchedAnyFeatureExclusionInClause && !ctx.isQuotedExample) {
-      GENERIC_EXCLUSION_PATTERN.lastIndex = 0;
-      let gm: RegExpExecArray | null;
-      while ((gm = GENERIC_EXCLUSION_PATTERN.exec(clause)) !== null) {
-        const excludedObj = gm[1].trim();
-        if (
-          /^(?:problem|worries|rush|delay|hurry|budget|deadline|idea|clue|doubt|fail|overflow|more\s+than)/i.test(
-            excludedObj,
-          )
-        ) {
-          continue;
-        }
-        if (excludedObj.length < 3) continue;
-        // Skip if already caught via catalog
-        const alreadyCaught = findings.some(
-          (f) =>
-            f.inclusion === 'excluded' &&
-            f.sourceStart !== null &&
-            f.sourceStart >= seg.start &&
-            f.sourceEnd !== null &&
-            f.sourceEnd <= seg.end,
-        );
-        if (alreadyCaught) continue;
-
-        const span = locateMatchSpan(originalText, seg, gm.index, gm[0].length);
+    if (!ctx.isQuotedExample) {
+      for (const { item: excludedObj, start, length } of uncataloguedExclusions(clause)) {
+        const span = locateMatchSpan(originalText, seg, start, length);
         findings.push(
           finalizeFinding(originalText, {
             id: nextDeterministicId('excl-gen', sourceRevision),
