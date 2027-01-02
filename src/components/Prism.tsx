@@ -35,7 +35,7 @@ export function Prism({ example }: { example: () => void }) {
       <div className="horizon-inner">
         <div className="intro">
           <div className="release">
-            <span /> BRIEFREADY 2.0 <i /> PROJECT STUDIO
+            <span /> BRIEFREADY 3.0 <i /> PROJECT STUDIO
           </div>
           <h1>
             Every great

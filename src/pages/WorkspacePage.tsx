@@ -94,7 +94,7 @@ export function WorkspacePage() {
           color: 'var(--text-secondary)',
         }}
       >
-        <Lock className="h-4 w-4 shrink-0 mt-0.5" style={{ color: 'var(--brand-primary)' }} aria-hidden="true" />
+        <Lock className="h-4 w-4 shrink-0 mt-0.5" style={{ color: 'var(--brand-text)' }} aria-hidden="true" />
         <p>
           <strong style={{ color: 'var(--text-primary)' }}>Privacy note:</strong> Processing happens
           locally. Only a project you choose to save or autosave is sent to Supabase.

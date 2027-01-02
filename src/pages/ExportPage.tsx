@@ -170,7 +170,7 @@ export function ExportPage() {
               <div className="flex items-center gap-2">
                 <Icon
                   className="h-4 w-4 shrink-0"
-                  style={{ color: active ? 'var(--brand-primary)' : 'var(--text-secondary)' }}
+                  style={{ color: active ? 'var(--brand-text)' : 'var(--text-secondary)' }}
                   aria-hidden="true"
                 />
                 <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>

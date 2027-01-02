@@ -53,42 +53,44 @@
 }
 
 .dark {
-  --bg-page: #0a0f22;
-  --bg-surface: #111831;
-  --bg-subtle: #182140;
-  --bg-tint: #1d2650;
-  --border-subtle: #253058;
-  --border-strong: #37467a;
-  --text-primary: #f1f5ff;
-  --text-secondary: #cdd5f0;
-  --text-muted: #9aa7cc;
+  color-scheme: dark;
+  --bg-page: #181c22;
+  --bg-surface: #222830;
+  --bg-subtle: #2b333d;
+  --bg-tint: #263542;
+  --border-subtle: #39424d;
+  --border-strong: #536171;
+  --text-primary: #f4f7fa;
+  --text-secondary: #d6dfe8;
+  --text-muted: #b4c1cf;
 
-  --brand-primary: #4f46e5;
-  --brand-primary-hover: #4338ca;
-  --brand-violet: #7c3aed;
-  --brand-text: #b4beff;
-  --brand-blue: #818cf8;
-  --brand-soft: #1d2252;
-  --mint-bg: #052e24;
-  --mint-border: #10b981;
-  --mint-text: #6ee7b7;
-  --mint-accent: #34d399;
+  /* Separate blue fills with white labels from blue text on charcoal. */
+  --brand-primary: #2263bc;
+  --brand-primary-hover: #1853a4;
+  --brand-violet: #245692;
+  --brand-text: #96d4ff;
+  --brand-blue: #95ceff;
+  --brand-soft: #263c51;
+  --mint-bg: #203936;
+  --mint-border: #44796c;
+  --mint-text: #92e6cb;
+  --mint-accent: #62d5b0;
 
-  --confirmed-bg: #052e24;
-  --confirmed-border: #0e7054;
-  --confirmed-text: #6ee7b7;
-  --unclear-bg: #362205;
-  --unclear-border: #9a6010;
-  --unclear-text: #fcd34d;
-  --missing-bg: #381220;
-  --missing-border: #9f2d4e;
-  --missing-text: #fda4af;
-  --danger-bg: #3d0f1e;
-  --danger-border: #be2c52;
-  --danger-text: #fecdd3;
+  --confirmed-bg: var(--mint-bg);
+  --confirmed-border: var(--mint-border);
+  --confirmed-text: var(--mint-text);
+  --unclear-bg: #3c3527;
+  --unclear-border: #7e6942;
+  --unclear-text: #ffda8b;
+  --missing-bg: #383144;
+  --missing-border: #73628a;
+  --missing-text: #debdff;
+  --danger-bg: #402f38;
+  --danger-border: #805360;
+  --danger-text: #ffbdc5;
 
-  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.32), 0 8px 22px -6px rgb(0 0 0 / 0.5);
-  --shadow-elevated: 0 18px 46px -14px rgb(0 0 0 / 0.65), 0 4px 12px -2px rgb(0 0 0 / 0.42);
+  --shadow-card: 0 2px 5px #0002;
+  --shadow-elevated: 0 16px 36px #0004;
 }
 
 @layer base {
@@ -118,7 +120,7 @@
   }
 
   :focus-visible {
-    outline: 2.5px solid var(--brand-primary);
+    outline: 2.5px solid var(--brand-text);
     outline-offset: 2px;
   }
 

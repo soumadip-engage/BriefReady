@@ -592,7 +592,7 @@ export default function Dashboard({ user, visible }: { user: User; visible: bool
                   <div
                     style={{
                       background:
-                        'conic-gradient(#ff8238 ' +
+                        'conic-gradient(var(--account-accent, #ff8238) ' +
                         (100 * (stats.users - locked)) / Math.max(1, stats.users) +
                         '%,#454655 0)',
                     }}

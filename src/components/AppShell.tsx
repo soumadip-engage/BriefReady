@@ -302,7 +302,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium"
                   style={({ isActive }) => ({
                     backgroundColor: isActive ? 'var(--brand-soft)' : 'transparent',
-                    color: isActive ? 'var(--brand-primary)' : 'var(--text-secondary)',
+                    color: isActive ? 'var(--brand-text)' : 'var(--text-secondary)',
                   })}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />

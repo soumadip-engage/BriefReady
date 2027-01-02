@@ -259,7 +259,7 @@ export function BriefPage() {
                 >
                   <FileText
                     className="h-4 w-4"
-                    style={{ color: 'var(--brand-primary)' }}
+                    style={{ color: 'var(--brand-text)' }}
                     aria-hidden="true"
                   />
                   Live Copy Preview (Exact output)

@@ -2,9 +2,19 @@
 
 [Live app](https://soumadip-engage.github.io/BriefReady/) · [Dashboard CI](https://github.com/soumadip-engage/BriefReady/actions/runs/53160295213)
 
+## Dark theme and submission update
+
+- Lint, type checking, the production build and 74 unit and integration tests passed. All 17 local Chromium scenarios passed on rerun, including layout checks from 320 to 1440 px.
+- The new dark-mode test first exposed a missing pressed state on the Review summary buttons. After that fix, its Questions selector matched two links. The corrected test targets the navigation link and checks the draft after switching back to light mode.
+- Axe reported no colour contrast violations on the sampled dark landing, review, questions, brief, checklist, export, workspace and sign-in screens. Automated tests cover selected states only.
+- Supabase reported Google, GitHub and email enabled. The verified owner account had a Google identity and administrator access. The owner reported GitHub sign-in and testing password recovery. The two-tab test uses simulated auth responses. The latest pass did not complete an external OAuth consent flow or verify mailbox delivery.
+- [Release CI](https://github.com/soumadip-engage/BriefReady/actions/workflows/ci.yml) runs Chromium, Edge, Firefox and WebKit. [Previous recovery release](https://github.com/soumadip-engage/BriefReady/actions/runs/53215610926) passed all six jobs.
+
+## Earlier dashboard and recovery checks
+
 - Dashboard release 6164752 passed 15 checks per browser on Chrome's Chromium engine, Edge, Firefox and WebKit. Edge initially failed to install and passed on retry.
 - The deployed Chromium retest passed five workflows including all 15 sample messages, editing, questions, clipboard, redaction and responsive checks. The first local browser launcher was unavailable. Retested using the bundled Chromium executable.
-- The registration provider reports GitHub and email enabled. The owner confirmed GitHub login. Google was disabled at inspection. Mailbox delivery and live password recovery still need independent verification.
+- The registration provider reports GitHub and email enabled. The owner confirmed GitHub login. Google was disabled at that earlier inspection. Mailbox delivery and live password recovery still need independent verification.
 - A new two-tab password recovery test initially failed. After the fix it passed using simulated auth responses. Only the PKCE verifier data is shared across tabs. The authenticated session remains tab-specific.
 - npm run check passed with 74 tests, lint, typecheck and production build. See GitHub Actions for the full submission revision browser matrix.
 - Two local Chromium checks timed out during a concurrent run (responsive layout and reset). Both passed on a serial rerun after routing callback URLs before the lazy account module loads.

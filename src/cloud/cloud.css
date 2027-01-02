@@ -556,3 +556,62 @@
 .console:has(nav button:nth-child(2)[aria-pressed='true']) .cloud-hero {
   background: linear-gradient(120deg, #20213ca1, #46348080);
 }
+
+/* Account views have their own palette, including when loaded lazily. */
+.dark .app-space[data-screen='account'] main {
+  background: var(--bg-page);
+}
+.dark .cloud {
+  --account-accent: #85ceff;
+  --bg-surface: #222830;
+  --bg-subtle: #2b333d;
+  background: var(--bg-surface);
+  box-shadow: 0 12px 32px #0003;
+}
+.dark .gate .cloud-hero,
+.dark .console .cloud-hero,
+.dark .console:has(nav button:nth-child(2)[aria-pressed='true']) .cloud-hero {
+  background: linear-gradient(120deg, #263442, #224862);
+  color: white;
+}
+.dark .gate .cloud-card,
+.dark .console aside,
+.dark .access-ring strong,
+.dark .gate input {
+  background: #1a2028;
+}
+.dark .console:has(.cloud-row input[type='search']):has(nav button:nth-child(2)[aria-pressed='true']) {
+  background: #222830;
+}
+.dark .console article,
+.dark .console button {
+  background: var(--bg-subtle);
+}
+.dark .cloud button.hot,
+.dark .console .cloud-hero button:first-child {
+  background: var(--account-accent);
+  color: #102233;
+}
+.dark .cloud button:hover:enabled {
+  box-shadow: 0 0 0 2px var(--account-accent);
+}
+.dark .gate button:not(.hot),
+.dark .gate li svg,
+.dark .cloud .wordmark svg,
+.dark .console nav button[aria-pressed='true'] svg,
+.dark .timeline svg,
+.dark .cloud .crest {
+  color: var(--account-accent);
+}
+.dark .cloud .crest {
+  border-color: #526c83;
+  box-shadow: none;
+}
+.dark .console nav button[aria-pressed='true'],
+.dark .section-head button[aria-pressed='true'] {
+  background: #284964;
+  color: white;
+}
+.dark .timeline i {
+  background: linear-gradient(var(--account-accent), #3d83ab);
+}
