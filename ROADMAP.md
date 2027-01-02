@@ -1,34 +1,23 @@
-# Product Roadmap
+# BriefReady 3.0 · Next three priorities
 
-BriefReady prioritizes delivering the complete, reliable, privacy-first Round 1 MVP before adding complexity, accounts, or monetization.
+The shipping workflow covers English website briefs, evidence checks, client questions and export. Reply comparison, project history, Markdown, print-to-PDF, optional accounts, device inference and public research already exist. See [implemented features](FEATURES.md).
 
-## Phase 1 — Completed Hackathon MVP
+## 1. Validate the current workflow with freelancers
 
-- Deterministic, browser-only English website requirement analysis engine with exact UTF-16 evidence verification.
-- Connected workflow: Landing, Workspace, Split-Screen Review Dashboard, Brief Editor, Deliverables Checklist, Client Questions, Export & Preview, and Privacy page.
-- All three core innovations: Multiple interpretation detection, continuous evidence verification, and acceptance & completion planning.
-- Automated unit, holdout, integration, E2E, accessibility (Axe-core), and privacy tests.
+Run the [matched pilot](docs/PILOT.md) with five consenting volunteers. Measure whether people can produce a usable client reply without help, then compare their manual and assisted times. Review mistakes before changing prompts. Also test keyboard navigation and screen-reader announcements through export.
 
-## Phase 2 — Multilingual Analysis & Specialized Templates
+**Decision point.** Publish the completion count, median difference and failed tasks. The original targets are four of five unaided completions and 25% median time saving. These remain unmeasured. Fix blockers and repeat the affected tasks before claiming a benefit.
 
-1. **Multilingual rule packs:** Language-aware segmentation and phrase rules for Hindi, Hinglish, Bengali, Spanish, French, and German requests while preserving exact Unicode evidence offsets.
-2. **Domain templates:** Specialized missing-decision and acceptance checklists for mobile apps, e-commerce catalogs, SaaS MVPs, brand design systems, and digital marketing campaigns.
-3. **Optional local-only file import:** Drag-and-drop `.txt` or `.eml` client request parsing directly in browser memory (no server upload).
+## 2. Check unfamiliar commercial wording
 
-## Phase 3 — Client Replies, Version Comparison & Approval Tracking
+The bakery case showed why ordering, payment and delivery need separate decisions. Collect newly authored, anonymised requests across food service, retail and a non-web category. Have two reviewers label inclusions, exclusions and future work independently. Resolve disagreements and freeze a separate evaluation set before tuning.
 
-1. **Thread diffing:** Paste a client's reply next to Revision #1 to compare proposed vs. newly confirmed changes side by side.
-2. **Requirement version history:** Snapshot revisions (`v1`, `v2`, `v3`) locally with exportable change logs explaining what moved from Unclear/Missing to Confirmed.
-3. **Structured approval sign-off sheets:** Generate clean printable/PDF approval packets capturing exact quotes, exclusions, ownership, and acceptance tests.
+**Decision point.** Report recall and unsupported active tasks by category. Require exact quote agreement and no known excluded tasks in the checklist on that set. Keep unfamiliar requests under manual review until those checks hold.
 
-## Phase 4 — Optional Collaboration & Commercial Evaluation
+## 3. Validate multilingual evidence handling
 
-For a later commercial product (never forced onto the free local MVP):
-- **Opt-in account-based collaboration** with encrypted saved projects and shared team review links.
-- **Role-based architecture evaluation:** Separate client and administrator login interfaces backed by server-enforced authorization rules (RBAC).
-- **Monetization evaluation:** Optional team workspaces, subscription management, and payment integration (such as Razorpay for Indian freelancers/agencies) after validating demand with real users.
-- **Optional opt-in AI assist:** Evaluate privacy-preserving local/on-device WebGPU models (e.g., open-weight small models) as an opt-in enhancement without weakening deterministic evidence verification.
+Start with English and Hindi mixed in the same message. Test negation, amounts, dates and character offsets with bilingual reviewers. Compare results with the English baseline before considering Bengali or additional domains.
 
-## Round 1 follow-through
+**Decision point.** Release a language only after checking every evidence span and publishing the reviewed error cases. A translation alone must never establish agreement.
 
-Evaluate paraphrases and relative dates against fresh, independently labeled examples. Confirm uncertain dates with the user. Expand to logo, video and app templates only after measuring English website performance. Future candidates include comparing replies, version history, Markdown and PDF exports, multilingual rules and shared checklists. Any optional model requires privacy review, redaction and explicit opt-in before transmission.
+Shared client approvals and team workspaces remain outside this release. They would require separate consent and access controls.

@@ -11,6 +11,8 @@ Saving includes the analyzed request, source passages, edits, checklist and ques
 
 ## Deployment
 
+No environment variables are needed for guest analysis. The browser configuration lives in `src/cloud/config.ts`. The production connection policy lives in `index.html`. Use only a publishable key in browser code.
+
 The migration in supabase/migrations is already applied to the configured free project. For another deployment apply it once and change the endpoint, publishable key and CSP. Never ship privileged keys.
 
 Set the Supabase Auth Site URL and allowed redirect URL to https://soumadip-engage.github.io/BriefReady/ including the trailing slash. Keep email verification enabled. Open email links in the same browser profile for PKCE. For a new tab, configure email templates to use {{ .SiteURL }}?token_hash={{ .TokenHash }}&type=recovery for reset and type=email for confirmation. Test delivery with an authorized mailbox.
@@ -23,7 +25,7 @@ Administrators see counts and account IDs and can suspend or reactivate storage.
 insert into br_internal.access(user_id,admin)
 select id,true from auth.users
 where id='REPLACE_WITH_VERIFIED_UUID'::uuid and email_confirmed_at is not null
-on conflict(user_id) do update set admin=true,suspended=false;
+on conflict(user_id) do update set admin=true where not br_internal.access.suspended;
 ```
 
 ## Validation

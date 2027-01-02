@@ -84,11 +84,19 @@ export const FEATURE_CATALOG: FeatureDefinition[] = [
     ],
   },
   {
+    key: 'online_ordering',
+    label: 'Online ordering',
+    category: 'feature',
+    pattern: /\b(?:online[-\s]+order(?:ing|s)?|(?:place|take|accept)\s+orders?\s+online)\b/i,
+    defaultDeliverable: true,
+    acceptanceSuggestions: [],
+  },
+  {
     key: 'payments',
     label: 'Online payments / checkout',
     category: 'feature',
     pattern:
-      /\b(?:online\s+payments?|payments?|payment\s+gateway|checkout|accept\s+cards?|credit\s+cards?|stripe|razorpay|paypal|paid\s+orders?|e-?commerce|shopping\s+cart|online\s+ordering|online\s+orders?)\b/i,
+      /\b(?:online\s+payments?|payments?|payment\s+gateway|checkout|accept\s+cards?|credit\s+cards?|stripe|razorpay|paypal|paid\s+orders?|e-?commerce|shopping\s+cart)\b/i,
     defaultDeliverable: true,
     interpretations: [
       {

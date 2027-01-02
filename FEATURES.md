@@ -1,6 +1,6 @@
 # BriefReady — Implemented Features
 
-Every feature listed below is implemented in code and wired to the live local analysis engine with zero hardcoded demonstration outputs.
+The main workflow works as a guest. The example uses the same local analysis rules as a pasted request. The optional services below have separate requirements.
 
 ## Connected Screens
 
@@ -29,3 +29,29 @@ Every feature listed below is implemented in code and wired to the live local an
 - Quoted-example guard and untrusted-instruction warning for prompt-injection-like text.
 - Manual review: highlight any passage (or use exact start/end character offset inputs) to add missed findings grounded in the immutable request; dismiss and restore findings non-destructively.
 - Original BriefReady SVG logo + matching favicon, light/dark theme toggle, self-hosted Inter/Manrope fonts, `prefers-reduced-motion` support, and keyboard-accessible controls.
+
+## Scope and input safeguards
+
+- The input warning identifies possible credentials, card numbers, email addresses and phone numbers. The user can revise or remove the text before analysis.
+- Explicit lists can mix known terms with short unfamiliar exclusions. Online ordering and payments are independent. A date such as “in 10 days” stays relative and prompts for a start date.
+- For non-website requests the tool asks about features, users, timing, budget and acceptance. Detailed domain interpretation requires manual review.
+
+## Studio and BriefBuddy
+
+- **Chat and guided tour** explain the workflow using local rules. Optional free-form advice requires a compatible browser model or a trusted local GGUF model.
+- **Discovery** turns a problem and audience into proposals for user review.
+- **Plan** displays coverage of five decisions, risks and proposed phases. A high score does not imply client approval.
+- **Scope map** links tasks to evidence and separates proposals and exclusions. List view and zoom controls support inspection.
+- **Compare replies** previews selected lines before reanalysis. Save existing edits before applying a new revision.
+- **Public research** sends approved generic keywords to GitHub or English Wikipedia. Results include source links. Availability depends on the providers.
+- **Blueprint** combines reviewed project material and proposals for Markdown download or browser print-to-PDF.
+
+## Optional account screens
+
+- **Sign-in and registration** support email and password, password recovery, GitHub and Google when enabled. Users can continue as guests.
+- **My projects** shows project and question counts. Saving is explicit. Autosave can be enabled for an open project.
+- **Library** supports search, rename, duplicate, archive, restore, deletion and reopening. Restore up to ten prior versions as drafts. A stale update requires conflict resolution.
+- **Settings** supports profile preferences, JSON download, sign-out and account deletion after a fresh login.
+- **Administration** checks a server-side role before showing account and project counts, recent sign-ups and storage status. Administrators can suspend or reactivate storage. They do not get a private-brief viewer.
+
+See [data boundaries](PRIVACY_AND_SECURITY.md) and [test coverage](TESTING_REPORT.md).

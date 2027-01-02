@@ -14,6 +14,14 @@ A privacy-first, zero-cost, browser-based web application built by **Team Quantu
 - **GitHub Repository:** https://github.com/soumadip-engage/BriefReady
 - **Production** [GitHub Pages](https://soumadip-engage.github.io/BriefReady/) follows main. [Final submission PDF](docs/BriefReady_Final_Submission.pdf) · [Verification](TESTING_REPORT.md)
 
+## Start here
+
+Open the [live workspace](https://soumadip-engage.github.io/BriefReady/#/workspace) and select **Load Example** followed by **Analyze Request**. Check a source quote in Review, then open Brief, Checklist, Questions and Export. No registration is required. From the homepage, **Try Example** jumps straight to Review.
+
+For a local guest session use Node.js 22.12+ and npm 10+. After cloning, run `npm ci` once and `npm run dev` to start. No environment file, model or API key is required for local analysis. For production behaviour, build and preview as described [below](#getting-started).
+
+**Optional services.** The checked-in Supabase endpoint and publishable browser key point to the hosted project. Use fictional examples. A separate deployment needs its own database migration, public configuration, connection policy and authentication redirects. Follow [cloud setup](docs/CLOUD.md). Never add private keys to the frontend.
+
 ## Try the BriefReady 3.0 studio
 
 Use Node 22 or newer. Run `npm ci`, `npm run build`, then `npm run preview`. Follow the localhost link. The production preview includes the same isolated documents and policies as Pages.
@@ -31,7 +39,7 @@ The guide is deterministic. For free-form advice use either a supported browser'
 
 Use a desktop with enough memory. Single-threaded CPU inference reloads the file for each answer, can take over a minute and uses limited context. Stop cancels it. Model errors and echo-only browser implementations fall back to labeled local guidance. Models can misunderstand instructions. Suggestions never execute as actions. Confirm proposals and source evidence separately.
 
-### Version 2 verification and licences
+### Studio verification and licences
 
 Run `npm run check` and `npm run test:e2e`. Use the CI matrix for Chromium, Edge, Firefox and WebKit. Studio tests use synthetic device AI responses and controlled research fixtures. For real smoke tests, search GitHub for “medicine reminder”, search Wikipedia for “project management”, and ask a loaded GGUF model to suggest an attendance MVP. Check that no project text appears in the external search requests.
 
@@ -78,6 +86,9 @@ flowchart LR
   Context --> Gaps["Conflict & Missing-Decision Detector"]
   Gaps --> Verify["Evidence Verifier (exact slice check)"]
   Verify --> State["In-Memory ReviewSession (React Context)"]
+  State -->|Optional save| Cloud["Supabase Auth and per-user Postgres storage"]
+  State --> Studio["Local review tools and optional device AI"]
+  Studio -->|Approved keywords only| Search["GitHub or Wikipedia"]
   State --> Views["Review · Brief · Checklist · Questions"]
   Views --> EditCheck["Continuous Edit Verification"]
   EditCheck --> Export["Pre-Export Check -> Preview & Copy"]
@@ -104,7 +115,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module map and strongly 
 Light mode uses cream and amber. Dark mode uses charcoal surfaces, blue controls and mint, gold and lavender status accents. Select a summary card in Review to filter findings. Its pressed state follows the active filter. The landing page adds section transitions and, in supporting browsers, a scroll progress indicator and subtle movement of the prism. Reduced motion keeps the layout still. No additional animation packages or external artwork are required.
 
 - [Final submission PDF](docs/BriefReady_Final_Submission.pdf) · [Test report](TESTING_REPORT.md)
-- [Dashboard release checks](https://github.com/soumadip-engage/BriefReady/actions/runs/53160295213) · 74 unit and integration tests and 60 browser tests passed after retrying an Edge installation failure.
+- [Current CI runs](https://github.com/soumadip-engage/BriefReady/actions/workflows/ci.yml) · 83 unit and integration tests, plus 18 Playwright scenarios per browser. See the report for results and limits.
 - Judges can select **Try Example** without registering. Open Review, check the quoted evidence, edit a requirement and export the brief. Saving to an account is optional.
 - The live site offers email, GitHub and Google sign-in. Other deployments need their own provider configuration. See [account setup](docs/CLOUD.md).
 - [Round 1 delivery review](CHANGES_FROM_ROUND_1.md) · [Pilot and demo guide](docs/PILOT.md). No measured human time saving is claimed.
@@ -115,12 +126,13 @@ Light mode uses cream and amber. Dark mode uses charcoal surfaces, blue controls
 - **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Motion, `@formkit/auto-animate`, Lenis (landing page smooth scroll only), Lucide React, React Router (`HashRouter`)
 - **Typography:** Self-hosted `@fontsource-variable/inter` and `@fontsource-variable/manrope`
 - **Analysis Engine:** Pure deterministic browser TypeScript (`src/engine/*`)
+- **Optional services** — Supabase Auth and Postgres, GitHub repository search and English Wikipedia search. The local guide runs without a model.
 - **Quality & Testing:** Vitest, React Testing Library, Playwright, Axe-core, Lighthouse, ESLint, Prettier
 - **CI / Hosting:** GitHub Actions (`.github/workflows/ci.yml`, `.github/workflows/deploy.yml`) + GitHub Pages
 
 ## Open-Source Libraries, Components & Asset Licences
 
-All runtime code, fonts, UI components, and visual assets are free, open-source, and stored locally so the app satisfies its strict Content Security Policy with zero external asset requests.
+The application bundles its UI code, fonts and artwork locally. Optional cloud services and research use separate network requests. Optional device models may require a download.
 
 | Asset / Library | Version / Source | Purpose | Licence |
 |---|---|---|---|
@@ -153,8 +165,8 @@ All runtime code, fonts, UI components, and visual assets are free, open-source,
 
 ### Environment Requirements
 
-- Node.js `22+` (verified on `v24.22.1`)
-- npm `10+` (verified on `11.19.1`)
+- Node.js `22.12+` (CI uses Node 22)
+- npm `10+`
 - Google Chrome / Edge (or Playwright-managed Chromium, Firefox, WebKit)
 
 ### Installation & Commands
@@ -163,7 +175,6 @@ All runtime code, fonts, UI components, and visual assets are free, open-source,
 git clone https://github.com/soumadip-engage/BriefReady.git
 cd BriefReady
 npm ci
-npx playwright install chromium firefox webkit
 
 # Run local development server
 npm run dev
@@ -174,10 +185,11 @@ npm run build
 # Preview production build
 npm run preview
 
-# Code quality & testing
+# Code quality & testing (browser installation is only needed for Playwright)
+npx playwright install chromium firefox webkit
 npm run lint
 npm run typecheck
-npm run test          # Vitest unit, unseen evaluation & RTL integration tests
+npm run test          # Vitest unit, labelled regression & RTL integration tests
 npm run test:e2e      # Chromium with Axe and privacy assertions
 # With Edge installed, set PW_ALL_BROWSERS=1 for all four browsers.
 # In PowerShell use $env:PW_ALL_BROWSERS="1" before npm run test:e2e
@@ -191,7 +203,7 @@ node scripts/generate-pdf.mjs  # rebuild the dated report using the checked-in J
 - [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) — Development progress log
 - [FEATURES.md](FEATURES.md) — Complete implemented feature list
 - [ARCHITECTURE.md](ARCHITECTURE.md) — Technical architecture & evidence data model
-- [TESTING_REPORT.md](TESTING_REPORT.md) — Actual verification commands, unseen evaluation metrics, Lighthouse & browser results
+- [TESTING_REPORT.md](TESTING_REPORT.md) — Actual verification commands, labelled regression metrics, Lighthouse & browser results
 - [PRIVACY_AND_SECURITY.md](PRIVACY_AND_SECURITY.md) — Local-first protections, CSP notes & honest limits
 - [CHANGES_FROM_ROUND_1.md](CHANGES_FROM_ROUND_1.md) — Honest comparison against Round 1 Project Plan
 - [ROADMAP.md](ROADMAP.md) — Post-hackathon roadmap
@@ -207,6 +219,8 @@ node scripts/generate-pdf.mjs  # rebuild the dated report using the checked-in J
 | **Tridip Debroy** | Research & QA | Research & documentation, GitHub management, code review & quality assurance |
 
 ## Known Limitations
+
+- A source quote proves which words were used. It cannot guarantee the intended meaning. Check unfamiliar nouns and long mixed lists manually. Online ordering is now independent of checkout. Explicit exclusions stay outside the active checklist.
 
 - Extraction rules target English website development requests. Non-English requests are preserved safely for manual review.
 - Human pilot testing (4/5 independent completions & 25% shorter reply time targets) is marked **Pending** until performed with real participants.
