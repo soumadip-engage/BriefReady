@@ -14,7 +14,7 @@ A privacy-first, zero-cost, browser-based web application built by **Team Quantu
 - **GitHub Repository:** https://github.com/soumadip-engage/BriefReady
 - **Production** [GitHub Pages](https://soumadip-engage.github.io/BriefReady/) follows main. [Final submission PDF](docs/BriefReady_Final_Submission.pdf) · [Verification](TESTING_REPORT.md)
 
-## Try the 2.0 studio
+## Try the BriefReady 3.0 studio
 
 Use Node 22 or newer. Run `npm ci`, `npm run build`, then `npm run preview`. Follow the localhost link. The production preview includes the same isolated documents and policies as Pages.
 
@@ -59,7 +59,7 @@ Guest mode requires no account. [My projects](docs/CLOUD.md) adds optional Supab
 - **Deliverables Checklist (`#/checklist`):** Generated strictly from confirmed, in-scope, unblocked builder tasks. Checking a task marks completion only — never turns an unclear item into confirmed scope.
 - **Client Follow-up Builder (`#/questions`):** Prioritized questions (top 5 shown and selected by default), expandable lower-priority tier, edit/add/remove/reorder controls, Chat and Email formats, never auto-sends.
 - **Export & Preview (`#/export`):** Four separate copy outputs (Complete Brief, Deliverables Checklist, Clarification Questions, Annotated Working Draft) with live pre-export verification metrics and clipboard-denied manual fallback.
-- **Light & Dark Theme:** WCAG 2.1 AA contrast across both themes, self-hosted Inter and Manrope variable fonts, lazy-loaded routes, and `<MotionConfig reducedMotion="user">` support.
+- **Light & Dark Theme:** Automated contrast checks on selected screens, self-hosted Inter and Manrope variable fonts, lazy-loaded routes, and `<MotionConfig reducedMotion="user">` support.
 
 ### Three Core Innovations
 
@@ -95,14 +95,18 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the complete module map and strongly 
 | ![BriefBuddy](docs/screenshots/assistant.jpg) | ![Readiness](docs/screenshots/plan.jpg) |
 | ![Checklist](docs/screenshots/checklist.jpg) | ![Client follow-up](docs/screenshots/questions.jpg) |
 
+| Dark review | Dark follow-up |
+| --- | --- |
+| ![Missing decisions selected in Review](docs/screenshots/review-dark.jpg) | ![Question selection and copy preview](docs/screenshots/questions-dark.jpg) |
+
 ## Submission build · 2 January 2027
 
-The premium interface uses original CSS glass panels, locally rendered typography and amber highlights against midnight blue. The landing page adds section transitions and, in supporting browsers, a scroll progress indicator and subtle movement of the prism. Reduced motion keeps the layout still. No additional animation packages or external artwork are required.
+Light mode uses cream and amber. Dark mode uses charcoal surfaces, blue controls and mint, gold and lavender status accents. Select a summary card in Review to filter findings. Its pressed state follows the active filter. The landing page adds section transitions and, in supporting browsers, a scroll progress indicator and subtle movement of the prism. Reduced motion keeps the layout still. No additional animation packages or external artwork are required.
 
 - [Final submission PDF](docs/BriefReady_Final_Submission.pdf) · [Test report](TESTING_REPORT.md)
 - [Dashboard release checks](https://github.com/soumadip-engage/BriefReady/actions/runs/53160295213) · 74 unit and integration tests and 60 browser tests passed after retrying an Edge installation failure.
 - Judges can select **Try Example** without registering. Open Review, check the quoted evidence, edit a requirement and export the brief. Saving to an account is optional.
-- GitHub and email sign-in are enabled. Google depends on separate provider configuration. See [account setup](docs/CLOUD.md).
+- The live site offers email, GitHub and Google sign-in. Other deployments need their own provider configuration. See [account setup](docs/CLOUD.md).
 - [Round 1 delivery review](CHANGES_FROM_ROUND_1.md) · [Pilot and demo guide](docs/PILOT.md). No measured human time saving is claimed.
 - Antigravity and ChatGPT/Codex assisted with code, testing and documentation.
 
@@ -149,7 +153,7 @@ All runtime code, fonts, UI components, and visual assets are free, open-source,
 
 ### Environment Requirements
 
-- Node.js `20+` (verified on `v24.22.1`)
+- Node.js `22+` (verified on `v24.22.1`)
 - npm `10+` (verified on `11.19.1`)
 - Google Chrome / Edge (or Playwright-managed Chromium, Firefox, WebKit)
 
