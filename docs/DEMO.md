@@ -1,4 +1,4 @@
-# BriefReady 2.0 · three-minute walkthrough
+# BriefReady 3.0 · three-minute walkthrough
 
 Open [BriefReady](https://soumadip-engage.github.io/BriefReady/) in a fresh tab. Use fictional information only.
 
@@ -16,6 +16,11 @@ Open BriefBuddy and ask “What is missing?” Show Plan and the scope map. Desc
 
 If connected, search GitHub for “restaurant booking” after checking the exact keywords. A keyword match is a lead for further review. Skip the search when offline. No model download is required for the local guide.
 
+## Optional regression check
+
+Start a fresh request with “Build a bakery website. No online ordering, user accounts or delivery.” Look for three exclusions in Export. Replace the request with “Build a website with online ordering but no online payments.” The checklist should include ordering and omit checkout.
+
 ## Reset
 
-Use Clear Session. Files already exported, clipboard contents and any provider search history are outside the application. See the [pilot protocol](PILOT.md) for measuring completion and time with real volunteers.
+Use Clear Session. Sign out separately on a shared computer. Saved projects remain in My projects. Files already exported, clipboard contents and any provider search history are outside the application. See the [pilot protocol](PILOT.md) for measuring completion and time with real volunteers.
+

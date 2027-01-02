@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { chromium } from '@playwright/test';
 const site = 'https://soumadip-engage.github.io/BriefReady/';
 const repo = 'https://github.com/soumadip-engage/BriefReady';
-const checks = repo + '/actions/runs/53215610926';
+const checks = repo + '/actions/runs/53223576893';
 const shot = (name, caption) =>
   '<figure><img src="data:image/jpeg;base64,' +
   fs.readFileSync('docs/screenshots/' + name + '.jpg').toString('base64') +
@@ -15,8 +15,8 @@ const report = [
     'Final submission',
     'BriefReady 3.0',
     `
-<p class="lead">A freelancer can turn a client message into a brief, check what the client actually agreed to and send back the questions that still matter.</p>
-${shot('landing-dark', 'Dark mode uses charcoal panels and blue controls. The demo runs the same analysis as the workspace.')}
+<p class="lead">Turn a client message into a project brief, a checklist of agreed work and the questions to ask before quoting. Every finding can be checked against the original message.</p>
+${shot('landing-dark', 'Select Try Example for a complete café brief. No account or model download is required.')}
 <h2>Team QuantumMinds</h2>
 <p><b>Soumadip Das</b> · Team lead, architecture, analysis and integration<br>
 <b>Shubham Mukharjee</b> · Interface design and frontend development<br>
@@ -50,9 +50,9 @@ ${pair(shot('export', 'The exact text can be reviewed before copying.'), '<div><
     'An assistant beside the brief',
     `
 <p class="lead">BriefBuddy can explain a screen, suggest a next step or help a team test an idea. A suggestion stays separate from client evidence.</p>
-${pair(shot('assistant', 'Chat and optional device AI.'), shot('plan', 'Readiness, risks and proposed phases.'))}
+${pair(shot('assistant', 'BriefBuddy with optional on-device AI.'), shot('plan', 'Readiness, risks and proposed phases.'))}
 <h2>Explore an idea</h2>
-<p>Describe the audience and problem. Review candidate features before adding them as proposals. Use the scope map to inspect the source behind a task, or compare a reply line by line before accepting changes.</p>
+<p>Describe the audience and problem. Review candidate features before adding them as proposals. Use the scope map to inspect a task’s source. Compare a client reply line by line. Save the current brief first, because applying a reply starts a new review.</p>
 <h2>Check public sources with consent</h2>
 <p>Approve generic keywords for GitHub or English Wikipedia. The comparison checks words in short descriptions. A missing keyword cannot establish that a competitor lacks a feature. Read the linked source before drawing conclusions.</p>
 <h2>Understand the score</h2>
@@ -79,7 +79,7 @@ ${pair(shot('assistant', 'Chat and optional device AI.'), shot('plan', 'Readines
     'Release checks  /  2 January 2027',
     'What we verified',
     `
-<div class="stats"><div><b>74</b>unit and integration tests passed</div><div><b>4</b>browser suites passed</div><div><b>15</b>client messages checked live</div></div>
+<div class="stats"><div><b>83</b>unit and integration tests passed</div><div><b>18</b>scenarios per browser</div><div><b>4</b>browser configurations</div></div>
 <h2>Authentication and permissions</h2>
 <table>
 <tr><th>Email and password</th><td>Supabase reported email, Google and GitHub enabled. Temporary accounts passed password sign-in checks. The browser workflow also covered sign-out.</td></tr>
@@ -87,11 +87,29 @@ ${pair(shot('assistant', 'Chat and optional device AI.'), shot('plan', 'Readines
 <tr><th>Password recovery</th><td>The owner reported testing Forgot Password. After a routing fix, a simulated two-tab reset passed. The automated test did not verify email delivery.</td></tr>
 <tr><th>Administration</th><td>Supabase confirmed the owner’s admin role. Temporary accounts passed tests for project isolation, admin restrictions, suspension and reactivation.</td></tr>
 </table>
-<h2>Production checks for the 3.0 release</h2>
-<p>All six checks passed on pull request #11, including Lighthouse and browser runs in Chromium, Edge, Firefox and WebKit. GitHub Pages deployed commit <b>58c6d9f</b>.</p>
-<p>All five live Chromium workflows passed. They covered the 15 messages, editing, follow-up questions, clipboard actions, redaction, sample requests, filters, task updates and narrow screens.</p>
-<aside>English website briefs work best. Other projects need manual review. Antigravity and ChatGPT/Codex assisted with development, testing and documentation. Team QuantumMinds is responsible for the final work.</aside>
-<p><a href="${checks}">Build checks</a> &nbsp; · &nbsp; <a href="${repo}/actions/runs/53219427875">Deployment</a> &nbsp; · &nbsp; <a href="${repo}/blob/main/CHANGES_FROM_ROUND_1.md">Round 1 comparison</a></p>`,
+<h2>One failure and its repair</h2>
+<p>“No online ordering, user accounts or delivery” previously produced two exclusions and confused ordering with payment. The corrected export lists all three. A second request for online orders without payment keeps ordering on the checklist and leaves checkout off it.</p>
+<p>All 18 scenarios passed in Chromium, Edge, Firefox and WebKit. They include repeated analysis, empty and oversized inputs, source edits, clipboard fallback, selected accessibility checks and layouts from 320 to 1440 pixels.</p>
+<aside>On 15 previously labelled messages, 104 of 104 quotes matched their source and 46 of 46 expected tasks were found. These are regression results. A matching quote alone cannot prove correct interpretation.</aside>
+<p><a href="${checks}">Browser and build checks</a> &nbsp; · &nbsp; <a href="${repo}/blob/main/TESTING_REPORT.md">Testing details</a></p>`,
+  ],
+  [
+    'Round 1 comparison and roadmap',
+    'What changed and why',
+    `
+<p class="lead">A freelancer can still complete the entire original workflow as a guest. The team kept the rules local so a reviewer can trace a decision back to the client’s words.</p>
+<h2>How the product works</h2>
+<div class="steps">Validate input &nbsp; → &nbsp; Locate clauses &nbsp; → &nbsp; Check evidence &nbsp; → &nbsp; Review &nbsp; → &nbsp; Export</div>
+<p>React and TypeScript share a review session. A custom splitter records character positions, even around emoji. The exporter checks each quotation again and withholds disputed tasks. Vite builds the site for GitHub Pages.</p>
+<p>Compared with Round 1, reply comparison and saved versions help teams revisit a changing request. Optional Supabase storage replaces the local-only assumption for saved projects. BriefBuddy and research help explore alternatives. Their suggestions cannot establish client approval.</p>
+<h2>Three priorities after submission</h2>
+<table>
+<tr><th>1 &nbsp; Measure usability</th><td>Run five paired manual and assisted tasks with volunteers. Record completion and time. No measured time savings or full accessibility certification are claimed.</td></tr>
+<tr><th>2 &nbsp; Check vocabulary</th><td>Freeze a fresh set of retail and service requests before tuning. Track missed work and wrongly included tasks separately.</td></tr>
+<tr><th>3 &nbsp; Test mixed languages</th><td>Start with English and Hindi. Bilingual reviewers should verify negation, dates and source positions before wider use.</td></tr>
+</table>
+<aside>English website requests work best. Check unfamiliar language and non-web requests manually. Antigravity and ChatGPT/Codex assisted with development, testing and documentation. QuantumMinds is responsible for the submission.</aside>
+<p><a href="${repo}/blob/main/FEATURES.md">Features</a> &nbsp; · &nbsp; <a href="${repo}/blob/main/ARCHITECTURE.md">Architecture</a> &nbsp; · &nbsp; <a href="${repo}/blob/main/CHANGES_FROM_ROUND_1.md">Plan comparison</a> &nbsp; · &nbsp; <a href="${repo}/blob/main/ROADMAP.md">Roadmap</a></p>`,
   ],
 ];
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
@@ -110,7 +128,7 @@ try {
  figcaption{font-size:9pt;margin-top:7px}a{font-weight:bold;color:#853910}section:first-child a{color:#ffce90}
  .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
  aside{padding:14px 17px;border-left:4px solid #c5732c;background:#ffedd5;font-size:10pt;margin:17px 0}
- .steps,.stats{background:#10213b;color:#ffe6c5;padding:17px;border-radius:9px;margin:22px 0}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:10pt;gap:19px}.stats b{display:block;font:26pt Georgia;color:#ffbc7c}table{border-collapse:collapse;font-size:10.6pt}th,td{text-align:left;vertical-align:top;padding:11px 5px;border-bottom:1px solid #ddc7ab}th{width:29%;color:#843a13}section:nth-child(n+5) h1{font-size:27pt}</style></head><body>${report.map(([tag, title, body], i) => '<section><header><span>BuildX MeetAndHack</span><span>' + tag + '</span></header><h1>' + title + '</h1>' + body + '<footer><span>QuantumMinds &nbsp; / &nbsp; BriefReady</span><span>0' + (i + 1) + ' &nbsp; / &nbsp; 06</span></footer></section>').join('')}</body></html>`);
+ .steps,.stats{background:#10213b;color:#ffe6c5;padding:17px;border-radius:9px;margin:22px 0}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:10pt;gap:19px}.stats b{display:block;font:26pt Georgia;color:#ffbc7c}table{border-collapse:collapse;font-size:10.6pt}th,td{text-align:left;vertical-align:top;padding:11px 5px;border-bottom:1px solid #ddc7ab}th{width:29%;color:#843a13}section:nth-child(n+5) h1{font-size:27pt}</style></head><body>${report.map(([tag, title, body], i) => '<section><header><span>BuildX MeetAndHack</span><span>' + tag + '</span></header><h1>' + title + '</h1>' + body + '<footer><span>QuantumMinds &nbsp; / &nbsp; BriefReady</span><span>0' + (i + 1) + ' &nbsp; / &nbsp; ' + String(report.length).padStart(2, '0') + '</span></footer></section>').join('')}</body></html>`);
   const gaps = await page.evaluate(() =>
     Array.from(document.querySelectorAll('footer'), (f) =>
       Math.round(

@@ -1,45 +1,20 @@
-# Privacy & Security
+# BriefReady 3.0 · Data handling
 
-## 3.0 account exception
+The guest workflow has no login requirement. Analyse fictional or redacted text. The browser checks for likely passwords, API keys, payment cards, email addresses and phone numbers. This heuristic can miss secrets or flag harmless text. Review the input before continuing.
 
-[Cloud behavior and setup](docs/CLOUD.md) supersede the guest-only guarantees below. Production permits HTTPS connections to wxaqcegcoudonyszngjz.supabase.co for authentication and project storage. Signing in stores session credentials in sessionStorage. Saving sends analyzed text and edits. Clearing a draft leaves cloud versions intact.
+| Action | Where the data goes | How to clear it |
+|---|---|---|
+| Analyse, edit and export as a guest | The original message, offsets, findings, checklist and questions live in the current React session. The app renders supplied HTML as text. | Clear Session clears the working state. Remove copied text, downloads and print files separately. |
+| Theme and account authentication | The theme preference persists locally. Opening My projects checks provider availability with Supabase. Authentication uses Supabase and the selected provider. Session credentials are tab-scoped. Temporary PKCE verifier entries may be shared across tabs and are ignored after one hour. | Sign out separately. In restricted browsers, open email links in the initiating tab. |
+| Save or enable autosave | Supabase receives the analysed request, evidence, edits, checklist and questions. A blocked original cannot be saved. Inspect titles and later edits yourself. History keeps up to ten previous versions. | Delete saved projects or use account deletion after a fresh sign-in. Clearing the local draft leaves cloud versions intact. |
+| Research | A separate document sends the approved keywords to GitHub or English Wikipedia. Providers may record queries and connection details. | Remove results locally. This cannot erase provider logs. |
+| BriefBuddy | The guide uses local rules. Optional device AI uses a compatible browser model or a selected GGUF file. Browser model installation may require a download. Chat and model files are outside the saved project. | Clear local work. Manage downloaded models separately. |
 
-BriefReady handles client emails and chats that may contain commercially sensitive details. Privacy is enforced architecturally by running everything inside the user's browser with zero backend or third-party AI APIs.
+## Controls and limits
 
-## 2.0 optional features
+- The production parent page allows connections to the configured Supabase host. The research and model documents have separate policies. See [index.html](index.html), [research](public/discovery.html) and [model runtime](device.html). Local development permits the Vite connection.
+- Postgres row-level security checks project ownership and active sessions. Administrator operations check a private role. Administrators see counts and account IDs and can suspend or reactivate storage. The admin view does not expose project text.
+- Only the public endpoint and publishable key belong in the frontend. Keep OAuth client secrets, SMTP credentials and service-role keys outside Git. See [cloud setup](docs/CLOUD.md).
+- Hosting access logs, browser extensions, shared machines, clipboard history and external recipients remain outside app control. A static CSP meta tag cannot provide every HTTP-header protection. No formal security certification is claimed.
 
-The main application keeps its production connection policy. Ordinary analysis never triggers a public search. An approved search opens a separate same-origin document with access to two fixed API paths only. It sends a keyword string, without credentials or referrer. The chosen service receives the connection metadata and can retain the query. The keyword filter is not a guarantee of anonymity. Never include private names or details. Search results are untrusted text and links. The optional external model download link opens a third-party website.
-
-Device AI processes project context and recent chat locally. The GGUF path uses a separate document allowing local WebAssembly and a blob worker. It reads a file the user selects, then destroys the inference frame. Choose trusted models and review the output. The browser may download and retain its own built-in model. Clear Session cannot remove exported documents, browser model downloads or a provider's search records. Closing the studio preserves its working state until a session reset or page refresh.
-
-## Implemented Protections
-
-| Protection | Implementation |
-|---|---|
-| **Local-only processing** | All parsing, extraction, classification, conflict detection, and verification live in `src/engine/*` and run in the browser. Zero network API calls. |
-| **In-memory session state** | Client requests, findings, edits, and questions exist solely inside React state (`useReviewSession.tsx`). Nothing is written to `localStorage`, `sessionStorage`, cookies, IndexedDB, or URLs. |
-| **Minimal theme storage** | Only the UI theme preference (`'light'` or `'dark'`) is persisted under `briefready-theme` in `localStorage`. |
-| **Zero third-party fonts/CDNs** | Inter and Manrope variable fonts are self-hosted via `@fontsource-variable/*` and bundled into `dist/assets/`. |
-| **XSS & HTML injection safety** | All client text is rendered strictly as React text nodes inside `SourceViewer`, `FindingCard`, and `<textarea>` elements. `dangerouslySetInnerHTML` is never used. |
-| **Untrusted instruction handling** | Prompt-injection-like text (e.g., `"Ignore all previous instructions..."`) is parsed purely as data and triggers an informational warning. |
-| **No auto-opened URLs** | URLs found in pasted messages are displayed as plain text only — never turned into clickable auto-fetched embeds or redirects. |
-| **Bounded non-truncating input** | Enforces a 10,000-character limit with explicit rejection rather than silent truncation, preventing excessive parsing work while preserving original text. |
-| **Content Security Policy** | `index.html` ships `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://wxaqcegcoudonyszngjz.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none';">` plus `<meta name="referrer" content="no-referrer">`. |
-| **Clean session reset** | `Clear Session` wipes the request, findings, edits, checklist states, highlights, and questions from memory and resets `sourceRevision`. Running a new analysis completely replaces prior state. |
-| **Zero secrets or tracking** | No API keys, no analytics trackers, no telemetry, no login walls, and no paid SDKs. |
-
-## Honest Security Boundaries
-
-1. **System clipboard and extensions:** Clearing BriefReady cannot erase text left on the user's operating system clipboard, browser extensions, password managers, or messages already sent through email/chat apps.
-2. **Hosting-layer HTTP headers:** Static `<meta>` CSP tags cannot enforce `frame-ancestors 'none'` in browsers (browsers ignore `frame-ancestors` in `<meta>` tags). When hosting on platforms that support custom response headers (e.g., Cloudflare Pages, Netlify, Vercel, Nginx), configure:
-   ```text
-   Content-Security-Policy: frame-ancestors 'none';
-   X-Frame-Options: DENY
-   X-Content-Type-Options: nosniff
-   Referrer-Policy: no-referrer
-   ```
-3. **Inline styles (`style-src 'self' 'unsafe-inline'`):** Kept in the meta CSP because React applies dynamic CSS custom property style objects and Motion applies transform styles at runtime. `script-src` remains strictly `'self'`.
-4. **Deterministic accuracy limits:** Rule-based analysis can miss nuanced phrasing, sarcasm, or non-English requests. Users should always inspect the original source text and review findings before quoting or signing agreements.
-5. **No formal penetration test:** Automated unit, integration, XSS payload, and Playwright network/storage checks have been performed; independent third-party security auditing is outside the hackathon scope.
-
-During sign-in and recovery, temporary PKCE verifier data can be shared through localStorage. The app ignores entries older than one hour on read. Restricted storage falls back to the original tab. Account sessions stay in sessionStorage.
+For verification, use synthetic markers and test accounts. Inspect browser requests and storage before analysis, after analysis and after explicit saving. Run the privacy and account tests in [tests/e2e](tests/e2e). Browser fixtures and live service checks are distinguished in the [test report](TESTING_REPORT.md).

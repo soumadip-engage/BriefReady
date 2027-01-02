@@ -21,6 +21,21 @@ flowchart TD
   M --> N["Pre-Export Re-Verification -> Exact Preview & Clipboard Copy"]
 ```
 
+## Optional paths in version 3.0
+
+| Entry point | Processing and boundary |
+|---|---|
+| Studio | `src/studio/plan.ts` compares selected reply lines using a preview analysis. The user must apply a change. The scope map and readiness checks read the reviewed findings. |
+| BriefBuddy | `src/studio/assistant.ts` provides local guidance. Optional inference uses a browser model or a user-selected GGUF file through `device.html`, wllama and WebAssembly. Model replies do not edit confirmed scope automatically. |
+| Research | `src/studio/Research.tsx` validates and presents keywords for approval. `public/discovery.html` and `public/discovery.js` call GitHub or English Wikipedia. Result snippets are reference material. |
+| Authentication | `src/main.tsx` routes email and OAuth callbacks to the account screen. `src/cloud/client.ts` handles PKCE, token verification and per-tab storage. Temporary verifier data can cross tabs for one hour. |
+| Persistence | `src/cloud/Dashboard.tsx` manages explicit saves and optional autosave. Postgres row-level policies limit access to the active owner. A version check prevents stale writes. History stores up to ten previous versions. |
+| Administration | The database function `br_manage` checks session and role before returning aggregate statistics and account metadata or changing storage access. `br_erase` handles account deletion. See [migration](supabase/migrations/20270101152002_briefready_cloud.sql) and [setup](docs/CLOUD.md). |
+
+## Why the bakery request failed
+
+The catalogue previously mapped online ordering to checkout. One recognised exclusion also suppressed the fallback for its entire clause. The extractor now distinguishes ordering from payment and checks short unmatched list items individually. Each fallback quote includes the governing negative phrase. Dates and affirmative instructions stop the fallback. Unknown vocabulary still needs human review.
+
 ## Module Layout
 
 | Directory / File | Responsibility |
@@ -36,13 +51,13 @@ flowchart TD
 | `src/engine/exporter.ts` | Re-verifies every finding immediately before generating Complete Brief, Checklist, Questions (Chat/Email), and Annotated Draft |
 | `src/engine/analyze.ts` | 10-stage pipeline orchestrator, `computeReviewStats`, and `createManualFinding` |
 | `src/hooks/useReviewSession.tsx` | Single in-memory source of truth synchronizing all screens; increments `sourceRevision` on every new request |
-| `src/hooks/useTheme.ts` | Light/dark theme state (only theme preference uses `localStorage`; never client request data) |
+| `src/hooks/useTheme.ts` | Light/dark theme state (the saved preference contains no client request) |
 | `src/App.tsx` | Route-level `React.lazy` code splitting + `<Suspense>` fallback + `<MotionConfig reducedMotion="user">` + `HashRouter` |
 | `src/components/` | Reusable accessible UI (`Logo`, `AppShell`, `SourceViewer`, `FindingCard`, `StatusBadge`, `EmptyAnalysisState`) |
 | `src/pages/` | Connected screens (`LandingPage`, `WorkspacePage`, `ReviewPage`, `BriefPage`, `ChecklistPage`, `QuestionsPage`, `ExportPage`, `PrivacyPage`) |
-| `tests/unit/` | 36 baseline synthetic cases (26 dev + 10 holdout) + 15 independent unseen evaluation cases + innovation & security tests |
+| `tests/unit/` | 36 baseline synthetic cases (26 dev + 10 holdout) + 15 previously evaluated regression cases + innovation & security tests |
 | `tests/integration/` | React Testing Library end-to-end component workflows |
-| `tests/e2e/` | Playwright 4-browser suite (Chromium, Edge, Firefox, WebKit), Axe-core selected WCAG 2.2 AA audits, privacy/network checks, slow loading, responsive checks (320–1440px), screenshot capture |
+| `tests/e2e/` | Playwright 4-browser suite (Chromium, Edge, Firefox, WebKit), Axe-core selected WCAG rule checks, privacy/network checks, slow loading, responsive checks (320–1440px), screenshot capture |
 
 ## Core Evidence Model (`src/types/brief.ts`)
 
@@ -72,7 +87,7 @@ A finding is eligible for the **Deliverables Checklist** (`isEligibleChecklistTa
 
 ## Performance, Routing & Deployment
 
-- **Code splitting:** All secondary routes (`Workspace`, `Review`, `Brief`, `Checklist`, `Questions`, `Export`, `Privacy`) load via `React.lazy`, keeping the entry bundle at `383.88 kB` minified (`120.26 kB` gzipped) with zero Vite chunk-size warnings.
-- **Self-hosted assets:** Inter and Manrope variable fonts are bundled locally into `dist/assets/` via `@fontsource-variable/*`, guaranteeing zero third-party network calls.
-- **Static hosting portability:** Uses `HashRouter` and Vite `base: './'` so direct navigation, refreshes, and GitHub Pages subpath hosting work cleanly with zero server rewrites and zero request text in URLs.
-- **SEO & crawlability:** Ships `public/robots.txt`, descriptive `<title>`, and `<meta name="description">`.
+- **Code splitting** loads secondary screens and optional tools on demand. Local font files avoid font CDN requests.
+- **Routing** uses HashRouter and the relative Vite base. GitHub Pages needs no server rewrite for a hash route. Request text stays out of URLs.
+- **Deployment** uses Node 22 in GitHub Actions. The verification workflow runs lint, type checking, Vitest, production browser checks and Lighthouse. The Pages workflow publishes `dist` after verification on main.
+- **Configuration** uses the public values in `src/cloud/config.ts` and the CSP in `index.html`. Guest analysis needs no environment variables. See [data boundaries](PRIVACY_AND_SECURITY.md).

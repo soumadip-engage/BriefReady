@@ -1,5 +1,7 @@
 # Matched-task pilot and demo
 
+**Status on 2 January 2027.** No completed participant trials are recorded. The blank rows are a protocol, not results. Automated checks cannot establish time savings.
+
 Use fictional messages only. Obtain consent, record anonymous codes and keep raw notes outside the public repository. Each volunteer prepares one reply manually and one with BriefReady. Give them the same time limit and no hints. Stop timing when the volunteer declares the reply ready. Record any help, missed exclusions and confusing moments.
 
 **A** — “Build a two-page café site with menu and contact form. We supply photos. No payments. Maybe add booking later. Ideally live by Friday.”
